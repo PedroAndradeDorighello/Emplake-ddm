@@ -353,6 +353,9 @@ class _SlotChipState extends State<_SlotChip> {
           onMove: (details) {
             final next = _indexAt(details.offset, tokens.length, compact);
             widget.ghost.hover(widget.slot, next, details.data);
+            // Passar arrastando por cima conta como interação: este espaço
+            // acende e o anterior apaga.
+            if (!widget.selected && !widget.locked) widget.onTap();
           },
           onLeave: (_) => widget.ghost.leave(widget.slot),
           onAcceptWithDetails: (details) {
@@ -361,7 +364,8 @@ class _SlotChipState extends State<_SlotChip> {
             widget.onDrop(details.data, index);
           },
           builder: (context, candidate, rejected) {
-            final highlight = widget.selected || candidate.isNotEmpty;
+            // Só um espaço aceso por vez: o da última interação.
+            final highlight = widget.selected;
             return GestureDetector(
               onTap: widget.locked ? null : widget.onTap,
               behavior: HitTestBehavior.opaque,

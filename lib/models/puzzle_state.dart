@@ -8,7 +8,7 @@ class PuzzleState {
     List<String>? mids,
     this.prefix = '',
     this.suffix = '',
-    this.selectedSlot = SlotId.mid0,
+    this.selectedSlot,
   }) : mids = mids ?? ['', '', ''];
 
   final List<int> digits; // length 4
@@ -16,7 +16,9 @@ class PuzzleState {
   final List<String> mids; // length 3
   final String prefix;
   final String suffix;
-  final SlotId selectedSlot;
+  /// Último espaço com que o usuário interagiu (toque, arrastar por cima,
+  /// soltar). Começa vazio: nenhum espaço vem aceso.
+  final SlotId? selectedSlot;
 
   int get number =>
       digits[0] * 1000 + digits[1] * 100 + digits[2] * 10 + digits[3];
@@ -48,7 +50,11 @@ class PuzzleState {
   }
 
   PuzzleState stamp(String op) {
-    switch (selectedSlot) {
+    // Sem espaço escolhido, o toque num sinal vai para o primeiro vão entre
+    // dígitos, que passa a ficar aceso.
+    final target = selectedSlot ?? SlotId.mid0;
+    if (selectedSlot == null) return copyWith(selectedSlot: target).stamp(op);
+    switch (target) {
       case SlotId.prefix:
         return copyWith(prefix: prefix + op);
       case SlotId.suffix:
@@ -117,10 +123,12 @@ class PuzzleState {
   }
 
   PuzzleState backspace() {
-    final tokens = tokenize(textOf(selectedSlot));
+    final slot = selectedSlot;
+    if (slot == null) return this;
+    final tokens = tokenize(textOf(slot));
     if (tokens.isEmpty) return this;
     tokens.removeLast();
-    return withSlot(selectedSlot, tokens.join());
+    return withSlot(slot, tokens.join());
   }
 
   static List<String> tokenize(String raw) {
