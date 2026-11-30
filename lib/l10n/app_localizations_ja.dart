@@ -1,0 +1,320 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Japanese (`ja`).
+class AppLocalizationsJa extends AppLocalizations {
+  AppLocalizationsJa([String locale = 'ja']) : super(locale);
+
+  @override
+  String get appTitle => 'Emplake';
+
+  @override
+  String get teamMembers => 'Pedro & パートナー';
+
+  @override
+  String get loginSubtitle => '4つの数字で正しい等式を作ろう';
+
+  @override
+  String get signInEmail => 'メールでログイン';
+
+  @override
+  String get signIn => 'ログイン';
+
+  @override
+  String get register => '新規登録';
+
+  @override
+  String get orSignInWith => 'または次の方法でログイン';
+
+  @override
+  String get signInGoogle => 'Google でログイン';
+
+  @override
+  String get signOut => 'ログアウト';
+
+  @override
+  String get continueAsGuest => 'アカウントなしでプレイ';
+
+  @override
+  String get authFieldsRequired => 'メールアドレスとパスワードを入力してください。';
+
+  @override
+  String get passwordTooShort => 'パスワードは6文字以上にしてください。';
+
+  @override
+  String get email => 'メールアドレス';
+
+  @override
+  String get password => 'パスワード';
+
+  @override
+  String get language => '言語';
+
+  @override
+  String get navGame => 'プレイ';
+
+  @override
+  String get navProgress => '進捗';
+
+  @override
+  String get navHelp => 'ヘルプ';
+
+  @override
+  String get navSettings => '設定';
+
+  @override
+  String get difficulty => '難易度';
+
+  @override
+  String get easy => '初級';
+
+  @override
+  String get intermediate => '中級';
+
+  @override
+  String get advanced => '上級';
+
+  @override
+  String get hard => '難関';
+
+  @override
+  String get verify => '判定';
+
+  @override
+  String get skip => 'スキップ';
+
+  @override
+  String get clear => 'リセット';
+
+  @override
+  String get nextPuzzle => '次へ';
+
+  @override
+  String get showSolutionSteps => '手順を表示';
+
+  @override
+  String get hideSolutionSteps => '手順を隠す';
+
+  @override
+  String get correct => '正解！等式が成り立っています。';
+
+  @override
+  String get incorrect => '等しくありません。もう一度挑戦しよう。';
+
+  @override
+  String get nonIntegerDivision => '割り切れない割り算は初級でのみ使えます。';
+
+  @override
+  String get invalidExpression => '無効な式です。';
+
+  @override
+  String get missingEquals => '等号（=）をちょうど1つ置いてください。';
+
+  @override
+  String get selectSlot =>
+      'すき間をタップして選び、記号をタップします。記号をすき間にドラッグすることもできます。記号を盤面の外へドラッグすると削除できます。';
+
+  @override
+  String get latexPreview => 'LaTeX プレビュー';
+
+  @override
+  String get copyLatex => 'LaTeX をコピー';
+
+  @override
+  String get latexCopied => 'LaTeX をコピーしました';
+
+  @override
+  String get score => 'スコア';
+
+  @override
+  String get solvedCount => 'クリア';
+
+  @override
+  String get skippedCount => 'スキップ';
+
+  @override
+  String get noSolvedYet => 'まだ解いた問題はありません。';
+
+  @override
+  String get yourSolution => 'あなたの解答';
+
+  @override
+  String get noSolutionSaved => 'この数字の解答は保存されていません。';
+
+  @override
+  String get tapSolvedHint => '解いた数字をタップすると解答を表示します。';
+
+  @override
+  String get loadingProgress => '進捗を読み込み中…';
+
+  @override
+  String get settingsTitle => '設定';
+
+  @override
+  String get themeMode => 'テーマ';
+
+  @override
+  String get themeSystem => 'システム';
+
+  @override
+  String get themeLight => 'ライト';
+
+  @override
+  String get themeDark => 'ダーク';
+
+  @override
+  String get fontSize => '文字サイズ';
+
+  @override
+  String get fontFamily => 'フォント';
+
+  @override
+  String get seedColor => 'シードカラー';
+
+  @override
+  String get presetTheme => 'プリセットテーマ';
+
+  @override
+  String get schemeStyle => 'カラースタイル';
+
+  @override
+  String get moreThemeOptions => 'その他のテーマ設定';
+
+  @override
+  String get schemeTonalSpot => 'トーナルスポット';
+
+  @override
+  String get schemeFidelity => 'フィデリティ';
+
+  @override
+  String get schemeMonochrome => 'モノクローム';
+
+  @override
+  String get schemeNeutral => 'ニュートラル';
+
+  @override
+  String get schemeVibrant => 'ビビッド';
+
+  @override
+  String get schemeExpressive => 'エクスプレッシブ';
+
+  @override
+  String get schemeContent => 'コンテンツ';
+
+  @override
+  String get schemeRainbow => 'レインボー';
+
+  @override
+  String get schemeFruitSalad => 'フルーツサラダ';
+
+  @override
+  String get sound => 'サウンド';
+
+  @override
+  String get soundOn => 'オン';
+
+  @override
+  String get soundOff => 'オフ';
+
+  @override
+  String get soundVolume => '音量';
+
+  @override
+  String get helpTitle => '遊び方';
+
+  @override
+  String get helpBody =>
+      '4つの数字がこの順番で出されます。最初の数字の前、数字の間、最後の数字の後のすき間に記号を置いて、= の両辺を等しくしましょう。\n\n• すき間をタップして選び（ハイライトされます）、記号をタップするとそこに置けます。記号を直接すき間にドラッグしてもかまいません。\n• 式は空の状態から始まります。= は真ん中に固定されていません。等式が成り立つ位置に置きましょう。\n• 空いたすき間は数字をつなげます。3 と 4 が並ぶと 34 になります。\n• 記号を消すには、式の外へドラッグします。「元に戻す」で直前の変更を取り消せます。\n• 初級では平方根、立方根、階乗、べき乗、絶対値、床関数、天井関数が使えます。割り切れない割り算もこのレベルでのみ使えます。\n• 中級では床関数と天井関数がなくなります。上級では平方根、階乗、絶対値が残ります。難関では +、−、×、÷、かっこ、絶対値のみです。\n• スキップすると数字が変わります。解いた数字は再び出ません。\n• アカウントなしでも遊べます。「アカウント」タブでログインすると、進捗をクラウドに保存できます。';
+
+  @override
+  String get operatorsForLevel => 'このレベルの演算子';
+
+  @override
+  String get puzzleNumber => '数字';
+
+  @override
+  String get guestBanner => 'ゲストとしてプレイ中 — 進捗はこの端末に保存され、ログインするとアカウントに引き継がれます。';
+
+  @override
+  String get firebaseMissing => 'Firebase が設定されていません。オフラインのゲストモードを使用します。';
+
+  @override
+  String get fontRoboto => 'Roboto';
+
+  @override
+  String get fontGaramond => 'Garamond';
+
+  @override
+  String get fontHelvetica => 'Helvetica 風';
+
+  @override
+  String get fontMono => 'Courier';
+
+  @override
+  String get presetOcean => 'オーシャンフォージ';
+
+  @override
+  String get presetEmber => '残り火';
+
+  @override
+  String get presetForest => '森';
+
+  @override
+  String get presetSlate => 'スレート';
+
+  @override
+  String get presetCustom => 'カスタムシード';
+
+  @override
+  String get navAccount => 'アカウント';
+
+  @override
+  String get accountTitle => 'アカウント';
+
+  @override
+  String get signedInAs => 'ログイン中のアカウント';
+
+  @override
+  String get guestAccount => 'ゲスト';
+
+  @override
+  String get guestAccountBody =>
+      'アカウントなしでプレイしています。ログインすると進捗をクラウドに保存し、どの端末でも続きから遊べます。';
+
+  @override
+  String get signInOrRegister => 'ログインまたはアカウント作成';
+
+  @override
+  String get signOutConfirmTitle => 'ログアウトしますか？';
+
+  @override
+  String get signOutConfirmBody => '進捗はクラウドに保存されています。ログアウト後はゲストとしてプレイを続けます。';
+
+  @override
+  String get cancel => 'キャンセル';
+
+  @override
+  String get undo => '元に戻す';
+
+  @override
+  String get back => '戻る';
+
+  @override
+  String get chooseLanguage => '言語を選択';
+
+  @override
+  String get signInMethod => 'ログイン方法';
+
+  @override
+  String get methodGoogle => 'Google';
+
+  @override
+  String get methodEmail => 'メールとパスワード';
+
+  @override
+  String get loginOptional => 'ログインは任意です。アカウントを作成すると、進捗をクラウドに保存できます。';
+}

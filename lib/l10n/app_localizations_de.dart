@@ -1,0 +1,327 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for German (`de`).
+class AppLocalizationsDe extends AppLocalizations {
+  AppLocalizationsDe([String locale = 'de']) : super(locale);
+
+  @override
+  String get appTitle => 'Emplake';
+
+  @override
+  String get teamMembers => 'Pedro & Partner';
+
+  @override
+  String get loginSubtitle => 'Bilde wahre Gleichungen aus vier Ziffern';
+
+  @override
+  String get signInEmail => 'Mit E-Mail anmelden';
+
+  @override
+  String get signIn => 'Anmelden';
+
+  @override
+  String get register => 'Registrieren';
+
+  @override
+  String get orSignInWith => 'Oder anmelden mit';
+
+  @override
+  String get signInGoogle => 'Mit Google anmelden';
+
+  @override
+  String get signOut => 'Abmelden';
+
+  @override
+  String get continueAsGuest => 'Ohne Konto spielen';
+
+  @override
+  String get authFieldsRequired => 'Gib E-Mail und Passwort ein.';
+
+  @override
+  String get passwordTooShort =>
+      'Das Passwort muss mindestens 6 Zeichen lang sein.';
+
+  @override
+  String get email => 'E-Mail';
+
+  @override
+  String get password => 'Passwort';
+
+  @override
+  String get language => 'Sprache';
+
+  @override
+  String get navGame => 'Spielen';
+
+  @override
+  String get navProgress => 'Fortschritt';
+
+  @override
+  String get navHelp => 'Hilfe';
+
+  @override
+  String get navSettings => 'Einstellungen';
+
+  @override
+  String get difficulty => 'Schwierigkeit';
+
+  @override
+  String get easy => 'Leicht';
+
+  @override
+  String get intermediate => 'Mittel';
+
+  @override
+  String get advanced => 'Fortgeschritten';
+
+  @override
+  String get hard => 'Schwer';
+
+  @override
+  String get verify => 'Prüfen';
+
+  @override
+  String get skip => 'Überspringen';
+
+  @override
+  String get clear => 'Leeren';
+
+  @override
+  String get nextPuzzle => 'Weiter';
+
+  @override
+  String get showSolutionSteps => 'Schritte zeigen';
+
+  @override
+  String get hideSolutionSteps => 'Schritte ausblenden';
+
+  @override
+  String get correct => 'Richtig! Die Gleichung stimmt.';
+
+  @override
+  String get incorrect => 'Nicht gleich. Versuch es noch mal.';
+
+  @override
+  String get nonIntegerDivision =>
+      'Nicht ganzzahlige Division ist nur auf Leicht erlaubt.';
+
+  @override
+  String get invalidExpression => 'Ungültiger Ausdruck.';
+
+  @override
+  String get missingEquals => 'Setze genau ein Gleichheitszeichen (=).';
+
+  @override
+  String get selectSlot =>
+      'Tippe auf eine Lücke, um sie auszuwählen, dann auf ein Zeichen. Du kannst Zeichen auch in die Lücken ziehen. Zieh ein Zeichen vom Feld, um es zu entfernen.';
+
+  @override
+  String get latexPreview => 'LaTeX-Vorschau';
+
+  @override
+  String get copyLatex => 'LaTeX kopieren';
+
+  @override
+  String get latexCopied => 'LaTeX kopiert';
+
+  @override
+  String get score => 'Punkte';
+
+  @override
+  String get solvedCount => 'Gelöst';
+
+  @override
+  String get skippedCount => 'Übersprungen';
+
+  @override
+  String get noSolvedYet => 'Noch keine Rätsel gelöst.';
+
+  @override
+  String get yourSolution => 'Deine Lösung';
+
+  @override
+  String get noSolutionSaved => 'Für diese Zahl ist keine Lösung gespeichert.';
+
+  @override
+  String get tapSolvedHint =>
+      'Tippe auf eine gelöste Zahl, um deine Lösung zu sehen.';
+
+  @override
+  String get loadingProgress => 'Fortschritt wird geladen…';
+
+  @override
+  String get settingsTitle => 'Einstellungen';
+
+  @override
+  String get themeMode => 'Design';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get themeLight => 'Hell';
+
+  @override
+  String get themeDark => 'Dunkel';
+
+  @override
+  String get fontSize => 'Schriftgröße';
+
+  @override
+  String get fontFamily => 'Schriftart';
+
+  @override
+  String get seedColor => 'Grundfarbe';
+
+  @override
+  String get presetTheme => 'Vorlagen';
+
+  @override
+  String get schemeStyle => 'Farbstil';
+
+  @override
+  String get moreThemeOptions => 'Weitere Design-Optionen';
+
+  @override
+  String get schemeTonalSpot => 'Tonal';
+
+  @override
+  String get schemeFidelity => 'Originalgetreu';
+
+  @override
+  String get schemeMonochrome => 'Monochrom';
+
+  @override
+  String get schemeNeutral => 'Neutral';
+
+  @override
+  String get schemeVibrant => 'Lebhaft';
+
+  @override
+  String get schemeExpressive => 'Ausdrucksstark';
+
+  @override
+  String get schemeContent => 'Inhalt';
+
+  @override
+  String get schemeRainbow => 'Regenbogen';
+
+  @override
+  String get schemeFruitSalad => 'Obstsalat';
+
+  @override
+  String get sound => 'Ton';
+
+  @override
+  String get soundOn => 'An';
+
+  @override
+  String get soundOff => 'Aus';
+
+  @override
+  String get soundVolume => 'Lautstärke';
+
+  @override
+  String get helpTitle => 'So wird gespielt';
+
+  @override
+  String get helpBody =>
+      'Du bekommst vier Ziffern in dieser Reihenfolge. Setze Zeichen in die Lücken vor der ersten Ziffer, dazwischen und nach der letzten, bis beide Seiten von = gleich sind.\n\n• Tippe auf eine Lücke, um sie auszuwählen (sie leuchtet auf), dann auf ein Zeichen, um es dort einzusetzen. Oder zieh ein Zeichen direkt in eine Lücke.\n• Der Ausdruck beginnt leer. = steht nicht automatisch in der Mitte: Setze es dort, wo die Gleichung Sinn ergibt.\n• Eine leere Lücke verbindet Ziffern. 3 und 4 nebeneinander ergeben 34.\n• Um ein Zeichen zu entfernen, zieh es aus dem Ausdruck. Rückgängig macht deine letzte Änderung rückgängig.\n• Leicht bietet zusätzlich Quadratwurzel, Kubikwurzel, Fakultät, Potenz, Betrag, Abrunden und Aufrunden. Nur auf dieser Stufe ist eine nicht ganzzahlige Division erlaubt.\n• Mittel lässt Abrunden und Aufrunden weg. Fortgeschritten behält Quadratwurzel, Fakultät und Betrag. Schwer behält +, −, ×, ÷, Klammern und Betrag.\n• Überspringen tauscht die Zahl aus. Gelöste Zahlen kommen nicht wieder.\n• Du kannst ohne Konto spielen. Melde dich im Tab Konto an, um deinen Fortschritt in der Cloud zu speichern.';
+
+  @override
+  String get operatorsForLevel => 'Operatoren dieser Stufe';
+
+  @override
+  String get puzzleNumber => 'Zahl';
+
+  @override
+  String get guestBanner =>
+      'Du spielst als Gast — der Fortschritt bleibt auf diesem Gerät und wird bei der Anmeldung in dein Konto übernommen.';
+
+  @override
+  String get firebaseMissing =>
+      'Firebase ist nicht konfiguriert. Offline-Gastmodus aktiv.';
+
+  @override
+  String get fontRoboto => 'Roboto';
+
+  @override
+  String get fontGaramond => 'Garamond';
+
+  @override
+  String get fontHelvetica => 'Helvetica-ähnlich';
+
+  @override
+  String get fontMono => 'Courier';
+
+  @override
+  String get presetOcean => 'Ozeanschmiede';
+
+  @override
+  String get presetEmber => 'Glut';
+
+  @override
+  String get presetForest => 'Wald';
+
+  @override
+  String get presetSlate => 'Schiefer';
+
+  @override
+  String get presetCustom => 'Eigene Farbe';
+
+  @override
+  String get navAccount => 'Konto';
+
+  @override
+  String get accountTitle => 'Konto';
+
+  @override
+  String get signedInAs => 'Angemeldet als';
+
+  @override
+  String get guestAccount => 'Gast';
+
+  @override
+  String get guestAccountBody =>
+      'Du spielst ohne Konto. Melde dich an, um deinen Fortschritt in der Cloud zu speichern und auf jedem Gerät weiterzuspielen.';
+
+  @override
+  String get signInOrRegister => 'Anmelden oder Konto erstellen';
+
+  @override
+  String get signOutConfirmTitle => 'Abmelden?';
+
+  @override
+  String get signOutConfirmBody =>
+      'Dein Fortschritt ist in der Cloud gespeichert. Nach dem Abmelden spielst du als Gast weiter.';
+
+  @override
+  String get cancel => 'Abbrechen';
+
+  @override
+  String get undo => 'Rückgängig';
+
+  @override
+  String get back => 'Zurück';
+
+  @override
+  String get chooseLanguage => 'Sprache wählen';
+
+  @override
+  String get signInMethod => 'Anmeldemethode';
+
+  @override
+  String get methodGoogle => 'Google';
+
+  @override
+  String get methodEmail => 'E-Mail und Passwort';
+
+  @override
+  String get loginOptional =>
+      'Die Anmeldung ist optional. Erstelle ein Konto, um deinen Fortschritt in der Cloud zu speichern.';
+}

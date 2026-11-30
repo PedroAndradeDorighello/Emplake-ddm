@@ -9,6 +9,7 @@ import '../core/team.dart';
 import '../l10n/app_localizations.dart';
 import '../providers/auth_provider.dart';
 import '../providers/settings_provider.dart';
+import '../widgets/language_picker.dart';
 
 const _googleWebClientId =
     '726124199747-g6glgjqjhskv6ch1ht8saec4pi0a99ip.apps.googleusercontent.com';
@@ -146,36 +147,34 @@ class _AuthPane extends ConsumerWidget {
       children: [
         Text(l10n.language, style: Theme.of(context).textTheme.titleSmall),
         const SizedBox(height: 8),
-        Row(
-          children: [
-            ChoiceChip(
-              label: const Text('🇧🇷 PT'),
-              selected: settings.locale.languageCode == 'pt',
-              onSelected: (_) => ref
-                  .read(settingsProvider.notifier)
-                  .setLocale(const Locale('pt')),
-            ),
-            const SizedBox(width: 8),
-            ChoiceChip(
-              label: const Text('🇺🇸 EN'),
-              selected: settings.locale.languageCode == 'en',
-              onSelected: (_) => ref
-                  .read(settingsProvider.notifier)
-                  .setLocale(const Locale('en')),
-            ),
-          ],
+        const Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: LanguagePickerButton(),
         ),
         const SizedBox(height: 20),
+        // Login é opcional: o caminho mais curto até o jogo fica em destaque.
+        FilledButton.icon(
+          onPressed: onGuest,
+          style: FilledButton.styleFrom(
+            padding: const EdgeInsets.symmetric(vertical: 16),
+          ),
+          icon: const Icon(Icons.play_arrow_rounded),
+          label: Text(l10n.continueAsGuest),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          l10n.loginOptional,
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+        const Padding(
+          padding: EdgeInsets.symmetric(vertical: 16),
+          child: Divider(),
+        ),
         if (!firebaseReady) ...[
           Text(
             l10n.firebaseMissing,
             style: TextStyle(color: Theme.of(context).colorScheme.error),
-          ),
-          const SizedBox(height: 16),
-          OutlinedButton.icon(
-            onPressed: onGuest,
-            icon: const Icon(Icons.person_outline),
-            label: Text(l10n.continueAsGuest),
           ),
         ] else
           FirebaseUIActions(
@@ -189,16 +188,6 @@ class _AuthPane extends ConsumerWidget {
               showTitle: false,
               showAuthActionSwitch: true,
               showPasswordVisibilityToggle: true,
-              footerBuilder: (context, action) {
-                return Padding(
-                  padding: const EdgeInsets.only(top: 16),
-                  child: OutlinedButton.icon(
-                    onPressed: onGuest,
-                    icon: const Icon(Icons.person_outline),
-                    label: Text(l10n.continueAsGuest),
-                  ),
-                );
-              },
             ),
           ),
       ],

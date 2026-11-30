@@ -18,6 +18,7 @@ class GameViewState {
     this.feedback = VerifyFeedback.none,
     this.resetAnim = 0,
     this.loading = false,
+    this.canUndo = false,
   });
 
   final PuzzleState puzzle;
@@ -25,6 +26,10 @@ class GameViewState {
   final VerifyFeedback feedback;
   final int resetAnim;
   final bool loading;
+  final bool canUndo;
+
+  /// Depois do acerto a equação fica travada até avançar.
+  bool get locked => feedback == VerifyFeedback.correct;
 
   GameViewState copyWith({
     PuzzleState? puzzle,
@@ -32,6 +37,7 @@ class GameViewState {
     VerifyFeedback? feedback,
     int? resetAnim,
     bool? loading,
+    bool? canUndo,
   }) {
     return GameViewState(
       puzzle: puzzle ?? this.puzzle,
@@ -39,6 +45,7 @@ class GameViewState {
       feedback: feedback ?? this.feedback,
       resetAnim: resetAnim ?? this.resetAnim,
       loading: loading ?? this.loading,
+      canUndo: canUndo ?? this.canUndo,
     );
   }
 }
@@ -59,11 +66,13 @@ class GameNotifier extends StateNotifier<GameViewState> {
   final Ref _ref;
   final ProgressRepository _repo;
   final SoundService _sound;
+  final List<PuzzleState> _history = [];
 
-  String get _uid => _ref.read(authProvider)?.uid ?? 'guest_local';
+  String get _uid => _ref.read(authProvider).uid;
 
   Future<void> _bootstrap() async {
-    final progress = await _repo.load(_uid);
+    final progress = await _loadWithGuestMerge();
+    if (!mounted) return;
     const d = Difficulty.easy;
     final n = nextPuzzleNumber(
       solved: progress.solved,
@@ -76,20 +85,54 @@ class GameNotifier extends StateNotifier<GameViewState> {
     );
   }
 
+  /// O progresso jogado como convidado passa para a conta no primeiro login.
+  Future<UserProgress> _loadWithGuestMerge() async {
+    final uid = _uid;
+    final own = await _repo.load(uid);
+    if (uid == kGuestUid) return own;
+    final guest = await _repo.load(kGuestUid);
+    if (guest.solved.isEmpty && guest.skipped.isEmpty) return own;
+    final merged = mergeGuestInto(own, guest);
+    await _repo.save(uid, merged);
+    await _repo.save(kGuestUid, const UserProgress());
+    return merged;
+  }
+
+  /// Troca a expressão guardando a anterior para "Desfazer".
+  void _edit(PuzzleState next, {bool sound = true}) {
+    if (identical(next, state.puzzle)) return;
+    _history.add(state.puzzle);
+    if (_history.length > 100) _history.removeAt(0);
+    state = state.copyWith(
+      puzzle: next,
+      feedback: VerifyFeedback.none,
+      canUndo: true,
+    );
+    if (sound) _sound.playPlace();
+  }
+
+  void _newPuzzle(int number, Difficulty d, UserProgress progress) {
+    _history.clear();
+    state = GameViewState(
+      puzzle: PuzzleState(digits: digitsOf(number), difficulty: d),
+      progress: progress,
+      resetAnim: state.resetAnim + 1,
+    );
+  }
+
   Future<void> reloadProgress() async {
     state = state.copyWith(loading: true);
     final progress = await _repo.load(_uid);
+    if (!mounted) return;
     final d = state.puzzle.difficulty;
     final n = nextPuzzleNumber(
       solved: progress.solved,
       skipped: progress.skipped,
       difficulty: d,
     );
+    _history.clear();
     state = GameViewState(
-      puzzle: PuzzleState(
-        digits: digitsOf(n),
-        difficulty: d,
-      ),
+      puzzle: PuzzleState(digits: digitsOf(n), difficulty: d),
       progress: progress,
     );
   }
@@ -101,13 +144,11 @@ class GameNotifier extends StateNotifier<GameViewState> {
       skipped: state.progress.skipped,
       difficulty: d,
     );
-    state = state.copyWith(
-      puzzle: PuzzleState(digits: digitsOf(n), difficulty: d),
-      feedback: VerifyFeedback.none,
-    );
+    _newPuzzle(n, d, state.progress);
   }
 
   void selectSlot(SlotId id) {
+    if (state.locked) return;
     state = state.copyWith(
       puzzle: state.puzzle.copyWith(selectedSlot: id),
       feedback: VerifyFeedback.none,
@@ -115,49 +156,51 @@ class GameNotifier extends StateNotifier<GameViewState> {
   }
 
   void stamp(String op) {
-    state = state.copyWith(
-      puzzle: state.puzzle.stamp(op),
-      feedback: VerifyFeedback.none,
-    );
-    _sound.playPlace();
+    if (state.locked) return;
+    _edit(state.puzzle.stamp(op));
   }
 
   void drop(SlotId target, OpDrag drag, int index) {
-    final next = state.puzzle.place(
+    if (state.locked) return;
+    _edit(state.puzzle.place(
       target,
       index,
       drag.op,
       from: drag.slot,
       fromIndex: drag.index,
-    );
-    if (identical(next, state.puzzle)) return;
-    state = state.copyWith(puzzle: next, feedback: VerifyFeedback.none);
-    _sound.playPlace();
+    ));
   }
 
   void removePlaced(SlotId slot, int index) {
-    state = state.copyWith(
-      puzzle: state.puzzle.removeAt(slot, index),
-      feedback: VerifyFeedback.none,
-    );
+    if (state.locked) return;
+    _edit(state.puzzle.removeAt(slot, index), sound: false);
   }
 
   void backspace() {
+    if (state.locked) return;
+    _edit(state.puzzle.backspace(), sound: false);
+  }
+
+  void undo() {
+    if (state.locked || _history.isEmpty) return;
+    final prev = _history.removeLast();
     state = state.copyWith(
-      puzzle: state.puzzle.backspace(),
+      puzzle: prev,
       feedback: VerifyFeedback.none,
+      canUndo: _history.isNotEmpty,
     );
   }
 
   void clearOps() {
-    state = state.copyWith(
-      puzzle: state.puzzle.clearOperators(),
-      feedback: VerifyFeedback.none,
-      resetAnim: state.resetAnim + 1,
-    );
+    if (state.locked) return;
+    final cleared = state.puzzle.clearOperators();
+    if (cleared.displayExpression == state.puzzle.displayExpression) return;
+    _edit(cleared, sound: false);
+    state = state.copyWith(resetAnim: state.resetAnim + 1);
   }
 
   Future<void> verify() async {
+    if (state.locked) return;
     final result = evaluateExpression(
       state.puzzle.displayExpression,
       state.puzzle.difficulty,
@@ -180,7 +223,7 @@ class GameNotifier extends StateNotifier<GameViewState> {
       final d = state.puzzle.difficulty;
       final expr = state.puzzle.displayExpression;
       final nextProgress = state.progress.copyWith(
-        score: state.progress.score + _pointsFor(d),
+        score: state.progress.score + pointsFor(d),
         solved: state.progress.withSolved(solvedNum),
         solutions: {
           ...state.progress.solutions,
@@ -208,47 +251,50 @@ class GameNotifier extends StateNotifier<GameViewState> {
       skipped: state.progress.skipped,
       difficulty: d,
     );
-    state = GameViewState(
-      puzzle: PuzzleState(
-        digits: digitsOf(next),
-        difficulty: d,
-      ),
-      progress: state.progress,
-      resetAnim: state.resetAnim + 1,
-    );
+    _newPuzzle(next, d, state.progress);
   }
 
   Future<void> skip() async {
+    if (state.locked) return;
     final num = state.puzzle.number;
     final nextProgress = state.progress.copyWith(
       skipped: {...state.progress.skipped, num},
     );
-    await _repo.save(_uid, nextProgress);
     final d = state.puzzle.difficulty;
     final next = nextPuzzleNumber(
       solved: nextProgress.solved,
       skipped: nextProgress.skipped,
       difficulty: d,
     );
-    state = GameViewState(
-      puzzle: PuzzleState(
-        digits: digitsOf(next),
-        difficulty: d,
-      ),
-      progress: nextProgress,
-      resetAnim: state.resetAnim + 1,
-    );
+    // Troca o número na hora; a gravação na nuvem segue em segundo plano.
+    _newPuzzle(next, d, nextProgress);
+    await _repo.save(_uid, nextProgress);
   }
+}
 
-  int _pointsFor(Difficulty d) => switch (d) {
-        Difficulty.easy => 1,
-        Difficulty.intermediate => 2,
-        Difficulty.advanced => 3,
-        Difficulty.hard => 5,
-      };
+const kGuestUid = 'guest_local';
+
+int pointsFor(Difficulty d) => switch (d) {
+      Difficulty.easy => 1,
+      Difficulty.intermediate => 2,
+      Difficulty.advanced => 3,
+      Difficulty.hard => 5,
+    };
+
+/// Junta o progresso de convidado ao da conta, somando pontos só de números novos.
+UserProgress mergeGuestInto(UserProgress account, UserProgress guest) {
+  var bonus = 0;
+  for (final n in guest.solved) {
+    if (account.solved.contains(n)) continue;
+    bonus += pointsFor(guest.solutions[n]?.difficulty ?? Difficulty.easy);
+  }
+  return account.mergeWith(guest).copyWith(score: account.score + bonus);
 }
 
 final gameProvider = StateNotifierProvider<GameNotifier, GameViewState>((ref) {
+  // Recria o jogo quando o usuário muda (convidado → conta, logout…), para
+  // nunca gravar o progresso de um usuário no documento de outro.
+  ref.watch(authProvider.select((a) => a.uid));
   return GameNotifier(
     ref,
     ref.watch(progressRepositoryProvider),
@@ -258,6 +304,6 @@ final gameProvider = StateNotifierProvider<GameNotifier, GameViewState>((ref) {
 
 /// Future usado pela tela de progresso com FutureBuilder.
 final progressFutureProvider = FutureProvider<UserProgress>((ref) async {
-  final uid = ref.watch(authProvider)?.uid ?? 'guest_local';
+  final uid = ref.watch(authProvider).uid;
   return ref.watch(progressRepositoryProvider).load(uid);
 });

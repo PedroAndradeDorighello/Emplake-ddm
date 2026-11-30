@@ -1,0 +1,326 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Arabic (`ar`).
+class AppLocalizationsAr extends AppLocalizations {
+  AppLocalizationsAr([String locale = 'ar']) : super(locale);
+
+  @override
+  String get appTitle => 'Emplake';
+
+  @override
+  String get teamMembers => 'بيدرو وشريكه';
+
+  @override
+  String get loginSubtitle => 'كوّن معادلات صحيحة من أربعة أرقام';
+
+  @override
+  String get signInEmail => 'تسجيل الدخول بالبريد الإلكتروني';
+
+  @override
+  String get signIn => 'تسجيل الدخول';
+
+  @override
+  String get register => 'إنشاء حساب';
+
+  @override
+  String get orSignInWith => 'أو سجّل الدخول باستخدام';
+
+  @override
+  String get signInGoogle => 'تسجيل الدخول باستخدام Google';
+
+  @override
+  String get signOut => 'تسجيل الخروج';
+
+  @override
+  String get continueAsGuest => 'العب بدون حساب';
+
+  @override
+  String get authFieldsRequired => 'أدخل البريد الإلكتروني وكلمة المرور.';
+
+  @override
+  String get passwordTooShort =>
+      'يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.';
+
+  @override
+  String get email => 'البريد الإلكتروني';
+
+  @override
+  String get password => 'كلمة المرور';
+
+  @override
+  String get language => 'اللغة';
+
+  @override
+  String get navGame => 'العب';
+
+  @override
+  String get navProgress => 'التقدّم';
+
+  @override
+  String get navHelp => 'مساعدة';
+
+  @override
+  String get navSettings => 'الإعدادات';
+
+  @override
+  String get difficulty => 'الصعوبة';
+
+  @override
+  String get easy => 'سهل';
+
+  @override
+  String get intermediate => 'متوسط';
+
+  @override
+  String get advanced => 'متقدّم';
+
+  @override
+  String get hard => 'صعب';
+
+  @override
+  String get verify => 'تحقّق';
+
+  @override
+  String get skip => 'تخطي';
+
+  @override
+  String get clear => 'مسح';
+
+  @override
+  String get nextPuzzle => 'التالي';
+
+  @override
+  String get showSolutionSteps => 'إظهار الخطوات';
+
+  @override
+  String get hideSolutionSteps => 'إخفاء الخطوات';
+
+  @override
+  String get correct => 'صحيح! المعادلة صحيحة.';
+
+  @override
+  String get incorrect => 'الطرفان غير متساويين. حاول مرة أخرى.';
+
+  @override
+  String get nonIntegerDivision =>
+      'القسمة التي لا تعطي عددًا صحيحًا مسموحة فقط في المستوى السهل.';
+
+  @override
+  String get invalidExpression => 'تعبير غير صالح.';
+
+  @override
+  String get missingEquals => 'ضع علامة يساوي (=) واحدة فقط.';
+
+  @override
+  String get selectSlot =>
+      'اضغط على فراغ لتحديده، ثم اضغط على علامة. يمكنك أيضًا سحب العلامات إلى الفراغات. اسحب العلامة خارج اللوحة لإزالتها.';
+
+  @override
+  String get latexPreview => 'معاينة LaTeX';
+
+  @override
+  String get copyLatex => 'نسخ LaTeX';
+
+  @override
+  String get latexCopied => 'تم نسخ LaTeX';
+
+  @override
+  String get score => 'النقاط';
+
+  @override
+  String get solvedCount => 'المحلولة';
+
+  @override
+  String get skippedCount => 'المتخطّاة';
+
+  @override
+  String get noSolvedYet => 'لم تحلّ أي لغز بعد.';
+
+  @override
+  String get yourSolution => 'حلّك';
+
+  @override
+  String get noSolutionSaved => 'لا يوجد حل محفوظ لهذا الرقم.';
+
+  @override
+  String get tapSolvedHint => 'اضغط على رقم محلول لعرض حلّك.';
+
+  @override
+  String get loadingProgress => 'جارٍ تحميل تقدّمك…';
+
+  @override
+  String get settingsTitle => 'الإعدادات';
+
+  @override
+  String get themeMode => 'المظهر';
+
+  @override
+  String get themeSystem => 'النظام';
+
+  @override
+  String get themeLight => 'فاتح';
+
+  @override
+  String get themeDark => 'داكن';
+
+  @override
+  String get fontSize => 'حجم الخط';
+
+  @override
+  String get fontFamily => 'الخط';
+
+  @override
+  String get seedColor => 'اللون الأساسي';
+
+  @override
+  String get presetTheme => 'سمات جاهزة';
+
+  @override
+  String get schemeStyle => 'نمط الألوان';
+
+  @override
+  String get moreThemeOptions => 'المزيد من خيارات المظهر';
+
+  @override
+  String get schemeTonalSpot => 'لمسة لونية';
+
+  @override
+  String get schemeFidelity => 'مطابق';
+
+  @override
+  String get schemeMonochrome => 'أحادي اللون';
+
+  @override
+  String get schemeNeutral => 'محايد';
+
+  @override
+  String get schemeVibrant => 'زاهٍ';
+
+  @override
+  String get schemeExpressive => 'معبّر';
+
+  @override
+  String get schemeContent => 'حسب المحتوى';
+
+  @override
+  String get schemeRainbow => 'قوس قزح';
+
+  @override
+  String get schemeFruitSalad => 'سلطة فواكه';
+
+  @override
+  String get sound => 'الصوت';
+
+  @override
+  String get soundOn => 'تشغيل';
+
+  @override
+  String get soundOff => 'إيقاف';
+
+  @override
+  String get soundVolume => 'مستوى الصوت';
+
+  @override
+  String get helpTitle => 'طريقة اللعب';
+
+  @override
+  String get helpBody =>
+      'تحصل على أربعة أرقام بهذا الترتيب. ضع العلامات في الفراغات قبل الرقم الأول وبين الأرقام وبعد الأخير، حتى يتساوى طرفا =.\n\n• اضغط على فراغ لتحديده (سيُضاء)، ثم اضغط على علامة لوضعها فيه. أو اسحب العلامة مباشرة إلى الفراغ.\n• يبدأ التعبير فارغًا. لا توضع = في المنتصف تلقائيًا: ضعها حيث تكون المساواة منطقية.\n• الفراغ المتروك فارغًا يدمج الأرقام. 3 و4 متجاوران يصبحان 34.\n• لإزالة علامة، اسحبها خارج التعبير. زر التراجع يلغي آخر تغيير.\n• المستوى السهل يضيف الجذر التربيعي والجذر التكعيبي والمضروب والأس والقيمة المطلقة والأرضية والسقف. هذا المستوى وحده يسمح بقسمة لا تعطي عددًا صحيحًا.\n• المتوسط يحذف الأرضية والسقف. المتقدّم يُبقي الجذر التربيعي والمضروب والقيمة المطلقة. الصعب يُبقي +، −، ×، ÷، والأقواس والقيمة المطلقة.\n• التخطي يستبدل الرقم. الأرقام المحلولة لا تظهر مرة أخرى.\n• يمكنك اللعب بدون حساب. سجّل الدخول من تبويب الحساب لحفظ تقدّمك في السحابة.';
+
+  @override
+  String get operatorsForLevel => 'عمليات هذا المستوى';
+
+  @override
+  String get puzzleNumber => 'الرقم';
+
+  @override
+  String get guestBanner =>
+      'تلعب كضيف — يُحفظ التقدّم على هذا الجهاز ويُنقل إلى حسابك عند تسجيل الدخول.';
+
+  @override
+  String get firebaseMissing =>
+      'لم يتم إعداد Firebase. يتم استخدام وضع الضيف دون اتصال.';
+
+  @override
+  String get fontRoboto => 'Roboto';
+
+  @override
+  String get fontGaramond => 'Garamond';
+
+  @override
+  String get fontHelvetica => 'شبيه Helvetica';
+
+  @override
+  String get fontMono => 'Courier';
+
+  @override
+  String get presetOcean => 'المحيط';
+
+  @override
+  String get presetEmber => 'الجمر';
+
+  @override
+  String get presetForest => 'الغابة';
+
+  @override
+  String get presetSlate => 'الإردواز';
+
+  @override
+  String get presetCustom => 'لون مخصص';
+
+  @override
+  String get navAccount => 'الحساب';
+
+  @override
+  String get accountTitle => 'الحساب';
+
+  @override
+  String get signedInAs => 'مسجّل الدخول باسم';
+
+  @override
+  String get guestAccount => 'ضيف';
+
+  @override
+  String get guestAccountBody =>
+      'أنت تلعب بدون حساب. سجّل الدخول لحفظ تقدّمك في السحابة والمتابعة على أي جهاز.';
+
+  @override
+  String get signInOrRegister => 'سجّل الدخول أو أنشئ حسابًا';
+
+  @override
+  String get signOutConfirmTitle => 'تسجيل الخروج؟';
+
+  @override
+  String get signOutConfirmBody =>
+      'تقدّمك محفوظ في السحابة. بعد تسجيل الخروج ستواصل اللعب كضيف.';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get undo => 'تراجع';
+
+  @override
+  String get back => 'رجوع';
+
+  @override
+  String get chooseLanguage => 'اختر اللغة';
+
+  @override
+  String get signInMethod => 'طريقة تسجيل الدخول';
+
+  @override
+  String get methodGoogle => 'Google';
+
+  @override
+  String get methodEmail => 'البريد الإلكتروني وكلمة المرور';
+
+  @override
+  String get loginOptional =>
+      'تسجيل الدخول اختياري. أنشئ حسابًا لحفظ تقدّمك في السحابة.';
+}

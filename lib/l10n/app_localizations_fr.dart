@@ -1,0 +1,327 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for French (`fr`).
+class AppLocalizationsFr extends AppLocalizations {
+  AppLocalizationsFr([String locale = 'fr']) : super(locale);
+
+  @override
+  String get appTitle => 'Emplake';
+
+  @override
+  String get teamMembers => 'Pedro & Partenaire';
+
+  @override
+  String get loginSubtitle => 'Formez des égalités vraies avec quatre chiffres';
+
+  @override
+  String get signInEmail => 'Se connecter par e-mail';
+
+  @override
+  String get signIn => 'Se connecter';
+
+  @override
+  String get register => 'S\'inscrire';
+
+  @override
+  String get orSignInWith => 'Ou se connecter avec';
+
+  @override
+  String get signInGoogle => 'Se connecter avec Google';
+
+  @override
+  String get signOut => 'Se déconnecter';
+
+  @override
+  String get continueAsGuest => 'Jouer sans compte';
+
+  @override
+  String get authFieldsRequired => 'Saisissez l\'e-mail et le mot de passe.';
+
+  @override
+  String get passwordTooShort =>
+      'Le mot de passe doit contenir au moins 6 caractères.';
+
+  @override
+  String get email => 'E-mail';
+
+  @override
+  String get password => 'Mot de passe';
+
+  @override
+  String get language => 'Langue';
+
+  @override
+  String get navGame => 'Jouer';
+
+  @override
+  String get navProgress => 'Progression';
+
+  @override
+  String get navHelp => 'Aide';
+
+  @override
+  String get navSettings => 'Réglages';
+
+  @override
+  String get difficulty => 'Difficulté';
+
+  @override
+  String get easy => 'Facile';
+
+  @override
+  String get intermediate => 'Intermédiaire';
+
+  @override
+  String get advanced => 'Avancé';
+
+  @override
+  String get hard => 'Difficile';
+
+  @override
+  String get verify => 'Vérifier';
+
+  @override
+  String get skip => 'Passer';
+
+  @override
+  String get clear => 'Effacer';
+
+  @override
+  String get nextPuzzle => 'Suivant';
+
+  @override
+  String get showSolutionSteps => 'Voir les étapes';
+
+  @override
+  String get hideSolutionSteps => 'Masquer les étapes';
+
+  @override
+  String get correct => 'Bravo ! L\'égalité est vraie.';
+
+  @override
+  String get incorrect => 'Pas égal. Réessayez.';
+
+  @override
+  String get nonIntegerDivision =>
+      'La division non entière n\'est autorisée qu\'en Facile.';
+
+  @override
+  String get invalidExpression => 'Expression invalide.';
+
+  @override
+  String get missingEquals => 'Placez exactement un signe égal (=).';
+
+  @override
+  String get selectSlot =>
+      'Touchez un espace pour le sélectionner, puis touchez un signe. Vous pouvez aussi faire glisser les signes dans les espaces. Faites glisser un signe hors du plateau pour le retirer.';
+
+  @override
+  String get latexPreview => 'Aperçu LaTeX';
+
+  @override
+  String get copyLatex => 'Copier le LaTeX';
+
+  @override
+  String get latexCopied => 'LaTeX copié';
+
+  @override
+  String get score => 'Score';
+
+  @override
+  String get solvedCount => 'Résolus';
+
+  @override
+  String get skippedCount => 'Passés';
+
+  @override
+  String get noSolvedYet => 'Aucune énigme résolue pour l\'instant.';
+
+  @override
+  String get yourSolution => 'Votre solution';
+
+  @override
+  String get noSolutionSaved => 'Aucune solution enregistrée pour ce nombre.';
+
+  @override
+  String get tapSolvedHint =>
+      'Touchez un nombre résolu pour voir votre solution.';
+
+  @override
+  String get loadingProgress => 'Chargement de votre progression…';
+
+  @override
+  String get settingsTitle => 'Réglages';
+
+  @override
+  String get themeMode => 'Thème';
+
+  @override
+  String get themeSystem => 'Système';
+
+  @override
+  String get themeLight => 'Clair';
+
+  @override
+  String get themeDark => 'Sombre';
+
+  @override
+  String get fontSize => 'Taille du texte';
+
+  @override
+  String get fontFamily => 'Police';
+
+  @override
+  String get seedColor => 'Couleur de base';
+
+  @override
+  String get presetTheme => 'Thèmes prédéfinis';
+
+  @override
+  String get schemeStyle => 'Style de couleur';
+
+  @override
+  String get moreThemeOptions => 'Plus d\'options de thème';
+
+  @override
+  String get schemeTonalSpot => 'Tonal';
+
+  @override
+  String get schemeFidelity => 'Fidélité';
+
+  @override
+  String get schemeMonochrome => 'Monochrome';
+
+  @override
+  String get schemeNeutral => 'Neutre';
+
+  @override
+  String get schemeVibrant => 'Vif';
+
+  @override
+  String get schemeExpressive => 'Expressif';
+
+  @override
+  String get schemeContent => 'Contenu';
+
+  @override
+  String get schemeRainbow => 'Arc-en-ciel';
+
+  @override
+  String get schemeFruitSalad => 'Salade de fruits';
+
+  @override
+  String get sound => 'Son';
+
+  @override
+  String get soundOn => 'Activé';
+
+  @override
+  String get soundOff => 'Désactivé';
+
+  @override
+  String get soundVolume => 'Volume';
+
+  @override
+  String get helpTitle => 'Comment jouer';
+
+  @override
+  String get helpBody =>
+      'Vous recevez quatre chiffres dans cet ordre. Placez des signes dans les espaces avant le premier chiffre, entre eux et après le dernier, jusqu\'à ce que les deux côtés du = soient égaux.\n\n• Touchez un espace pour le sélectionner (il s\'illumine), puis touchez un signe pour l\'y placer. Ou faites glisser un signe directement dans un espace.\n• L\'expression commence vide. Le = n\'est pas placé au milieu : mettez-le là où l\'égalité a du sens.\n• Un espace vide accole les chiffres. 3 et 4 côte à côte donnent 34.\n• Pour retirer un signe, faites-le glisser hors de l\'expression. Annuler défait votre dernière modification.\n• Facile ajoute racine carrée, racine cubique, factorielle, puissance, valeur absolue, partie entière inférieure et supérieure. Seul ce niveau autorise une division non entière.\n• Intermédiaire retire les parties entières. Avancé garde racine carrée, factorielle et valeur absolue. Difficile garde +, −, ×, ÷, parenthèses et valeur absolue.\n• Passer change le nombre. Ceux déjà résolus ne reviennent pas.\n• Vous pouvez jouer sans compte. Connectez-vous dans l\'onglet Compte pour sauvegarder votre progression dans le cloud.';
+
+  @override
+  String get operatorsForLevel => 'Opérateurs de ce niveau';
+
+  @override
+  String get puzzleNumber => 'Nombre';
+
+  @override
+  String get guestBanner =>
+      'Mode invité — la progression reste sur cet appareil et passe sur votre compte quand vous vous connectez.';
+
+  @override
+  String get firebaseMissing =>
+      'Firebase n\'est pas configuré. Mode invité hors ligne.';
+
+  @override
+  String get fontRoboto => 'Roboto';
+
+  @override
+  String get fontGaramond => 'Garamond';
+
+  @override
+  String get fontHelvetica => 'Type Helvetica';
+
+  @override
+  String get fontMono => 'Courier';
+
+  @override
+  String get presetOcean => 'Forge océane';
+
+  @override
+  String get presetEmber => 'Braise';
+
+  @override
+  String get presetForest => 'Forêt';
+
+  @override
+  String get presetSlate => 'Ardoise';
+
+  @override
+  String get presetCustom => 'Couleur perso';
+
+  @override
+  String get navAccount => 'Compte';
+
+  @override
+  String get accountTitle => 'Compte';
+
+  @override
+  String get signedInAs => 'Connecté en tant que';
+
+  @override
+  String get guestAccount => 'Invité';
+
+  @override
+  String get guestAccountBody =>
+      'Vous jouez sans compte. Connectez-vous pour sauvegarder votre progression dans le cloud et continuer sur n\'importe quel appareil.';
+
+  @override
+  String get signInOrRegister => 'Se connecter ou créer un compte';
+
+  @override
+  String get signOutConfirmTitle => 'Se déconnecter ?';
+
+  @override
+  String get signOutConfirmBody =>
+      'Votre progression est enregistrée dans le cloud. Après la déconnexion, vous continuez en tant qu\'invité.';
+
+  @override
+  String get cancel => 'Annuler';
+
+  @override
+  String get undo => 'Annuler';
+
+  @override
+  String get back => 'Retour';
+
+  @override
+  String get chooseLanguage => 'Choisir la langue';
+
+  @override
+  String get signInMethod => 'Mode de connexion';
+
+  @override
+  String get methodGoogle => 'Google';
+
+  @override
+  String get methodEmail => 'E-mail et mot de passe';
+
+  @override
+  String get loginOptional =>
+      'La connexion est facultative. Créez un compte pour garder votre progression dans le cloud.';
+}

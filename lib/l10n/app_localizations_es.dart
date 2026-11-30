@@ -1,0 +1,326 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Spanish Castilian (`es`).
+class AppLocalizationsEs extends AppLocalizations {
+  AppLocalizationsEs([String locale = 'es']) : super(locale);
+
+  @override
+  String get appTitle => 'Emplake';
+
+  @override
+  String get teamMembers => 'Pedro & Compañero';
+
+  @override
+  String get loginSubtitle => 'Forma igualdades verdaderas con cuatro dígitos';
+
+  @override
+  String get signInEmail => 'Iniciar sesión con correo';
+
+  @override
+  String get signIn => 'Iniciar sesión';
+
+  @override
+  String get register => 'Registrarse';
+
+  @override
+  String get orSignInWith => 'O inicia sesión con';
+
+  @override
+  String get signInGoogle => 'Iniciar sesión con Google';
+
+  @override
+  String get signOut => 'Cerrar sesión';
+
+  @override
+  String get continueAsGuest => 'Jugar sin cuenta';
+
+  @override
+  String get authFieldsRequired => 'Introduce correo y contraseña.';
+
+  @override
+  String get passwordTooShort =>
+      'La contraseña debe tener al menos 6 caracteres.';
+
+  @override
+  String get email => 'Correo';
+
+  @override
+  String get password => 'Contraseña';
+
+  @override
+  String get language => 'Idioma';
+
+  @override
+  String get navGame => 'Jugar';
+
+  @override
+  String get navProgress => 'Progreso';
+
+  @override
+  String get navHelp => 'Ayuda';
+
+  @override
+  String get navSettings => 'Ajustes';
+
+  @override
+  String get difficulty => 'Dificultad';
+
+  @override
+  String get easy => 'Fácil';
+
+  @override
+  String get intermediate => 'Intermedio';
+
+  @override
+  String get advanced => 'Avanzado';
+
+  @override
+  String get hard => 'Difícil';
+
+  @override
+  String get verify => 'Comprobar';
+
+  @override
+  String get skip => 'Saltar';
+
+  @override
+  String get clear => 'Borrar';
+
+  @override
+  String get nextPuzzle => 'Siguiente';
+
+  @override
+  String get showSolutionSteps => 'Ver pasos';
+
+  @override
+  String get hideSolutionSteps => 'Ocultar pasos';
+
+  @override
+  String get correct => '¡Correcto! La igualdad es verdadera.';
+
+  @override
+  String get incorrect => 'No es igual. Inténtalo de nuevo.';
+
+  @override
+  String get nonIntegerDivision =>
+      'La división no entera solo se permite en Fácil.';
+
+  @override
+  String get invalidExpression => 'Expresión no válida.';
+
+  @override
+  String get missingEquals => 'Coloca exactamente un signo igual (=).';
+
+  @override
+  String get selectSlot =>
+      'Toca un hueco para seleccionarlo y luego toca un signo. También puedes arrastrar los signos a los huecos. Arrastra un signo fuera del tablero para quitarlo.';
+
+  @override
+  String get latexPreview => 'Vista previa LaTeX';
+
+  @override
+  String get copyLatex => 'Copiar LaTeX';
+
+  @override
+  String get latexCopied => 'LaTeX copiado';
+
+  @override
+  String get score => 'Puntuación';
+
+  @override
+  String get solvedCount => 'Resueltos';
+
+  @override
+  String get skippedCount => 'Saltados';
+
+  @override
+  String get noSolvedYet => 'Aún no has resuelto ningún reto.';
+
+  @override
+  String get yourSolution => 'Tu solución';
+
+  @override
+  String get noSolutionSaved => 'No hay solución guardada para este número.';
+
+  @override
+  String get tapSolvedHint => 'Toca un número resuelto para ver tu solución.';
+
+  @override
+  String get loadingProgress => 'Cargando tu progreso…';
+
+  @override
+  String get settingsTitle => 'Ajustes';
+
+  @override
+  String get themeMode => 'Tema';
+
+  @override
+  String get themeSystem => 'Sistema';
+
+  @override
+  String get themeLight => 'Claro';
+
+  @override
+  String get themeDark => 'Oscuro';
+
+  @override
+  String get fontSize => 'Tamaño de letra';
+
+  @override
+  String get fontFamily => 'Fuente';
+
+  @override
+  String get seedColor => 'Color base';
+
+  @override
+  String get presetTheme => 'Temas predefinidos';
+
+  @override
+  String get schemeStyle => 'Estilo de color';
+
+  @override
+  String get moreThemeOptions => 'Más opciones de tema';
+
+  @override
+  String get schemeTonalSpot => 'Tonal';
+
+  @override
+  String get schemeFidelity => 'Fidelidad';
+
+  @override
+  String get schemeMonochrome => 'Monocromo';
+
+  @override
+  String get schemeNeutral => 'Neutro';
+
+  @override
+  String get schemeVibrant => 'Vibrante';
+
+  @override
+  String get schemeExpressive => 'Expresivo';
+
+  @override
+  String get schemeContent => 'Contenido';
+
+  @override
+  String get schemeRainbow => 'Arcoíris';
+
+  @override
+  String get schemeFruitSalad => 'Macedonia';
+
+  @override
+  String get sound => 'Sonido';
+
+  @override
+  String get soundOn => 'Activado';
+
+  @override
+  String get soundOff => 'Desactivado';
+
+  @override
+  String get soundVolume => 'Volumen';
+
+  @override
+  String get helpTitle => 'Cómo jugar';
+
+  @override
+  String get helpBody =>
+      'Recibes cuatro dígitos en este orden. Coloca signos en los huecos antes del primer dígito, entre ellos y después del último, hasta que los dos lados del = sean iguales.\n\n• Toca un hueco para seleccionarlo (se ilumina) y luego toca un signo para ponerlo ahí. O arrastra un signo directamente a un hueco.\n• La expresión empieza vacía. El = no va en el medio: ponlo donde la igualdad tenga sentido.\n• Un hueco vacío une los dígitos. 3 y 4 juntos forman 34.\n• Para quitar un signo, arrástralo fuera de la expresión. Deshacer revierte tu último cambio.\n• Fácil añade raíz cuadrada, raíz cúbica, factorial, potencia, valor absoluto, suelo y techo. Solo este nivel permite una división no entera.\n• Intermedio quita suelo y techo. Avanzado mantiene raíz cuadrada, factorial y valor absoluto. Difícil mantiene +, −, ×, ÷, paréntesis y valor absoluto.\n• Saltar cambia el número. Los que ya resolviste no vuelven a aparecer.\n• Puedes jugar sin cuenta. Inicia sesión en la pestaña Cuenta para guardar tu progreso en la nube.';
+
+  @override
+  String get operatorsForLevel => 'Operadores de este nivel';
+
+  @override
+  String get puzzleNumber => 'Número';
+
+  @override
+  String get guestBanner =>
+      'Juegas como invitado — el progreso se guarda en este dispositivo y pasa a tu cuenta al iniciar sesión.';
+
+  @override
+  String get firebaseMissing =>
+      'Firebase no está configurado. Usando modo invitado sin conexión.';
+
+  @override
+  String get fontRoboto => 'Roboto';
+
+  @override
+  String get fontGaramond => 'Garamond';
+
+  @override
+  String get fontHelvetica => 'Tipo Helvetica';
+
+  @override
+  String get fontMono => 'Courier';
+
+  @override
+  String get presetOcean => 'Forja oceánica';
+
+  @override
+  String get presetEmber => 'Brasa';
+
+  @override
+  String get presetForest => 'Bosque';
+
+  @override
+  String get presetSlate => 'Pizarra';
+
+  @override
+  String get presetCustom => 'Color propio';
+
+  @override
+  String get navAccount => 'Cuenta';
+
+  @override
+  String get accountTitle => 'Cuenta';
+
+  @override
+  String get signedInAs => 'Sesión iniciada como';
+
+  @override
+  String get guestAccount => 'Invitado';
+
+  @override
+  String get guestAccountBody =>
+      'Estás jugando sin cuenta. Inicia sesión para guardar tu progreso en la nube y seguir en cualquier dispositivo.';
+
+  @override
+  String get signInOrRegister => 'Iniciar sesión o crear cuenta';
+
+  @override
+  String get signOutConfirmTitle => '¿Cerrar sesión?';
+
+  @override
+  String get signOutConfirmBody =>
+      'Tu progreso está guardado en la nube. Al cerrar sesión seguirás jugando como invitado.';
+
+  @override
+  String get cancel => 'Cancelar';
+
+  @override
+  String get undo => 'Deshacer';
+
+  @override
+  String get back => 'Atrás';
+
+  @override
+  String get chooseLanguage => 'Elegir idioma';
+
+  @override
+  String get signInMethod => 'Método de inicio de sesión';
+
+  @override
+  String get methodGoogle => 'Google';
+
+  @override
+  String get methodEmail => 'Correo y contraseña';
+
+  @override
+  String get loginOptional =>
+      'Iniciar sesión es opcional. Crea una cuenta para guardar tu progreso en la nube.';
+}

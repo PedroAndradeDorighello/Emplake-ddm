@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../providers/auth_provider.dart';
 import '../providers/settings_provider.dart';
+import '../screens/account_screen.dart';
 import '../screens/game_screen.dart';
 import '../screens/login_screen.dart';
 import '../screens/progress_screen.dart';
@@ -19,21 +20,16 @@ final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier(0);
   ref.onDispose(refresh.dispose);
   ref.listen(authProvider, (previous, next) => refresh.value++);
-  // A primeira sessão autenticada sai do login. Voltar no navegador pode ficar lá.
-  var leftLogin = false;
 
   return GoRouter(
     navigatorKey: _rootKey,
     initialLocation: _restore(prefs) ?? '/login',
     refreshListenable: refresh,
+    // Login é opcional: convidados navegam livremente. Quem já entrou não
+    // precisa ver a tela de login de novo.
     redirect: (context, state) {
       final auth = ref.read(authProvider);
-      final loggingIn = state.matchedLocation == '/login';
-      if (auth == null && !loggingIn) return '/login';
-      if (auth != null && loggingIn && !leftLogin) {
-        leftLogin = true;
-        return _restore(prefs) ?? '/play';
-      }
+      if (!auth.isGuest && state.matchedLocation == '/login') return '/play';
       return null;
     },
     routes: [
@@ -55,6 +51,12 @@ final routerProvider = Provider<GoRouter>((ref) {
             path: '/progress',
             pageBuilder: (context, state) => const NoTransitionPage(
               child: ProgressScreen(),
+            ),
+          ),
+          GoRoute(
+            path: '/account',
+            pageBuilder: (context, state) => const NoTransitionPage(
+              child: AccountScreen(),
             ),
           ),
           GoRoute(

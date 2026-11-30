@@ -125,7 +125,7 @@ class _Binary extends _Node {
       '+' => '$a + $b',
       '-' => '$a - $b',
       '*' => '$a \\times $b',
-      '/' => '$a \\div $b',
+      '/' => '$a / $b',
       '^' => '$a^{$b}',
       _ => '$a $op $b',
     };

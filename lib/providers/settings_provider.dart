@@ -161,7 +161,7 @@ class SettingsNotifier extends StateNotifier<SettingsState> {
   Future<void> _persist() async {
     await _writeLocal();
     final auth = _ref.read(authProvider);
-    if (auth == null || auth.isGuest) return;
+    if (auth.isGuest) return;
     await _ref.read(progressRepositoryProvider).mergeProfile(
           auth.uid,
           profileFields(state, lastRoute: _prefs.getString('last_route')),

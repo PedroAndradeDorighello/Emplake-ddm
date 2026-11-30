@@ -12,7 +12,7 @@ import '../services/progress_repository.dart';
 import '../services/solution_steps.dart';
 import '../theme/screen_scale.dart';
 import '../widgets/custom_loader.dart';
-import '../widgets/leave_button.dart';
+import '../widgets/account_button.dart';
 
 class ProgressScreen extends ConsumerWidget {
   const ProgressScreen({super.key});
@@ -124,12 +124,12 @@ class ProgressScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final uid = ref.watch(authProvider)?.uid ?? 'guest_local';
+    final uid = ref.watch(authProvider).uid;
 
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.navProgress),
-        actions: const [LeaveButton()],
+        actions: const [AccountButton()],
       ),
       body: FutureBuilder<UserProgress>(
         // FutureBuilder obrigatório + indicador custom (ForgeLoader)

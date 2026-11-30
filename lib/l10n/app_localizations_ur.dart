@@ -1,0 +1,326 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Urdu (`ur`).
+class AppLocalizationsUr extends AppLocalizations {
+  AppLocalizationsUr([String locale = 'ur']) : super(locale);
+
+  @override
+  String get appTitle => 'Emplake';
+
+  @override
+  String get teamMembers => 'پیڈرو اور ساتھی';
+
+  @override
+  String get loginSubtitle => 'چار ہندسوں سے درست مساواتیں بنائیں';
+
+  @override
+  String get signInEmail => 'ای میل سے سائن ان کریں';
+
+  @override
+  String get signIn => 'سائن ان';
+
+  @override
+  String get register => 'رجسٹر کریں';
+
+  @override
+  String get orSignInWith => 'یا اس کے ذریعے سائن ان کریں';
+
+  @override
+  String get signInGoogle => 'Google سے سائن ان کریں';
+
+  @override
+  String get signOut => 'سائن آؤٹ';
+
+  @override
+  String get continueAsGuest => 'اکاؤنٹ کے بغیر کھیلیں';
+
+  @override
+  String get authFieldsRequired => 'ای میل اور پاس ورڈ درج کریں۔';
+
+  @override
+  String get passwordTooShort => 'پاس ورڈ کم از کم 6 حروف کا ہونا چاہیے۔';
+
+  @override
+  String get email => 'ای میل';
+
+  @override
+  String get password => 'پاس ورڈ';
+
+  @override
+  String get language => 'زبان';
+
+  @override
+  String get navGame => 'کھیلیں';
+
+  @override
+  String get navProgress => 'پیش رفت';
+
+  @override
+  String get navHelp => 'مدد';
+
+  @override
+  String get navSettings => 'ترتیبات';
+
+  @override
+  String get difficulty => 'مشکل کی سطح';
+
+  @override
+  String get easy => 'آسان';
+
+  @override
+  String get intermediate => 'درمیانہ';
+
+  @override
+  String get advanced => 'اعلیٰ';
+
+  @override
+  String get hard => 'مشکل';
+
+  @override
+  String get verify => 'جانچیں';
+
+  @override
+  String get skip => 'چھوڑیں';
+
+  @override
+  String get clear => 'صاف کریں';
+
+  @override
+  String get nextPuzzle => 'آگے';
+
+  @override
+  String get showSolutionSteps => 'مراحل دکھائیں';
+
+  @override
+  String get hideSolutionSteps => 'مراحل چھپائیں';
+
+  @override
+  String get correct => 'درست! مساوات صحیح ہے۔';
+
+  @override
+  String get incorrect => 'برابر نہیں۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get nonIntegerDivision =>
+      'غیر صحیح تقسیم صرف آسان سطح پر کی جا سکتی ہے۔';
+
+  @override
+  String get invalidExpression => 'اظہار درست نہیں۔';
+
+  @override
+  String get missingEquals => 'صرف ایک برابر کا نشان (=) لگائیں۔';
+
+  @override
+  String get selectSlot =>
+      'کسی خالی جگہ کو منتخب کرنے کے لیے اس پر ٹیپ کریں، پھر کسی نشان پر ٹیپ کریں۔ آپ نشانوں کو گھسیٹ کر خالی جگہوں میں بھی رکھ سکتے ہیں۔ کسی نشان کو ہٹانے کے لیے اسے بورڈ سے باہر گھسیٹیں۔';
+
+  @override
+  String get latexPreview => 'LaTeX پیش منظر';
+
+  @override
+  String get copyLatex => 'LaTeX کاپی کریں';
+
+  @override
+  String get latexCopied => 'LaTeX کاپی ہو گیا';
+
+  @override
+  String get score => 'اسکور';
+
+  @override
+  String get solvedCount => 'حل شدہ';
+
+  @override
+  String get skippedCount => 'چھوڑے گئے';
+
+  @override
+  String get noSolvedYet => 'ابھی تک کوئی پہیلی حل نہیں ہوئی۔';
+
+  @override
+  String get yourSolution => 'آپ کا حل';
+
+  @override
+  String get noSolutionSaved => 'اس نمبر کے لیے کوئی حل محفوظ نہیں۔';
+
+  @override
+  String get tapSolvedHint =>
+      'اپنا حل دیکھنے کے لیے کسی حل شدہ نمبر پر ٹیپ کریں۔';
+
+  @override
+  String get loadingProgress => 'آپ کی پیش رفت لوڈ ہو رہی ہے…';
+
+  @override
+  String get settingsTitle => 'ترتیبات';
+
+  @override
+  String get themeMode => 'تھیم';
+
+  @override
+  String get themeSystem => 'سسٹم';
+
+  @override
+  String get themeLight => 'روشن';
+
+  @override
+  String get themeDark => 'تاریک';
+
+  @override
+  String get fontSize => 'فونٹ سائز';
+
+  @override
+  String get fontFamily => 'فونٹ';
+
+  @override
+  String get seedColor => 'بنیادی رنگ';
+
+  @override
+  String get presetTheme => 'تیار تھیمز';
+
+  @override
+  String get schemeStyle => 'رنگ کا انداز';
+
+  @override
+  String get moreThemeOptions => 'تھیم کے مزید اختیارات';
+
+  @override
+  String get schemeTonalSpot => 'ٹونل';
+
+  @override
+  String get schemeFidelity => 'اصل کے مطابق';
+
+  @override
+  String get schemeMonochrome => 'یک رنگی';
+
+  @override
+  String get schemeNeutral => 'معتدل';
+
+  @override
+  String get schemeVibrant => 'شوخ';
+
+  @override
+  String get schemeExpressive => 'پُراثر';
+
+  @override
+  String get schemeContent => 'مواد';
+
+  @override
+  String get schemeRainbow => 'قوس قزح';
+
+  @override
+  String get schemeFruitSalad => 'فروٹ سلاد';
+
+  @override
+  String get sound => 'آواز';
+
+  @override
+  String get soundOn => 'آن';
+
+  @override
+  String get soundOff => 'آف';
+
+  @override
+  String get soundVolume => 'والیوم';
+
+  @override
+  String get helpTitle => 'کیسے کھیلیں';
+
+  @override
+  String get helpBody =>
+      'آپ کو اسی ترتیب میں چار ہندسے ملتے ہیں۔ پہلے ہندسے سے پہلے، ان کے درمیان اور آخری کے بعد خالی جگہوں میں نشان لگائیں، یہاں تک کہ = کے دونوں طرف برابر ہو جائیں۔\n\n• کسی خالی جگہ کو منتخب کرنے کے لیے اس پر ٹیپ کریں (وہ روشن ہو جائے گی)، پھر کسی نشان پر ٹیپ کر کے اسے وہاں رکھیں۔ یا نشان کو سیدھا خالی جگہ میں گھسیٹیں۔\n• اظہار خالی شروع ہوتا ہے۔ = درمیان میں نہیں رکھا جاتا: اسے وہاں لگائیں جہاں برابری بنتی ہو۔\n• خالی جگہ ہندسوں کو جوڑ دیتی ہے۔ 3 اور 4 ساتھ ساتھ 34 بناتے ہیں۔\n• نشان ہٹانے کے لیے اسے اظہار سے باہر گھسیٹیں۔ کالعدم کریں آپ کی آخری تبدیلی واپس لے لیتا ہے۔\n• آسان میں جذر المربع، جذر المکعب، فیکٹوریل، قوت، مطلق قدر، فلور اور سیلنگ شامل ہیں۔ صرف اسی سطح پر غیر صحیح تقسیم کی اجازت ہے۔\n• درمیانہ میں فلور اور سیلنگ نہیں ہوتے۔ اعلیٰ میں جذر المربع، فیکٹوریل اور مطلق قدر رہتے ہیں۔ مشکل میں +، −، ×، ÷، قوسین اور مطلق قدر رہتے ہیں۔\n• چھوڑیں نمبر بدل دیتا ہے۔ حل شدہ نمبر دوبارہ نہیں آتے۔\n• آپ اکاؤنٹ کے بغیر کھیل سکتے ہیں۔ اپنی پیش رفت کلاؤڈ میں محفوظ کرنے کے لیے اکاؤنٹ ٹیب سے سائن ان کریں۔';
+
+  @override
+  String get operatorsForLevel => 'اس سطح کے آپریٹرز';
+
+  @override
+  String get puzzleNumber => 'نمبر';
+
+  @override
+  String get guestBanner =>
+      'مہمان کے طور پر کھیل رہے ہیں — پیش رفت اسی ڈیوائس پر رہتی ہے اور سائن ان کرنے پر آپ کے اکاؤنٹ میں منتقل ہو جاتی ہے۔';
+
+  @override
+  String get firebaseMissing =>
+      'Firebase ترتیب نہیں دیا گیا۔ آف لائن مہمان موڈ استعمال ہو رہا ہے۔';
+
+  @override
+  String get fontRoboto => 'Roboto';
+
+  @override
+  String get fontGaramond => 'Garamond';
+
+  @override
+  String get fontHelvetica => 'Helvetica جیسا';
+
+  @override
+  String get fontMono => 'Courier';
+
+  @override
+  String get presetOcean => 'سمندر';
+
+  @override
+  String get presetEmber => 'انگارا';
+
+  @override
+  String get presetForest => 'جنگل';
+
+  @override
+  String get presetSlate => 'سلیٹ';
+
+  @override
+  String get presetCustom => 'اپنا رنگ';
+
+  @override
+  String get navAccount => 'اکاؤنٹ';
+
+  @override
+  String get accountTitle => 'اکاؤنٹ';
+
+  @override
+  String get signedInAs => 'سائن ان بطور';
+
+  @override
+  String get guestAccount => 'مہمان';
+
+  @override
+  String get guestAccountBody =>
+      'آپ اکاؤنٹ کے بغیر کھیل رہے ہیں۔ اپنی پیش رفت کلاؤڈ میں محفوظ کرنے اور کسی بھی ڈیوائس پر جاری رکھنے کے لیے سائن ان کریں۔';
+
+  @override
+  String get signInOrRegister => 'سائن ان کریں یا اکاؤنٹ بنائیں';
+
+  @override
+  String get signOutConfirmTitle => 'سائن آؤٹ کریں؟';
+
+  @override
+  String get signOutConfirmBody =>
+      'آپ کی پیش رفت کلاؤڈ میں محفوظ ہے۔ سائن آؤٹ کے بعد آپ مہمان کے طور پر کھیلتے رہیں گے۔';
+
+  @override
+  String get cancel => 'منسوخ کریں';
+
+  @override
+  String get undo => 'کالعدم کریں';
+
+  @override
+  String get back => 'واپس';
+
+  @override
+  String get chooseLanguage => 'زبان منتخب کریں';
+
+  @override
+  String get signInMethod => 'سائن ان کا طریقہ';
+
+  @override
+  String get methodGoogle => 'Google';
+
+  @override
+  String get methodEmail => 'ای میل اور پاس ورڈ';
+
+  @override
+  String get loginOptional =>
+      'سائن ان کرنا اختیاری ہے۔ اپنی پیش رفت کلاؤڈ میں محفوظ رکھنے کے لیے اکاؤنٹ بنائیں۔';
+}

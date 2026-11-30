@@ -1,91 +1,72 @@
+import 'dart:async';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+const _guestUid = 'guest_local';
 
 class AuthSession {
   const AuthSession({
     required this.uid,
     this.email,
+    this.displayName,
+    this.photoUrl,
+    this.usesGoogle = false,
     this.isGuest = false,
     this.firebaseReady = false,
   });
 
+  const AuthSession.guest({this.firebaseReady = false})
+      : uid = _guestUid,
+        email = null,
+        displayName = null,
+        photoUrl = null,
+        usesGoogle = false,
+        isGuest = true;
+
+  factory AuthSession.fromUser(User user) => AuthSession(
+        uid: user.uid,
+        email: user.email,
+        displayName: user.displayName,
+        photoUrl: user.photoURL,
+        usesGoogle: user.providerData.any((p) => p.providerId == 'google.com'),
+        firebaseReady: true,
+      );
+
   final String uid;
   final String? email;
+  final String? displayName;
+  final String? photoUrl;
+  final bool usesGoogle;
   final bool isGuest;
   final bool firebaseReady;
 }
 
-class AuthNotifier extends StateNotifier<AuthSession?> {
-  AuthNotifier({required this.firebaseReady}) : super(null) {
+/// Sempre há uma sessão: sem login, o usuário joga como convidado.
+class AuthNotifier extends StateNotifier<AuthSession> {
+  AuthNotifier({required this.firebaseReady})
+      : super(AuthSession.guest(firebaseReady: firebaseReady)) {
     if (firebaseReady) {
       _sub = FirebaseAuth.instance.authStateChanges().listen((user) {
-        if (user != null) {
-          state = AuthSession(
-            uid: user.uid,
-            email: user.email,
-            firebaseReady: true,
-          );
-        } else if (state?.isGuest != true) {
-          state = null;
-        }
+        state = user == null
+            ? AuthSession.guest(firebaseReady: firebaseReady)
+            : AuthSession.fromUser(user);
       });
     }
   }
 
   final bool firebaseReady;
-  dynamic _sub;
+  StreamSubscription<User?>? _sub;
 
   void continueAsGuest() {
-    state = AuthSession(
-      uid: 'guest_local',
-      isGuest: true,
-      firebaseReady: firebaseReady,
-    );
+    if (state.isGuest) return;
+    state = AuthSession.guest(firebaseReady: firebaseReady);
   }
 
-  Future<void> signInEmail(String email, String password) async {
-    if (!firebaseReady) {
-      continueAsGuest();
-      return;
-    }
-    await FirebaseAuth.instance.signInWithEmailAndPassword(
-      email: email,
-      password: password,
-    );
-    _applyCurrentUser();
-  }
-
-  Future<void> registerEmail(String email, String password) async {
-    if (!firebaseReady) {
-      continueAsGuest();
-      return;
-    }
-    await FirebaseAuth.instance.createUserWithEmailAndPassword(
-      email: email,
-      password: password,
-    );
-    _applyCurrentUser();
-  }
-
-  Future<void> signInAnonymously() async {
-    if (!firebaseReady) {
-      continueAsGuest();
-      return;
-    }
-    await FirebaseAuth.instance.signInAnonymously();
-    _applyCurrentUser();
-  }
-
-  void adoptCurrentUser() => _applyCurrentUser();
-
-  void _applyCurrentUser() {
+  void adoptCurrentUser() {
+    if (!firebaseReady) return;
     final user = FirebaseAuth.instance.currentUser;
-    if (user == null) return;
-    state = AuthSession(
-      uid: user.uid,
-      email: user.email,
-      firebaseReady: true,
-    );
+    if (user != null) state = AuthSession.fromUser(user);
   }
 
   Future<void> signOut() async {
@@ -94,7 +75,7 @@ class AuthNotifier extends StateNotifier<AuthSession?> {
         await FirebaseAuth.instance.signOut();
       } catch (_) {}
     }
-    state = null;
+    state = AuthSession.guest(firebaseReady: firebaseReady);
   }
 
   @override
@@ -106,6 +87,6 @@ class AuthNotifier extends StateNotifier<AuthSession?> {
 
 final firebaseReadyProvider = Provider<bool>((ref) => false);
 
-final authProvider = StateNotifierProvider<AuthNotifier, AuthSession?>((ref) {
+final authProvider = StateNotifierProvider<AuthNotifier, AuthSession>((ref) {
   return AuthNotifier(firebaseReady: ref.watch(firebaseReadyProvider));
 });

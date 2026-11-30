@@ -1,0 +1,326 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Vietnamese (`vi`).
+class AppLocalizationsVi extends AppLocalizations {
+  AppLocalizationsVi([String locale = 'vi']) : super(locale);
+
+  @override
+  String get appTitle => 'Emplake';
+
+  @override
+  String get teamMembers => 'Pedro & Cộng sự';
+
+  @override
+  String get loginSubtitle => 'Tạo đẳng thức đúng từ bốn chữ số';
+
+  @override
+  String get signInEmail => 'Đăng nhập bằng email';
+
+  @override
+  String get signIn => 'Đăng nhập';
+
+  @override
+  String get register => 'Đăng ký';
+
+  @override
+  String get orSignInWith => 'Hoặc đăng nhập bằng';
+
+  @override
+  String get signInGoogle => 'Đăng nhập bằng Google';
+
+  @override
+  String get signOut => 'Đăng xuất';
+
+  @override
+  String get continueAsGuest => 'Chơi không cần tài khoản';
+
+  @override
+  String get authFieldsRequired => 'Hãy nhập email và mật khẩu.';
+
+  @override
+  String get passwordTooShort => 'Mật khẩu phải có ít nhất 6 ký tự.';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get password => 'Mật khẩu';
+
+  @override
+  String get language => 'Ngôn ngữ';
+
+  @override
+  String get navGame => 'Chơi';
+
+  @override
+  String get navProgress => 'Tiến độ';
+
+  @override
+  String get navHelp => 'Trợ giúp';
+
+  @override
+  String get navSettings => 'Cài đặt';
+
+  @override
+  String get difficulty => 'Độ khó';
+
+  @override
+  String get easy => 'Dễ';
+
+  @override
+  String get intermediate => 'Trung bình';
+
+  @override
+  String get advanced => 'Nâng cao';
+
+  @override
+  String get hard => 'Khó';
+
+  @override
+  String get verify => 'Kiểm tra';
+
+  @override
+  String get skip => 'Bỏ qua';
+
+  @override
+  String get clear => 'Xóa';
+
+  @override
+  String get nextPuzzle => 'Tiếp tục';
+
+  @override
+  String get showSolutionSteps => 'Xem các bước';
+
+  @override
+  String get hideSolutionSteps => 'Ẩn các bước';
+
+  @override
+  String get correct => 'Chính xác! Đẳng thức đúng.';
+
+  @override
+  String get incorrect => 'Chưa bằng nhau. Thử lại nhé.';
+
+  @override
+  String get nonIntegerDivision =>
+      'Phép chia không ra số nguyên chỉ được dùng ở mức Dễ.';
+
+  @override
+  String get invalidExpression => 'Biểu thức không hợp lệ.';
+
+  @override
+  String get missingEquals => 'Hãy đặt đúng một dấu bằng (=).';
+
+  @override
+  String get selectSlot =>
+      'Chạm vào một ô trống để chọn, rồi chạm vào một dấu. Bạn cũng có thể kéo dấu vào ô trống. Kéo dấu ra khỏi bảng để xóa.';
+
+  @override
+  String get latexPreview => 'Xem trước LaTeX';
+
+  @override
+  String get copyLatex => 'Sao chép LaTeX';
+
+  @override
+  String get latexCopied => 'Đã sao chép LaTeX';
+
+  @override
+  String get score => 'Điểm';
+
+  @override
+  String get solvedCount => 'Đã giải';
+
+  @override
+  String get skippedCount => 'Đã bỏ qua';
+
+  @override
+  String get noSolvedYet => 'Chưa giải được câu đố nào.';
+
+  @override
+  String get yourSolution => 'Lời giải của bạn';
+
+  @override
+  String get noSolutionSaved => 'Chưa có lời giải nào được lưu cho số này.';
+
+  @override
+  String get tapSolvedHint =>
+      'Chạm vào một số đã giải để xem lời giải của bạn.';
+
+  @override
+  String get loadingProgress => 'Đang tải tiến độ…';
+
+  @override
+  String get settingsTitle => 'Cài đặt';
+
+  @override
+  String get themeMode => 'Giao diện';
+
+  @override
+  String get themeSystem => 'Theo hệ thống';
+
+  @override
+  String get themeLight => 'Sáng';
+
+  @override
+  String get themeDark => 'Tối';
+
+  @override
+  String get fontSize => 'Cỡ chữ';
+
+  @override
+  String get fontFamily => 'Phông chữ';
+
+  @override
+  String get seedColor => 'Màu gốc';
+
+  @override
+  String get presetTheme => 'Chủ đề có sẵn';
+
+  @override
+  String get schemeStyle => 'Kiểu màu';
+
+  @override
+  String get moreThemeOptions => 'Thêm tùy chọn chủ đề';
+
+  @override
+  String get schemeTonalSpot => 'Điểm tông';
+
+  @override
+  String get schemeFidelity => 'Trung thực';
+
+  @override
+  String get schemeMonochrome => 'Đơn sắc';
+
+  @override
+  String get schemeNeutral => 'Trung tính';
+
+  @override
+  String get schemeVibrant => 'Rực rỡ';
+
+  @override
+  String get schemeExpressive => 'Biểu cảm';
+
+  @override
+  String get schemeContent => 'Nội dung';
+
+  @override
+  String get schemeRainbow => 'Cầu vồng';
+
+  @override
+  String get schemeFruitSalad => 'Salad trái cây';
+
+  @override
+  String get sound => 'Âm thanh';
+
+  @override
+  String get soundOn => 'Bật';
+
+  @override
+  String get soundOff => 'Tắt';
+
+  @override
+  String get soundVolume => 'Âm lượng';
+
+  @override
+  String get helpTitle => 'Cách chơi';
+
+  @override
+  String get helpBody =>
+      'Bạn nhận bốn chữ số theo đúng thứ tự này. Đặt các dấu vào ô trống trước chữ số đầu, giữa các chữ số và sau chữ số cuối, sao cho hai vế của = bằng nhau.\n\n• Chạm vào một ô trống để chọn (ô sẽ sáng lên), rồi chạm vào một dấu để đặt vào đó. Hoặc kéo dấu thẳng vào ô trống.\n• Biểu thức lúc đầu để trống. Dấu = không nằm sẵn ở giữa: hãy đặt nó ở chỗ giúp đẳng thức có nghĩa.\n• Ô trống sẽ nối các chữ số lại. 3 và 4 đứng cạnh nhau thành 34.\n• Để xóa một dấu, kéo nó ra khỏi biểu thức. Hoàn tác sẽ hủy thay đổi gần nhất của bạn.\n• Mức Dễ có thêm căn bậc hai, căn bậc ba, giai thừa, lũy thừa, giá trị tuyệt đối, làm tròn xuống và làm tròn lên. Chỉ mức này cho phép phép chia không ra số nguyên.\n• Mức Trung bình bỏ làm tròn xuống và làm tròn lên. Nâng cao giữ căn bậc hai, giai thừa và giá trị tuyệt đối. Khó chỉ giữ +, −, ×, ÷, dấu ngoặc và giá trị tuyệt đối.\n• Bỏ qua sẽ đổi sang số khác. Những số đã giải sẽ không xuất hiện lại.\n• Bạn có thể chơi mà không cần tài khoản. Đăng nhập ở thẻ Tài khoản để lưu tiến độ lên đám mây.';
+
+  @override
+  String get operatorsForLevel => 'Phép toán của mức này';
+
+  @override
+  String get puzzleNumber => 'Số';
+
+  @override
+  String get guestBanner =>
+      'Đang chơi với tư cách khách — tiến độ được lưu trên thiết bị này và sẽ chuyển sang tài khoản khi bạn đăng nhập.';
+
+  @override
+  String get firebaseMissing =>
+      'Chưa cấu hình Firebase. Đang dùng chế độ khách ngoại tuyến.';
+
+  @override
+  String get fontRoboto => 'Roboto';
+
+  @override
+  String get fontGaramond => 'Garamond';
+
+  @override
+  String get fontHelvetica => 'Kiểu Helvetica';
+
+  @override
+  String get fontMono => 'Courier';
+
+  @override
+  String get presetOcean => 'Lò rèn đại dương';
+
+  @override
+  String get presetEmber => 'Than hồng';
+
+  @override
+  String get presetForest => 'Rừng xanh';
+
+  @override
+  String get presetSlate => 'Đá phiến';
+
+  @override
+  String get presetCustom => 'Màu gốc tùy chỉnh';
+
+  @override
+  String get navAccount => 'Tài khoản';
+
+  @override
+  String get accountTitle => 'Tài khoản';
+
+  @override
+  String get signedInAs => 'Đã đăng nhập với';
+
+  @override
+  String get guestAccount => 'Khách';
+
+  @override
+  String get guestAccountBody =>
+      'Bạn đang chơi mà không có tài khoản. Đăng nhập để lưu tiến độ lên đám mây và chơi tiếp trên mọi thiết bị.';
+
+  @override
+  String get signInOrRegister => 'Đăng nhập hoặc tạo tài khoản';
+
+  @override
+  String get signOutConfirmTitle => 'Đăng xuất?';
+
+  @override
+  String get signOutConfirmBody =>
+      'Tiến độ của bạn đã được lưu trên đám mây. Sau khi đăng xuất, bạn vẫn chơi tiếp với tư cách khách.';
+
+  @override
+  String get cancel => 'Hủy';
+
+  @override
+  String get undo => 'Hoàn tác';
+
+  @override
+  String get back => 'Quay lại';
+
+  @override
+  String get chooseLanguage => 'Chọn ngôn ngữ';
+
+  @override
+  String get signInMethod => 'Phương thức đăng nhập';
+
+  @override
+  String get methodGoogle => 'Google';
+
+  @override
+  String get methodEmail => 'Email và mật khẩu';
+
+  @override
+  String get loginOptional =>
+      'Đăng nhập là không bắt buộc. Tạo tài khoản để lưu tiến độ của bạn trên đám mây.';
+}

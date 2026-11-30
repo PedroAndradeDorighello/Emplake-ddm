@@ -6,7 +6,8 @@ String expressionToLatex(String expr) {
   s = _wrapUnary(s, '√', r'\sqrt');
   s = _wrapUnary(s, '∛', r'\sqrt[3]');
   s = s.replaceAll('×', r'\times ');
-  s = s.replaceAll('÷', r'\div ');
+  // Parte 2: divisão como n/m (não \frac nem \div), fica igual ao número original.
+  s = s.replaceAll('÷', '/');
   // `*` solto (ex.: 3***2) não é LaTeX válido.
   s = s.replaceAll('*', r'\times ');
   s = s.replaceAll('⌊', r'\lfloor ');

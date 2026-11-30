@@ -3,9 +3,12 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_ui_auth/firebase_ui_auth.dart';
 import 'package:firebase_ui_localizations/firebase_ui_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'core/languages.dart';
+import 'core/localization_fallback.dart';
 import 'firebase_options.dart';
 import 'l10n/app_localizations.dart';
 import 'providers/auth_provider.dart';
@@ -55,7 +58,7 @@ class EmplakeApp extends ConsumerWidget {
     final settings = ref.watch(settingsProvider);
     final router = ref.watch(routerProvider);
     ref.listen(authProvider, (previous, next) {
-      if (next == null || next.isGuest) {
+      if (next.isGuest) {
         ref.read(settingsProvider.notifier).resetSoundToMute();
         return;
       }
@@ -92,9 +95,15 @@ class EmplakeApp extends ConsumerWidget {
       routerConfig: router,
       locale: settings.locale,
       supportedLocales: AppLocalizations.supportedLocales,
-      localizationsDelegates: [
-        FirebaseUILocalizations.delegate,
-        ...AppLocalizations.localizationsDelegates,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        // Firebase UI não traduz todos os 23 idiomas: os que faltam caem no inglês.
+        FirebaseUILocalizationDelegate(null, true),
+        // Material/Cupertino não conhecem javanês (jv): usam inglês para os
+        // rótulos internos (OK, Cancelar…). Os textos do app vêm do AppLocalizations.
+        FallbackLocalizationsDelegate(GlobalMaterialLocalizations.delegate),
+        FallbackLocalizationsDelegate(GlobalCupertinoLocalizations.delegate),
+        FallbackLocalizationsDelegate(GlobalWidgetsLocalizations.delegate),
       ],
       themeMode: settings.themeMode,
       theme: buildTheme(settings, Brightness.light),
@@ -103,11 +112,17 @@ class EmplakeApp extends ConsumerWidget {
         final scale = ScreenScale.of(context);
         final user = settings.fontSize / 16;
         final media = MediaQuery.of(context);
+        var app = child ?? const SizedBox.shrink();
+        // Panjabi ocidental (shahmukhi) é RTL, mas o Flutter trata "pa" como LTR.
+        if (languageFor(settings.locale).rtl &&
+            Directionality.of(context) == TextDirection.ltr) {
+          app = Directionality(textDirection: TextDirection.rtl, child: app);
+        }
         return MediaQuery(
           data: media.copyWith(
             textScaler: TextScaler.linear(user * scale.text),
           ),
-          child: child ?? const SizedBox.shrink(),
+          child: app,
         );
       },
     );

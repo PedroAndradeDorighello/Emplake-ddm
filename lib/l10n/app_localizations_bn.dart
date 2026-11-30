@@ -1,0 +1,326 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Bengali Bangla (`bn`).
+class AppLocalizationsBn extends AppLocalizations {
+  AppLocalizationsBn([String locale = 'bn']) : super(locale);
+
+  @override
+  String get appTitle => 'Emplake';
+
+  @override
+  String get teamMembers => 'পেদ্রো ও সঙ্গী';
+
+  @override
+  String get loginSubtitle => 'চারটি অঙ্ক দিয়ে সঠিক সমীকরণ তৈরি করুন';
+
+  @override
+  String get signInEmail => 'ইমেল দিয়ে সাইন ইন করুন';
+
+  @override
+  String get signIn => 'সাইন ইন';
+
+  @override
+  String get register => 'রেজিস্টার করুন';
+
+  @override
+  String get orSignInWith => 'অথবা সাইন ইন করুন';
+
+  @override
+  String get signInGoogle => 'Google দিয়ে সাইন ইন করুন';
+
+  @override
+  String get signOut => 'সাইন আউট';
+
+  @override
+  String get continueAsGuest => 'অ্যাকাউন্ট ছাড়াই খেলুন';
+
+  @override
+  String get authFieldsRequired => 'ইমেল ও পাসওয়ার্ড দিন।';
+
+  @override
+  String get passwordTooShort => 'পাসওয়ার্ডে কমপক্ষে 6টি অক্ষর থাকতে হবে।';
+
+  @override
+  String get email => 'ইমেল';
+
+  @override
+  String get password => 'পাসওয়ার্ড';
+
+  @override
+  String get language => 'ভাষা';
+
+  @override
+  String get navGame => 'খেলুন';
+
+  @override
+  String get navProgress => 'অগ্রগতি';
+
+  @override
+  String get navHelp => 'সাহায্য';
+
+  @override
+  String get navSettings => 'সেটিংস';
+
+  @override
+  String get difficulty => 'কাঠিন্য';
+
+  @override
+  String get easy => 'সহজ';
+
+  @override
+  String get intermediate => 'মাঝারি';
+
+  @override
+  String get advanced => 'উন্নত';
+
+  @override
+  String get hard => 'কঠিন';
+
+  @override
+  String get verify => 'যাচাই';
+
+  @override
+  String get skip => 'এড়িয়ে যান';
+
+  @override
+  String get clear => 'মুছুন';
+
+  @override
+  String get nextPuzzle => 'এগিয়ে যান';
+
+  @override
+  String get showSolutionSteps => 'ধাপ দেখুন';
+
+  @override
+  String get hideSolutionSteps => 'ধাপ লুকান';
+
+  @override
+  String get correct => 'সঠিক! সমীকরণটি সত্য।';
+
+  @override
+  String get incorrect => 'সমান নয়। আবার চেষ্টা করুন।';
+
+  @override
+  String get nonIntegerDivision =>
+      'পূর্ণসংখ্যা নয় এমন ভাগফল শুধু সহজ স্তরে চলবে।';
+
+  @override
+  String get invalidExpression => 'অবৈধ রাশি।';
+
+  @override
+  String get missingEquals => 'ঠিক একটি সমান চিহ্ন (=) বসান।';
+
+  @override
+  String get selectSlot =>
+      'কোনো ফাঁকা ঘর বেছে নিতে তাতে ট্যাপ করুন, তারপর একটি চিহ্নে ট্যাপ করুন। চিহ্নগুলো টেনে ঘরে বসাতেও পারেন। কোনো চিহ্ন সরাতে সেটিকে বোর্ডের বাইরে টেনে আনুন।';
+
+  @override
+  String get latexPreview => 'LaTeX প্রিভিউ';
+
+  @override
+  String get copyLatex => 'LaTeX কপি করুন';
+
+  @override
+  String get latexCopied => 'LaTeX কপি হয়েছে';
+
+  @override
+  String get score => 'স্কোর';
+
+  @override
+  String get solvedCount => 'সমাধান করা';
+
+  @override
+  String get skippedCount => 'এড়ানো';
+
+  @override
+  String get noSolvedYet => 'এখনও কোনো ধাঁধা সমাধান হয়নি।';
+
+  @override
+  String get yourSolution => 'আপনার সমাধান';
+
+  @override
+  String get noSolutionSaved => 'এই সংখ্যার জন্য কোনো সমাধান সংরক্ষিত নেই।';
+
+  @override
+  String get tapSolvedHint =>
+      'আপনার সমাধান দেখতে কোনো সমাধান করা সংখ্যায় ট্যাপ করুন।';
+
+  @override
+  String get loadingProgress => 'আপনার অগ্রগতি লোড হচ্ছে…';
+
+  @override
+  String get settingsTitle => 'সেটিংস';
+
+  @override
+  String get themeMode => 'থিম';
+
+  @override
+  String get themeSystem => 'সিস্টেম';
+
+  @override
+  String get themeLight => 'লাইট';
+
+  @override
+  String get themeDark => 'ডার্ক';
+
+  @override
+  String get fontSize => 'ফন্টের আকার';
+
+  @override
+  String get fontFamily => 'ফন্ট';
+
+  @override
+  String get seedColor => 'মূল রং';
+
+  @override
+  String get presetTheme => 'তৈরি থিম';
+
+  @override
+  String get schemeStyle => 'রঙের ধরন';
+
+  @override
+  String get moreThemeOptions => 'আরও থিম বিকল্প';
+
+  @override
+  String get schemeTonalSpot => 'টোনাল';
+
+  @override
+  String get schemeFidelity => 'মূলানুগ';
+
+  @override
+  String get schemeMonochrome => 'একরঙা';
+
+  @override
+  String get schemeNeutral => 'নিরপেক্ষ';
+
+  @override
+  String get schemeVibrant => 'উজ্জ্বল';
+
+  @override
+  String get schemeExpressive => 'অভিব্যক্তিময়';
+
+  @override
+  String get schemeContent => 'কনটেন্ট';
+
+  @override
+  String get schemeRainbow => 'রংধনু';
+
+  @override
+  String get schemeFruitSalad => 'ফ্রুট সালাদ';
+
+  @override
+  String get sound => 'শব্দ';
+
+  @override
+  String get soundOn => 'চালু';
+
+  @override
+  String get soundOff => 'বন্ধ';
+
+  @override
+  String get soundVolume => 'ভলিউম';
+
+  @override
+  String get helpTitle => 'কীভাবে খেলবেন';
+
+  @override
+  String get helpBody =>
+      'আপনি এই ক্রমে চারটি অঙ্ক পাবেন। প্রথম অঙ্কের আগে, অঙ্কগুলোর মাঝে এবং শেষটির পরে ফাঁকা ঘরে চিহ্ন বসান, যতক্ষণ না = এর দুই পাশ সমান হয়।\n\n• কোনো ফাঁকা ঘর বেছে নিতে তাতে ট্যাপ করুন (সেটি উজ্জ্বল হবে), তারপর একটি চিহ্নে ট্যাপ করে সেখানে বসান। অথবা চিহ্নটি সরাসরি ঘরে টেনে আনুন।\n• রাশিটি খালি অবস্থায় শুরু হয়। = মাঝখানে বসানো থাকে না: যেখানে সমতা অর্থবহ, সেখানে বসান।\n• খালি ঘর অঙ্কগুলোকে জুড়ে দেয়। 3 আর 4 পাশাপাশি থাকলে হয় 34।\n• কোনো চিহ্ন সরাতে সেটিকে রাশির বাইরে টেনে আনুন। আনডু আপনার শেষ পরিবর্তন ফিরিয়ে নেয়।\n• সহজ স্তরে আছে বর্গমূল, ঘনমূল, ফ্যাক্টোরিয়াল, ঘাত, পরম মান, ফ্লোর ও সিলিং। শুধু এই স্তরেই পূর্ণসংখ্যা নয় এমন ভাগফল চলে।\n• মাঝারি স্তরে ফ্লোর ও সিলিং নেই। উন্নত স্তরে থাকে বর্গমূল, ফ্যাক্টোরিয়াল ও পরম মান। কঠিন স্তরে থাকে +, −, ×, ÷, বন্ধনী ও পরম মান।\n• এড়িয়ে গেলে সংখ্যা বদলে যায়। সমাধান করা সংখ্যা আর আসে না।\n• অ্যাকাউন্ট ছাড়াই খেলতে পারেন। অগ্রগতি ক্লাউডে সংরক্ষণ করতে অ্যাকাউন্ট ট্যাব থেকে সাইন ইন করুন।';
+
+  @override
+  String get operatorsForLevel => 'এই স্তরের অপারেটর';
+
+  @override
+  String get puzzleNumber => 'সংখ্যা';
+
+  @override
+  String get guestBanner =>
+      'অতিথি হিসেবে খেলছেন — অগ্রগতি এই ডিভাইসে থাকে এবং সাইন ইন করলে আপনার অ্যাকাউন্টে চলে যায়।';
+
+  @override
+  String get firebaseMissing =>
+      'Firebase কনফিগার করা নেই। অফলাইন অতিথি মোড চলছে।';
+
+  @override
+  String get fontRoboto => 'Roboto';
+
+  @override
+  String get fontGaramond => 'Garamond';
+
+  @override
+  String get fontHelvetica => 'Helvetica-এর মতো';
+
+  @override
+  String get fontMono => 'Courier';
+
+  @override
+  String get presetOcean => 'সমুদ্র';
+
+  @override
+  String get presetEmber => 'অঙ্গার';
+
+  @override
+  String get presetForest => 'অরণ্য';
+
+  @override
+  String get presetSlate => 'স্লেট';
+
+  @override
+  String get presetCustom => 'নিজস্ব রং';
+
+  @override
+  String get navAccount => 'অ্যাকাউন্ট';
+
+  @override
+  String get accountTitle => 'অ্যাকাউন্ট';
+
+  @override
+  String get signedInAs => 'সাইন ইন করেছেন';
+
+  @override
+  String get guestAccount => 'অতিথি';
+
+  @override
+  String get guestAccountBody =>
+      'আপনি অ্যাকাউন্ট ছাড়াই খেলছেন। অগ্রগতি ক্লাউডে সংরক্ষণ করতে এবং যেকোনো ডিভাইসে চালিয়ে যেতে সাইন ইন করুন।';
+
+  @override
+  String get signInOrRegister => 'সাইন ইন করুন বা অ্যাকাউন্ট খুলুন';
+
+  @override
+  String get signOutConfirmTitle => 'সাইন আউট করবেন?';
+
+  @override
+  String get signOutConfirmBody =>
+      'আপনার অগ্রগতি ক্লাউডে সংরক্ষিত আছে। সাইন আউট করার পর আপনি অতিথি হিসেবে খেলা চালিয়ে যাবেন।';
+
+  @override
+  String get cancel => 'বাতিল';
+
+  @override
+  String get undo => 'আনডু';
+
+  @override
+  String get back => 'ফিরে যান';
+
+  @override
+  String get chooseLanguage => 'ভাষা বেছে নিন';
+
+  @override
+  String get signInMethod => 'সাইন ইনের পদ্ধতি';
+
+  @override
+  String get methodGoogle => 'Google';
+
+  @override
+  String get methodEmail => 'ইমেল ও পাসওয়ার্ড';
+
+  @override
+  String get loginOptional =>
+      'সাইন ইন করা ঐচ্ছিক। অগ্রগতি ক্লাউডে রাখতে একটি অ্যাকাউন্ট খুলুন।';
+}

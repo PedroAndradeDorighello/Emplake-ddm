@@ -1,0 +1,325 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Turkish (`tr`).
+class AppLocalizationsTr extends AppLocalizations {
+  AppLocalizationsTr([String locale = 'tr']) : super(locale);
+
+  @override
+  String get appTitle => 'Emplake';
+
+  @override
+  String get teamMembers => 'Pedro & Ortak';
+
+  @override
+  String get loginSubtitle => 'Dört rakamla doğru eşitlikler kur';
+
+  @override
+  String get signInEmail => 'E-postayla giriş yap';
+
+  @override
+  String get signIn => 'Giriş yap';
+
+  @override
+  String get register => 'Kaydol';
+
+  @override
+  String get orSignInWith => 'Veya şununla giriş yap';
+
+  @override
+  String get signInGoogle => 'Google ile giriş yap';
+
+  @override
+  String get signOut => 'Çıkış yap';
+
+  @override
+  String get continueAsGuest => 'Hesapsız oyna';
+
+  @override
+  String get authFieldsRequired => 'E-posta ve şifreyi gir.';
+
+  @override
+  String get passwordTooShort => 'Şifre en az 6 karakter olmalı.';
+
+  @override
+  String get email => 'E-posta';
+
+  @override
+  String get password => 'Şifre';
+
+  @override
+  String get language => 'Dil';
+
+  @override
+  String get navGame => 'Oyna';
+
+  @override
+  String get navProgress => 'İlerleme';
+
+  @override
+  String get navHelp => 'Yardım';
+
+  @override
+  String get navSettings => 'Ayarlar';
+
+  @override
+  String get difficulty => 'Zorluk';
+
+  @override
+  String get easy => 'Kolay';
+
+  @override
+  String get intermediate => 'Orta';
+
+  @override
+  String get advanced => 'İleri';
+
+  @override
+  String get hard => 'Zor';
+
+  @override
+  String get verify => 'Kontrol et';
+
+  @override
+  String get skip => 'Atla';
+
+  @override
+  String get clear => 'Temizle';
+
+  @override
+  String get nextPuzzle => 'İlerle';
+
+  @override
+  String get showSolutionSteps => 'Adımları göster';
+
+  @override
+  String get hideSolutionSteps => 'Adımları gizle';
+
+  @override
+  String get correct => 'Doğru! Eşitlik sağlanıyor.';
+
+  @override
+  String get incorrect => 'Eşit değil. Tekrar dene.';
+
+  @override
+  String get nonIntegerDivision =>
+      'Tam sayı olmayan bölmeye yalnızca Kolay seviyede izin verilir.';
+
+  @override
+  String get invalidExpression => 'Geçersiz ifade.';
+
+  @override
+  String get missingEquals => 'Tam olarak bir eşittir işareti (=) koy.';
+
+  @override
+  String get selectSlot =>
+      'Seçmek için bir boşluğa dokun, ardından bir işarete dokun. İşaretleri boşluklara sürükleyebilirsin de. Bir işareti kaldırmak için tahtanın dışına sürükle.';
+
+  @override
+  String get latexPreview => 'LaTeX önizleme';
+
+  @override
+  String get copyLatex => 'LaTeX\'i kopyala';
+
+  @override
+  String get latexCopied => 'LaTeX kopyalandı';
+
+  @override
+  String get score => 'Puan';
+
+  @override
+  String get solvedCount => 'Çözülen';
+
+  @override
+  String get skippedCount => 'Atlanan';
+
+  @override
+  String get noSolvedYet => 'Henüz çözülen bulmaca yok.';
+
+  @override
+  String get yourSolution => 'Çözümün';
+
+  @override
+  String get noSolutionSaved => 'Bu sayı için kayıtlı çözüm yok.';
+
+  @override
+  String get tapSolvedHint => 'Çözümünü görmek için çözülmüş bir sayıya dokun.';
+
+  @override
+  String get loadingProgress => 'İlerlemen yükleniyor…';
+
+  @override
+  String get settingsTitle => 'Ayarlar';
+
+  @override
+  String get themeMode => 'Tema';
+
+  @override
+  String get themeSystem => 'Sistem';
+
+  @override
+  String get themeLight => 'Açık';
+
+  @override
+  String get themeDark => 'Koyu';
+
+  @override
+  String get fontSize => 'Yazı boyutu';
+
+  @override
+  String get fontFamily => 'Yazı tipi';
+
+  @override
+  String get seedColor => 'Ana renk';
+
+  @override
+  String get presetTheme => 'Hazır temalar';
+
+  @override
+  String get schemeStyle => 'Renk stili';
+
+  @override
+  String get moreThemeOptions => 'Diğer tema seçenekleri';
+
+  @override
+  String get schemeTonalSpot => 'Tonal';
+
+  @override
+  String get schemeFidelity => 'Sadık';
+
+  @override
+  String get schemeMonochrome => 'Tek renk';
+
+  @override
+  String get schemeNeutral => 'Nötr';
+
+  @override
+  String get schemeVibrant => 'Canlı';
+
+  @override
+  String get schemeExpressive => 'Etkileyici';
+
+  @override
+  String get schemeContent => 'İçerik';
+
+  @override
+  String get schemeRainbow => 'Gökkuşağı';
+
+  @override
+  String get schemeFruitSalad => 'Meyve salatası';
+
+  @override
+  String get sound => 'Ses';
+
+  @override
+  String get soundOn => 'Açık';
+
+  @override
+  String get soundOff => 'Kapalı';
+
+  @override
+  String get soundVolume => 'Ses düzeyi';
+
+  @override
+  String get helpTitle => 'Nasıl oynanır';
+
+  @override
+  String get helpBody =>
+      'Bu sırayla dört rakam alırsın. İlk rakamdan önceki, rakamlar arasındaki ve son rakamdan sonraki boşluklara işaretler koy; ta ki = işaretinin iki tarafı eşit olana kadar.\n\n• Seçmek için bir boşluğa dokun (vurgulanır), ardından oraya koymak için bir işarete dokun. Ya da bir işareti doğrudan boşluğa sürükle.\n• İfade boş başlar. = ortada durmaz: eşitliğin anlamlı olduğu yere koy.\n• Boş bir boşluk rakamları birleştirir. Yan yana 3 ve 4, 34 olur.\n• Bir işareti kaldırmak için ifadenin dışına sürükle. Geri al son değişikliğini geri alır.\n• Kolay seviyede karekök, küpkök, faktöriyel, üs, mutlak değer, taban ve tavan vardır. Tam sayı olmayan bölmeye yalnızca bu seviyede izin verilir.\n• Orta seviyede taban ve tavan yoktur. İleri seviyede karekök, faktöriyel ve mutlak değer kalır. Zor seviyede +, −, ×, ÷, parantez ve mutlak değer kalır.\n• Atla sayıyı değiştirir. Çözdüklerin tekrar çıkmaz.\n• Hesapsız oynayabilirsin. İlerlemeni bulutta saklamak için Hesap sekmesinden giriş yap.';
+
+  @override
+  String get operatorsForLevel => 'Bu seviyenin işlemleri';
+
+  @override
+  String get puzzleNumber => 'Sayı';
+
+  @override
+  String get guestBanner =>
+      'Misafir olarak oynuyorsun — ilerleme bu cihazda saklanır ve giriş yaptığında hesabına aktarılır.';
+
+  @override
+  String get firebaseMissing =>
+      'Firebase yapılandırılmamış. Çevrimdışı misafir modu kullanılıyor.';
+
+  @override
+  String get fontRoboto => 'Roboto';
+
+  @override
+  String get fontGaramond => 'Garamond';
+
+  @override
+  String get fontHelvetica => 'Helvetica benzeri';
+
+  @override
+  String get fontMono => 'Courier';
+
+  @override
+  String get presetOcean => 'Okyanus ocağı';
+
+  @override
+  String get presetEmber => 'Kor';
+
+  @override
+  String get presetForest => 'Orman';
+
+  @override
+  String get presetSlate => 'Arduvaz';
+
+  @override
+  String get presetCustom => 'Özel renk';
+
+  @override
+  String get navAccount => 'Hesap';
+
+  @override
+  String get accountTitle => 'Hesap';
+
+  @override
+  String get signedInAs => 'Giriş yapan';
+
+  @override
+  String get guestAccount => 'Misafir';
+
+  @override
+  String get guestAccountBody =>
+      'Hesapsız oynuyorsun. İlerlemeni bulutta saklamak ve her cihazda devam etmek için giriş yap.';
+
+  @override
+  String get signInOrRegister => 'Giriş yap veya hesap oluştur';
+
+  @override
+  String get signOutConfirmTitle => 'Çıkış yapılsın mı?';
+
+  @override
+  String get signOutConfirmBody =>
+      'İlerlemen bulutta kayıtlı. Çıkış yaptıktan sonra misafir olarak oynamaya devam edersin.';
+
+  @override
+  String get cancel => 'İptal';
+
+  @override
+  String get undo => 'Geri al';
+
+  @override
+  String get back => 'Geri';
+
+  @override
+  String get chooseLanguage => 'Dil seç';
+
+  @override
+  String get signInMethod => 'Giriş yöntemi';
+
+  @override
+  String get methodGoogle => 'Google';
+
+  @override
+  String get methodEmail => 'E-posta ve şifre';
+
+  @override
+  String get loginOptional =>
+      'Giriş yapmak isteğe bağlı. İlerlemeni bulutta saklamak için bir hesap oluştur.';
+}

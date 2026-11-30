@@ -12,9 +12,13 @@ class ForgeBoard extends StatefulWidget {
     required this.onSelect,
     required this.onDrop,
     required this.onRemove,
+    this.locked = false,
   });
 
   final PuzzleState puzzle;
+
+  /// Equação já acertada: nada pode ser movido até avançar.
+  final bool locked;
   final int resetKey;
   final ValueChanged<SlotId> onSelect;
   final void Function(SlotId slot, OpDrag drag, int index) onDrop;
@@ -30,7 +34,8 @@ class _DragGhost extends ChangeNotifier {
   OpDrag? drag;
 
   void hover(SlotId slot, int index, OpDrag drag) {
-    if (this.slot == slot && this.index == index && _sameDrag(this.drag, drag)) return;
+    if (this.slot == slot && this.index == index && _sameDrag(this.drag, drag))
+      return;
     this.slot = slot;
     this.index = index;
     this.drag = drag;
@@ -69,7 +74,8 @@ class _ForgeBoardState extends State<ForgeBoard> {
     final scheme = Theme.of(context).colorScheme;
     return LayoutBuilder(
       builder: (context, constraints) {
-        final digitSize = ScreenScale.of(context).digitSize(constraints.maxWidth);
+        final digitSize = ScreenScale.of(context)
+            .digitSize(constraints.maxWidth);
         return TweenAnimationBuilder<double>(
           key: ValueKey(widget.resetKey),
           tween: Tween(begin: 0, end: 1),
@@ -84,64 +90,104 @@ class _ForgeBoardState extends State<ForgeBoard> {
               ),
             );
           },
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Row(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              _SlotChip(
-                height: digitSize * 1.15,
-                slot: SlotId.prefix,
-                raw: puzzle.prefix,
-                ghost: _ghost,
-                onTap: () => widget.onSelect(SlotId.prefix),
-                onDrop: (drag, index) => widget.onDrop(SlotId.prefix, drag, index),
-                onRemove: (index) => widget.onRemove(SlotId.prefix, index),
-                hint: true,
+          // Matemática é sempre da esquerda para a direita, mesmo em árabe/urdu.
+          child: Directionality(
+            textDirection: TextDirection.ltr,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  _SlotChip(
+                    height: digitSize * 1.15,
+                    slot: SlotId.prefix,
+                    selected:
+                        !widget.locked && puzzle.selectedSlot == SlotId.prefix,
+                    locked: widget.locked,
+                    raw: puzzle.prefix,
+                    ghost: _ghost,
+                    onTap: () => widget.onSelect(SlotId.prefix),
+                    onDrop: (drag, index) =>
+                        widget.onDrop(SlotId.prefix, drag, index),
+                    onRemove: (index) => widget.onRemove(SlotId.prefix, index),
+                    hint: true,
+                  ),
+                  _DigitIngot(
+                    digit: puzzle.digits[0],
+                    size: digitSize,
+                    color: scheme.primary,
+                  ),
+                  _SlotChip(
+                    height: digitSize * 1.15,
+                    slot: SlotId.mid0,
+                    selected:
+                        !widget.locked && puzzle.selectedSlot == SlotId.mid0,
+                    locked: widget.locked,
+                    raw: puzzle.mids[0],
+                    ghost: _ghost,
+                    onTap: () => widget.onSelect(SlotId.mid0),
+                    onDrop: (drag, index) =>
+                        widget.onDrop(SlotId.mid0, drag, index),
+                    onRemove: (index) => widget.onRemove(SlotId.mid0, index),
+                  ),
+                  _DigitIngot(
+                    digit: puzzle.digits[1],
+                    size: digitSize,
+                    color: scheme.primary,
+                  ),
+                  _SlotChip(
+                    height: digitSize * 1.15,
+                    slot: SlotId.mid1,
+                    selected:
+                        !widget.locked && puzzle.selectedSlot == SlotId.mid1,
+                    locked: widget.locked,
+                    raw: puzzle.mids[1],
+                    ghost: _ghost,
+                    onTap: () => widget.onSelect(SlotId.mid1),
+                    onDrop: (drag, index) =>
+                        widget.onDrop(SlotId.mid1, drag, index),
+                    onRemove: (index) => widget.onRemove(SlotId.mid1, index),
+                  ),
+                  _DigitIngot(
+                    digit: puzzle.digits[2],
+                    size: digitSize,
+                    color: scheme.primary,
+                  ),
+                  _SlotChip(
+                    height: digitSize * 1.15,
+                    slot: SlotId.mid2,
+                    selected:
+                        !widget.locked && puzzle.selectedSlot == SlotId.mid2,
+                    locked: widget.locked,
+                    raw: puzzle.mids[2],
+                    ghost: _ghost,
+                    onTap: () => widget.onSelect(SlotId.mid2),
+                    onDrop: (drag, index) =>
+                        widget.onDrop(SlotId.mid2, drag, index),
+                    onRemove: (index) => widget.onRemove(SlotId.mid2, index),
+                  ),
+                  _DigitIngot(
+                    digit: puzzle.digits[3],
+                    size: digitSize,
+                    color: scheme.primary,
+                  ),
+                  _SlotChip(
+                    height: digitSize * 1.15,
+                    slot: SlotId.suffix,
+                    selected:
+                        !widget.locked && puzzle.selectedSlot == SlotId.suffix,
+                    locked: widget.locked,
+                    raw: puzzle.suffix,
+                    ghost: _ghost,
+                    onTap: () => widget.onSelect(SlotId.suffix),
+                    onDrop: (drag, index) =>
+                        widget.onDrop(SlotId.suffix, drag, index),
+                    onRemove: (index) => widget.onRemove(SlotId.suffix, index),
+                    hint: true,
+                  ),
+                ],
               ),
-              _DigitIngot(digit: puzzle.digits[0], size: digitSize, color: scheme.primary),
-              _SlotChip(
-                height: digitSize * 1.15,
-                slot: SlotId.mid0,
-                raw: puzzle.mids[0],
-                ghost: _ghost,
-                onTap: () => widget.onSelect(SlotId.mid0),
-                onDrop: (drag, index) => widget.onDrop(SlotId.mid0, drag, index),
-                onRemove: (index) => widget.onRemove(SlotId.mid0, index),
-              ),
-              _DigitIngot(digit: puzzle.digits[1], size: digitSize, color: scheme.primary),
-              _SlotChip(
-                height: digitSize * 1.15,
-                slot: SlotId.mid1,
-                raw: puzzle.mids[1],
-                ghost: _ghost,
-                onTap: () => widget.onSelect(SlotId.mid1),
-                onDrop: (drag, index) => widget.onDrop(SlotId.mid1, drag, index),
-                onRemove: (index) => widget.onRemove(SlotId.mid1, index),
-              ),
-              _DigitIngot(digit: puzzle.digits[2], size: digitSize, color: scheme.primary),
-              _SlotChip(
-                height: digitSize * 1.15,
-                slot: SlotId.mid2,
-                raw: puzzle.mids[2],
-                ghost: _ghost,
-                onTap: () => widget.onSelect(SlotId.mid2),
-                onDrop: (drag, index) => widget.onDrop(SlotId.mid2, drag, index),
-                onRemove: (index) => widget.onRemove(SlotId.mid2, index),
-              ),
-              _DigitIngot(digit: puzzle.digits[3], size: digitSize, color: scheme.primary),
-              _SlotChip(
-                height: digitSize * 1.15,
-                slot: SlotId.suffix,
-                raw: puzzle.suffix,
-                ghost: _ghost,
-                onTap: () => widget.onSelect(SlotId.suffix),
-                onDrop: (drag, index) => widget.onDrop(SlotId.suffix, drag, index),
-                onRemove: (index) => widget.onRemove(SlotId.suffix, index),
-                hint: true,
-              ),
-            ],
             ),
           ),
         );
@@ -214,6 +260,8 @@ class _SlotChip extends StatefulWidget {
     required this.onDrop,
     required this.onRemove,
     this.hint = false,
+    this.selected = false,
+    this.locked = false,
   });
 
   final double height;
@@ -224,6 +272,8 @@ class _SlotChip extends StatefulWidget {
   final void Function(OpDrag drag, int index) onDrop;
   final ValueChanged<int> onRemove;
   final bool hint;
+  final bool selected;
+  final bool locked;
 
   @override
   State<_SlotChip> createState() => _SlotChipState();
@@ -235,9 +285,15 @@ class _SlotChipState extends State<_SlotChip> {
   /// Vão que realmente muda a expressão. O vão de origem não abre sombra nova.
   int? _openGap(int count) {
     final ghost = widget.ghost;
-    if (ghost.slot != widget.slot || ghost.index == null || ghost.drag == null) return null;
+    if (ghost.slot != widget.slot || ghost.index == null || ghost.drag == null)
+      return null;
     final index = ghost.index!.clamp(0, count);
-    if (PuzzleState.sameSpot(widget.slot, index, from: ghost.drag!.slot, fromIndex: ghost.drag!.index)) {
+    if (PuzzleState.sameSpot(
+      widget.slot,
+      index,
+      from: ghost.drag!.slot,
+      fromIndex: ghost.drag!.index,
+    )) {
       return null;
     }
     return index;
@@ -269,7 +325,8 @@ class _SlotChipState extends State<_SlotChip> {
   bool _movedAway(int index) {
     final ghost = widget.ghost;
     final drag = ghost.drag;
-    if (drag == null || drag.slot != widget.slot || drag.index != index) return false;
+    if (drag == null || drag.slot != widget.slot || drag.index != index)
+      return false;
     if (ghost.slot == null || ghost.index == null) return false;
     return !PuzzleState.sameSpot(
       ghost.slot!,
@@ -292,6 +349,7 @@ class _SlotChipState extends State<_SlotChip> {
         final preview = open == null ? null : widget.ghost.drag?.op;
 
         return DragTarget<OpDrag>(
+          onWillAcceptWithDetails: (_) => !widget.locked,
           onMove: (details) {
             final next = _indexAt(details.offset, tokens.length, compact);
             widget.ghost.hover(widget.slot, next, details.data);
@@ -303,17 +361,33 @@ class _SlotChipState extends State<_SlotChip> {
             widget.onDrop(details.data, index);
           },
           builder: (context, candidate, rejected) {
+            final highlight = widget.selected || candidate.isNotEmpty;
             return GestureDetector(
-              onTap: widget.onTap,
+              onTap: widget.locked ? null : widget.onTap,
               behavior: HitTestBehavior.opaque,
-              child: SizedBox(
+              // Espaço selecionado fica destacado: é onde o toque num sinal vai cair.
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 180),
                 height: widget.height,
+                margin: const EdgeInsets.symmetric(horizontal: 2),
+                decoration: BoxDecoration(
+                  color: highlight
+                      ? scheme.primaryContainer.withValues(alpha: 0.55)
+                      : Colors.transparent,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(
+                    color: highlight ? scheme.primary : Colors.transparent,
+                    width: 2,
+                  ),
+                ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     for (var i = 0; i < tokens.length; i++) ...[
                       _InsertGap(
-                        width: open == i ? (gap > _tokenSize ? gap : _tokenSize) : gap,
+                        width: open == i
+                            ? (gap > _tokenSize ? gap : _tokenSize)
+                            : gap,
                         height: widget.height,
                         op: open == i ? preview : null,
                         glyph: _tokenSize,
@@ -326,10 +400,13 @@ class _SlotChipState extends State<_SlotChip> {
                         op: tokens[i],
                         onRemove: widget.onRemove,
                         hideShadow: _movedAway(i),
+                        locked: widget.locked,
                       ),
                     ],
                     _InsertGap(
-                      width: open == tokens.length ? (gap > _tokenSize ? gap : _tokenSize) : gap,
+                      width: open == tokens.length
+                          ? (gap > _tokenSize ? gap : _tokenSize)
+                          : gap,
                       height: widget.height,
                       op: open == tokens.length ? preview : null,
                       glyph: _tokenSize,
@@ -414,6 +491,7 @@ class _PlacedToken extends StatelessWidget {
     required this.op,
     required this.onRemove,
     required this.hideShadow,
+    this.locked = false,
   });
 
   final double size;
@@ -422,6 +500,7 @@ class _PlacedToken extends StatelessWidget {
   final String op;
   final ValueChanged<int> onRemove;
   final bool hideShadow;
+  final bool locked;
 
   @override
   Widget build(BuildContext context) {
@@ -441,6 +520,7 @@ class _PlacedToken extends StatelessWidget {
       ),
     );
     return Draggable<OpDrag>(
+      maxSimultaneousDrags: locked ? 0 : 1,
       data: OpDrag.placed(op, slot, index),
       dragAnchorStrategy: pointerDragAnchorStrategy,
       feedback: _OpFeedback(op: op),
@@ -460,10 +540,12 @@ class OperatorStamps extends StatelessWidget {
     super.key,
     required this.operators,
     required this.onStamp,
+    this.enabled = true,
   });
 
   final List<String> operators;
   final ValueChanged<String> onStamp;
+  final bool enabled;
 
   @override
   Widget build(BuildContext context) {
@@ -475,14 +557,18 @@ class OperatorStamps extends StatelessWidget {
       children: [
         for (final op in operators)
           Draggable<OpDrag>(
+            maxSimultaneousDrags: enabled ? 1 : 0,
             data: OpDrag.palette(op),
             dragAnchorStrategy: pointerDragAnchorStrategy,
             feedback: _OpFeedback(op: op),
-            childWhenDragging: Opacity(opacity: 0.35, child: _OpFace(op: op, scheme: scheme)),
+            childWhenDragging: Opacity(
+              opacity: 0.35,
+              child: _OpFace(op: op, scheme: scheme),
+            ),
             child: _OpFace(
               op: op,
               scheme: scheme,
-              onTap: () => onStamp(op),
+              onTap: enabled ? () => onStamp(op) : null,
             ),
           ),
       ],

@@ -37,7 +37,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get signOut => 'Sair';
 
   @override
-  String get continueAsGuest => 'Convidado (offline)';
+  String get continueAsGuest => 'Jogar sem conta';
 
   @override
   String get authFieldsRequired => 'Informe e-mail e senha.';
@@ -117,7 +117,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get selectSlot =>
-      'Arraste um sinal até o encaixe. Arraste para fora para remover.';
+      'Toque num espaço para selecioná-lo e depois toque num sinal. Você também pode arrastar os sinais até os espaços. Arraste um sinal para fora para removê-lo.';
 
   @override
   String get latexPreview => 'Prévia LaTeX';
@@ -230,7 +230,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'Você recebe quatro dígitos nesta ordem. Arraste sinais para os espaços antes do primeiro, entre eles e depois do último, até os dois lados do = ficarem iguais.\n\n• A expressão começa sem sinais. O = não vem no meio: coloque-o onde a igualdade fizer sentido.\n• Um espaço vazio junta os dígitos. 3 e 4 lado a lado formam 34.\n• Para remover um sinal, arraste-o para fora da expressão.\n• Fácil traz raiz quadrada, raiz cúbica, fatorial, potência, módulo, chão e teto. Só nesse nível a divisão pode não ser inteira.\n• Intermediário tira chão e teto. Avançado fica com raiz quadrada, fatorial e módulo. Difícil fica com +, −, ×, ÷, parênteses e módulo.\n• Pular troca o número. Os que você já resolveu não aparecem de novo.';
+      'Você recebe quatro dígitos nesta ordem. Coloque sinais nos espaços antes do primeiro, entre eles e depois do último, até os dois lados do = ficarem iguais.\n\n• Toque num espaço para selecioná-lo (ele fica destacado) e depois toque num sinal para colocá-lo ali. Ou arraste o sinal direto para o espaço.\n• A expressão começa sem sinais. O = não vem no meio: coloque-o onde a igualdade fizer sentido.\n• Um espaço vazio junta os dígitos. 3 e 4 lado a lado formam 34.\n• Para remover um sinal, arraste-o para fora da expressão. Desfazer volta a última alteração.\n• Fácil traz raiz quadrada, raiz cúbica, fatorial, potência, módulo, chão e teto. Só nesse nível a divisão pode não ser inteira.\n• Intermediário tira chão e teto. Avançado fica com raiz quadrada, fatorial e módulo. Difícil fica com +, −, ×, ÷, parênteses e módulo.\n• Pular troca o número. Os que você já resolveu não aparecem de novo.\n• Dá para jogar sem conta. Entre pela aba Conta para salvar o progresso na nuvem.';
 
   @override
   String get operatorsForLevel => 'Operadores deste nível';
@@ -240,7 +240,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get guestBanner =>
-      'Modo convidado — o progresso fica neste dispositivo até você entrar.';
+      'Jogando como convidado — o progresso fica neste dispositivo e passa para a sua conta quando você entrar.';
 
   @override
   String get firebaseMissing =>
@@ -272,4 +272,55 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get presetCustom => 'Semente custom';
+
+  @override
+  String get navAccount => 'Conta';
+
+  @override
+  String get accountTitle => 'Conta';
+
+  @override
+  String get signedInAs => 'Conectado como';
+
+  @override
+  String get guestAccount => 'Convidado';
+
+  @override
+  String get guestAccountBody =>
+      'Você está jogando sem conta. Entre para salvar o progresso na nuvem e continuar em qualquer dispositivo.';
+
+  @override
+  String get signInOrRegister => 'Entrar ou criar conta';
+
+  @override
+  String get signOutConfirmTitle => 'Sair da conta?';
+
+  @override
+  String get signOutConfirmBody =>
+      'Seu progresso está salvo na nuvem. Depois de sair, você continua jogando como convidado.';
+
+  @override
+  String get cancel => 'Cancelar';
+
+  @override
+  String get undo => 'Desfazer';
+
+  @override
+  String get back => 'Voltar';
+
+  @override
+  String get chooseLanguage => 'Escolher idioma';
+
+  @override
+  String get signInMethod => 'Forma de login';
+
+  @override
+  String get methodGoogle => 'Google';
+
+  @override
+  String get methodEmail => 'E-mail e senha';
+
+  @override
+  String get loginOptional =>
+      'Entrar é opcional. Crie uma conta para guardar seu progresso na nuvem.';
 }

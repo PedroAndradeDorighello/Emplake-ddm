@@ -1,0 +1,328 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Malayalam (`ml`).
+class AppLocalizationsMl extends AppLocalizations {
+  AppLocalizationsMl([String locale = 'ml']) : super(locale);
+
+  @override
+  String get appTitle => 'Emplake';
+
+  @override
+  String get teamMembers => 'പെഡ്രോയും പങ്കാളിയും';
+
+  @override
+  String get loginSubtitle =>
+      'നാല് അക്കങ്ങൾ കൊണ്ട് ശരിയായ സമവാക്യങ്ങൾ ഉണ്ടാക്കൂ';
+
+  @override
+  String get signInEmail => 'ഇമെയിൽ ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക';
+
+  @override
+  String get signIn => 'സൈൻ ഇൻ';
+
+  @override
+  String get register => 'രജിസ്റ്റർ ചെയ്യുക';
+
+  @override
+  String get orSignInWith => 'അല്ലെങ്കിൽ ഇതുവഴി സൈൻ ഇൻ ചെയ്യുക';
+
+  @override
+  String get signInGoogle => 'Google ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക';
+
+  @override
+  String get signOut => 'സൈൻ ഔട്ട്';
+
+  @override
+  String get continueAsGuest => 'അക്കൗണ്ട് ഇല്ലാതെ കളിക്കുക';
+
+  @override
+  String get authFieldsRequired => 'ഇമെയിലും പാസ്‌വേഡും നൽകുക.';
+
+  @override
+  String get passwordTooShort => 'പാസ്‌വേഡിൽ കുറഞ്ഞത് 6 പ്രതീകങ്ങൾ വേണം.';
+
+  @override
+  String get email => 'ഇമെയിൽ';
+
+  @override
+  String get password => 'പാസ്‌വേഡ്';
+
+  @override
+  String get language => 'ഭാഷ';
+
+  @override
+  String get navGame => 'കളിക്കുക';
+
+  @override
+  String get navProgress => 'പുരോഗതി';
+
+  @override
+  String get navHelp => 'സഹായം';
+
+  @override
+  String get navSettings => 'ക്രമീകരണം';
+
+  @override
+  String get difficulty => 'കാഠിന്യം';
+
+  @override
+  String get easy => 'എളുപ്പം';
+
+  @override
+  String get intermediate => 'ഇടത്തരം';
+
+  @override
+  String get advanced => 'വിപുലം';
+
+  @override
+  String get hard => 'കഠിനം';
+
+  @override
+  String get verify => 'പരിശോധിക്കുക';
+
+  @override
+  String get skip => 'ഒഴിവാക്കുക';
+
+  @override
+  String get clear => 'മായ്ക്കുക';
+
+  @override
+  String get nextPuzzle => 'മുന്നോട്ട്';
+
+  @override
+  String get showSolutionSteps => 'ഘട്ടങ്ങൾ കാണിക്കുക';
+
+  @override
+  String get hideSolutionSteps => 'ഘട്ടങ്ങൾ മറയ്ക്കുക';
+
+  @override
+  String get correct => 'ശരി! സമവാക്യം ശരിയാണ്.';
+
+  @override
+  String get incorrect => 'തുല്യമല്ല. വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String get nonIntegerDivision =>
+      'പൂർണ്ണസംഖ്യയല്ലാത്ത ഹരണഫലം എളുപ്പം നിലയിൽ മാത്രമേ അനുവദിക്കൂ.';
+
+  @override
+  String get invalidExpression => 'അസാധുവായ വ്യഞ്ജകം.';
+
+  @override
+  String get missingEquals => 'കൃത്യം ഒരു സമചിഹ്നം (=) ഇടുക.';
+
+  @override
+  String get selectSlot =>
+      'ഒരു വിടവ് തിരഞ്ഞെടുക്കാൻ അതിൽ ടാപ്പ് ചെയ്യുക, തുടർന്ന് ഒരു ചിഹ്നത്തിൽ ടാപ്പ് ചെയ്യുക. ചിഹ്നങ്ങൾ വലിച്ച് വിടവുകളിലേക്ക് ഇടാനും കഴിയും. ഒരു ചിഹ്നം നീക്കം ചെയ്യാൻ അത് ബോർഡിന് പുറത്തേക്ക് വലിക്കുക.';
+
+  @override
+  String get latexPreview => 'LaTeX പ്രിവ്യൂ';
+
+  @override
+  String get copyLatex => 'LaTeX പകർത്തുക';
+
+  @override
+  String get latexCopied => 'LaTeX പകർത്തി';
+
+  @override
+  String get score => 'സ്കോർ';
+
+  @override
+  String get solvedCount => 'പരിഹരിച്ചവ';
+
+  @override
+  String get skippedCount => 'ഒഴിവാക്കിയവ';
+
+  @override
+  String get noSolvedYet => 'ഇതുവരെ ഒരു പസിലും പരിഹരിച്ചിട്ടില്ല.';
+
+  @override
+  String get yourSolution => 'നിങ്ങളുടെ പരിഹാരം';
+
+  @override
+  String get noSolutionSaved => 'ഈ സംഖ്യയ്ക്ക് സംരക്ഷിച്ച പരിഹാരമില്ല.';
+
+  @override
+  String get tapSolvedHint =>
+      'നിങ്ങളുടെ പരിഹാരം കാണാൻ പരിഹരിച്ച ഒരു സംഖ്യയിൽ ടാപ്പ് ചെയ്യുക.';
+
+  @override
+  String get loadingProgress => 'നിങ്ങളുടെ പുരോഗതി ലോഡ് ചെയ്യുന്നു…';
+
+  @override
+  String get settingsTitle => 'ക്രമീകരണം';
+
+  @override
+  String get themeMode => 'തീം';
+
+  @override
+  String get themeSystem => 'സിസ്റ്റം';
+
+  @override
+  String get themeLight => 'ലൈറ്റ്';
+
+  @override
+  String get themeDark => 'ഡാർക്ക്';
+
+  @override
+  String get fontSize => 'ഫോണ്ട് വലുപ്പം';
+
+  @override
+  String get fontFamily => 'ഫോണ്ട്';
+
+  @override
+  String get seedColor => 'അടിസ്ഥാന നിറം';
+
+  @override
+  String get presetTheme => 'തയ്യാറായ തീമുകൾ';
+
+  @override
+  String get schemeStyle => 'നിറ ശൈലി';
+
+  @override
+  String get moreThemeOptions => 'കൂടുതൽ തീം ഓപ്ഷനുകൾ';
+
+  @override
+  String get schemeTonalSpot => 'ടോണൽ';
+
+  @override
+  String get schemeFidelity => 'യഥാർത്ഥം';
+
+  @override
+  String get schemeMonochrome => 'ഏകവർണ്ണം';
+
+  @override
+  String get schemeNeutral => 'ന്യൂട്രൽ';
+
+  @override
+  String get schemeVibrant => 'തിളക്കമുള്ളത്';
+
+  @override
+  String get schemeExpressive => 'ഭാവപ്രകടനം';
+
+  @override
+  String get schemeContent => 'ഉള്ളടക്കം';
+
+  @override
+  String get schemeRainbow => 'മഴവില്ല്';
+
+  @override
+  String get schemeFruitSalad => 'ഫ്രൂട്ട് സാലഡ്';
+
+  @override
+  String get sound => 'ശബ്ദം';
+
+  @override
+  String get soundOn => 'ഓൺ';
+
+  @override
+  String get soundOff => 'ഓഫ്';
+
+  @override
+  String get soundVolume => 'വോളിയം';
+
+  @override
+  String get helpTitle => 'എങ്ങനെ കളിക്കാം';
+
+  @override
+  String get helpBody =>
+      'ഈ ക്രമത്തിൽ നിങ്ങൾക്ക് നാല് അക്കങ്ങൾ ലഭിക്കും. = ന്റെ ഇരുവശവും തുല്യമാകുന്നതുവരെ, ആദ്യ അക്കത്തിന് മുമ്പും അക്കങ്ങൾക്കിടയിലും അവസാനത്തേതിന് ശേഷവുമുള്ള വിടവുകളിൽ ചിഹ്നങ്ങൾ ഇടുക.\n\n• ഒരു വിടവ് തിരഞ്ഞെടുക്കാൻ അതിൽ ടാപ്പ് ചെയ്യുക (അത് തെളിയും), തുടർന്ന് ഒരു ചിഹ്നത്തിൽ ടാപ്പ് ചെയ്ത് അവിടെ ഇടുക. അല്ലെങ്കിൽ ചിഹ്നം നേരിട്ട് വിടവിലേക്ക് വലിച്ചിടുക.\n• വ്യഞ്ജകം ശൂന്യമായാണ് തുടങ്ങുന്നത്. = നടുവിൽ മുൻകൂട്ടി ഇല്ല: സമത്വം അർത്ഥവത്താകുന്നിടത്ത് അത് ഇടുക.\n• ശൂന്യമായ വിടവ് അക്കങ്ങളെ ചേർക്കുന്നു. 3 ഉം 4 ഉം അടുത്തടുത്ത് വന്നാൽ 34 ആകും.\n• ഒരു ചിഹ്നം നീക്കാൻ അത് വ്യഞ്ജകത്തിന് പുറത്തേക്ക് വലിക്കുക. പഴയപടിയാക്കുക നിങ്ങളുടെ അവസാന മാറ്റം തിരിച്ചെടുക്കുന്നു.\n• എളുപ്പം നിലയിൽ വർഗ്ഗമൂലം, ഘനമൂലം, ഫാക്ടോറിയൽ, ഘാതം, കേവലമൂല്യം, ഫ്ലോർ, സീലിംഗ് എന്നിവയുണ്ട്. ഈ നിലയിൽ മാത്രമേ പൂർണ്ണസംഖ്യയല്ലാത്ത ഹരണഫലം അനുവദിക്കൂ.\n• ഇടത്തരം നിലയിൽ ഫ്ലോറും സീലിംഗും ഇല്ല. വിപുലം നിലയിൽ വർഗ്ഗമൂലം, ഫാക്ടോറിയൽ, കേവലമൂല്യം എന്നിവ തുടരും. കഠിനം നിലയിൽ +, −, ×, ÷, ബ്രാക്കറ്റുകൾ, കേവലമൂല്യം എന്നിവ മാത്രം.\n• ഒഴിവാക്കുക സംഖ്യ മാറ്റുന്നു. പരിഹരിച്ചവ വീണ്ടും വരില്ല.\n• അക്കൗണ്ട് ഇല്ലാതെയും കളിക്കാം. പുരോഗതി ക്ലൗഡിൽ സംരക്ഷിക്കാൻ അക്കൗണ്ട് ടാബിൽ നിന്ന് സൈൻ ഇൻ ചെയ്യുക.';
+
+  @override
+  String get operatorsForLevel => 'ഈ നിലയിലെ ഓപ്പറേറ്ററുകൾ';
+
+  @override
+  String get puzzleNumber => 'സംഖ്യ';
+
+  @override
+  String get guestBanner =>
+      'അതിഥിയായി കളിക്കുന്നു — പുരോഗതി ഈ ഉപകരണത്തിൽ സൂക്ഷിക്കും, സൈൻ ഇൻ ചെയ്യുമ്പോൾ നിങ്ങളുടെ അക്കൗണ്ടിലേക്ക് മാറ്റും.';
+
+  @override
+  String get firebaseMissing =>
+      'Firebase കോൺഫിഗർ ചെയ്തിട്ടില്ല. ഓഫ്‌ലൈൻ അതിഥി മോഡ് ഉപയോഗിക്കുന്നു.';
+
+  @override
+  String get fontRoboto => 'Roboto';
+
+  @override
+  String get fontGaramond => 'Garamond';
+
+  @override
+  String get fontHelvetica => 'Helvetica പോലെ';
+
+  @override
+  String get fontMono => 'Courier';
+
+  @override
+  String get presetOcean => 'സമുദ്രം';
+
+  @override
+  String get presetEmber => 'കനൽ';
+
+  @override
+  String get presetForest => 'വനം';
+
+  @override
+  String get presetSlate => 'സ്ലേറ്റ്';
+
+  @override
+  String get presetCustom => 'സ്വന്തം നിറം';
+
+  @override
+  String get navAccount => 'അക്കൗണ്ട്';
+
+  @override
+  String get accountTitle => 'അക്കൗണ്ട്';
+
+  @override
+  String get signedInAs => 'സൈൻ ഇൻ ചെയ്തിരിക്കുന്നത്';
+
+  @override
+  String get guestAccount => 'അതിഥി';
+
+  @override
+  String get guestAccountBody =>
+      'നിങ്ങൾ അക്കൗണ്ട് ഇല്ലാതെ കളിക്കുകയാണ്. പുരോഗതി ക്ലൗഡിൽ സംരക്ഷിക്കാനും ഏത് ഉപകരണത്തിലും തുടരാനും സൈൻ ഇൻ ചെയ്യുക.';
+
+  @override
+  String get signInOrRegister =>
+      'സൈൻ ഇൻ ചെയ്യുക അല്ലെങ്കിൽ അക്കൗണ്ട് സൃഷ്ടിക്കുക';
+
+  @override
+  String get signOutConfirmTitle => 'സൈൻ ഔട്ട് ചെയ്യണോ?';
+
+  @override
+  String get signOutConfirmBody =>
+      'നിങ്ങളുടെ പുരോഗതി ക്ലൗഡിൽ സംരക്ഷിച്ചിട്ടുണ്ട്. സൈൻ ഔട്ട് ചെയ്ത ശേഷം നിങ്ങൾക്ക് അതിഥിയായി കളി തുടരാം.';
+
+  @override
+  String get cancel => 'റദ്ദാക്കുക';
+
+  @override
+  String get undo => 'പഴയപടിയാക്കുക';
+
+  @override
+  String get back => 'മടങ്ങുക';
+
+  @override
+  String get chooseLanguage => 'ഭാഷ തിരഞ്ഞെടുക്കുക';
+
+  @override
+  String get signInMethod => 'സൈൻ ഇൻ രീതി';
+
+  @override
+  String get methodGoogle => 'Google';
+
+  @override
+  String get methodEmail => 'ഇമെയിലും പാസ്‌വേഡും';
+
+  @override
+  String get loginOptional =>
+      'സൈൻ ഇൻ ചെയ്യുന്നത് ഐച്ഛികമാണ്. പുരോഗതി ക്ലൗഡിൽ സൂക്ഷിക്കാൻ ഒരു അക്കൗണ്ട് സൃഷ്ടിക്കുക.';
+}
