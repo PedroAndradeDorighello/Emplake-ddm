@@ -176,5 +176,116 @@
   "soundEffects": "Sound effects",
   "music": "Music",
   "musicOn": "Turn music on",
-  "musicOff": "Turn music off"
+  "musicOff": "Turn music off",
+  "modeTitle": "Game mode",
+  "modeClassic": "Classic",
+  "modeClassicDesc": "Random numbers at your level. Points for every solution.",
+  "modeDaily": "Daily challenge",
+  "modeDailyDesc": "The same number for everyone today. Solve it fast to climb the ranking.",
+  "modeTimeAttack": "Time attack",
+  "modeTimeAttackDesc": "3 minutes: solve as many numbers as you can.",
+  "modeZen": "Zen",
+  "modeZenDesc": "No points, no pressure and free hints. Just practice.",
+  "modeChosen": "Pick a number",
+  "modeChosenDesc": "Type any number from 1000 to 9999 and try to solve it.",
+  "modeStreak": "Streak",
+  "modeStreakDesc": "Solve in a row without skipping or hints: every 3 in a row multiply your points.",
+  "timeLeft": "Time left",
+  "runSolved": "Solved: {count}",
+  "timeUp": "Time’s up!",
+  "timeAttackResult": "You solved {count} numbers in 3 minutes.",
+  "bestRun": "Record: {count}",
+  "playAgain": "Play again",
+  "backToClassic": "Back to classic",
+  "streakLabel": "Streak {count} · ×{mult}",
+  "streakBest": "Best: {count}",
+  "zenLabel": "Zen mode: no points and free hints.",
+  "dailyLabel": "Daily challenge · {date}",
+  "dailyTimer": "Time: {time}",
+  "dailyDoneTitle": "Challenge complete!",
+  "dailyDoneBody": "Your time today: {time}. Come back tomorrow for a new number.",
+  "dailyRanking": "Today’s ranking",
+  "dailyEmpty": "Nobody has solved it yet. Be the first!",
+  "dailyGuest": "Sign in to enter the ranking.",
+  "dailyHintPenalty": "Each hint adds 30 s to your time.",
+  "rankingError": "Could not load the ranking. Check your connection.",
+  "dailyYou": "you",
+  "chosenTitle": "Pick a number",
+  "chosenField": "Number from 1000 to 9999",
+  "chosenInvalid": "Type a number from 1000 to 9999.",
+  "chosenUnsolvable": "This number has no solution at this level. Try an easier level.",
+  "chosenPlay": "Play",
+  "chosenAgain": "Pick another",
+  "alreadySolvedNoPoints": "You had already solved this number, so no new points.",
+  "pointsMultiplier": "+{points} points (×{mult})",
+  "hintsOff": "No hints in this mode.",
+  "@runSolved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@timeAttackResult": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@bestRun": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@streakLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "mult": {
+        "type": "int"
+      }
+    }
+  },
+  "@streakBest": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@dailyLabel": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@dailyTimer": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@dailyDoneBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@pointsMultiplier": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "mult": {
+        "type": "int"
+      }
+    }
+  }
 }

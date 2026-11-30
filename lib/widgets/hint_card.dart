@@ -47,7 +47,11 @@ class HintCard extends StatelessWidget {
     required this.digits,
     required this.level,
     required this.onMore,
+    this.note,
   });
+
+  /// Texto do rodapé no lugar do custo padrão ("" esconde).
+  final String? note;
 
   final String solution;
   final List<int> digits;
@@ -59,7 +63,8 @@ class HintCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final scheme = Theme.of(context).colorScheme;
     final masked = maskedSolution(solution, digits, level);
-    final latex = expressionToLatex(masked).replaceAll('?', r'\,{\color{gray}\square}\,');
+    final latex = expressionToLatex(masked)
+        .replaceAll('?', r'\,{\color{gray}\square}\,');
     return Card(
       margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
       color: scheme.tertiaryContainer,
@@ -70,15 +75,19 @@ class HintCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(Icons.lightbulb, color: scheme.onTertiaryContainer, size: 20),
+                Icon(
+                  Icons.lightbulb,
+                  color: scheme.onTertiaryContainer,
+                  size: 20,
+                ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     l10n.hintTitle(level, kMaxHints),
                     style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                          color: scheme.onTertiaryContainer,
-                          fontWeight: FontWeight.w700,
-                        ),
+                      color: scheme.onTertiaryContainer,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
                 if (level < kMaxHints)
@@ -97,18 +106,23 @@ class HintCard extends StatelessWidget {
                 child: Math.tex(
                   latex,
                   mathStyle: MathStyle.display,
-                  textStyle: TextStyle(fontSize: 22, color: scheme.onTertiaryContainer),
+                  textStyle: TextStyle(
+                    fontSize: 22,
+                    color: scheme.onTertiaryContainer,
+                  ),
                   onErrorFallback: (_) => Text(masked),
                 ),
               ),
             ),
             const SizedBox(height: 4),
-            Text(
-              level < kMaxHints ? l10n.hintCostNote : l10n.hintNoMore,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: scheme.onTertiaryContainer,
-                  ),
-            ),
+            if (note != '' || level >= kMaxHints)
+              Text(
+                level < kMaxHints
+                    ? (note ?? l10n.hintCostNote)
+                    : l10n.hintNoMore,
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: scheme.onTertiaryContainer),
+              ),
           ],
         ),
       ),

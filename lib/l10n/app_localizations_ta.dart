@@ -456,4 +456,158 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get musicOff => 'இசையை அணை';
+
+  @override
+  String get modeTitle => 'விளையாட்டு முறை';
+
+  @override
+  String get modeClassic => 'கிளாசிக்';
+
+  @override
+  String get modeClassicDesc =>
+      'உங்கள் நிலைக்கேற்ற சீரற்ற எண்கள். ஒவ்வொரு தீர்வுக்கும் புள்ளிகள்.';
+
+  @override
+  String get modeDaily => 'தினசரி சவால்';
+
+  @override
+  String get modeDailyDesc =>
+      'இன்று எல்லோருக்கும் ஒரே எண். தரவரிசையில் முன்னேற விரைவாகத் தீர்க்கவும்.';
+
+  @override
+  String get modeTimeAttack => 'நேரப் போட்டி';
+
+  @override
+  String get modeTimeAttackDesc =>
+      '3 நிமிடங்கள்: முடிந்தவரை அதிக எண்களைத் தீர்க்கவும்.';
+
+  @override
+  String get modeZen => 'ஜென்';
+
+  @override
+  String get modeZenDesc =>
+      'புள்ளிகள் இல்லை, அழுத்தம் இல்லை, குறிப்புகள் இலவசம். வெறும் பயிற்சி.';
+
+  @override
+  String get modeChosen => 'எண்ணைத் தேர்வுசெய்';
+
+  @override
+  String get modeChosenDesc =>
+      '1000 முதல் 9999 வரை எந்த எண்ணையும் உள்ளிட்டுத் தீர்க்க முயலவும்.';
+
+  @override
+  String get modeStreak => 'தொடர்';
+
+  @override
+  String get modeStreakDesc =>
+      'தவிர்க்காமல், குறிப்பு இல்லாமல் தொடர்ந்து தீர்க்கவும்: தொடர்ச்சியான ஒவ்வொரு 3 தீர்வுக்கும் புள்ளிகள் பெருகும்.';
+
+  @override
+  String get timeLeft => 'மீதமுள்ள நேரம்';
+
+  @override
+  String runSolved(int count) {
+    return 'தீர்த்தவை: $count';
+  }
+
+  @override
+  String get timeUp => 'நேரம் முடிந்தது!';
+
+  @override
+  String timeAttackResult(int count) {
+    return '3 நிமிடங்களில் $count எண்களைத் தீர்த்தீர்கள்.';
+  }
+
+  @override
+  String bestRun(int count) {
+    return 'சாதனை: $count';
+  }
+
+  @override
+  String get playAgain => 'மீண்டும் விளையாடு';
+
+  @override
+  String get backToClassic => 'கிளாசிக்கிற்குத் திரும்பு';
+
+  @override
+  String streakLabel(int count, int mult) {
+    return 'தொடர் $count · ×$mult';
+  }
+
+  @override
+  String streakBest(int count) {
+    return 'சிறந்தது: $count';
+  }
+
+  @override
+  String get zenLabel => 'ஜென் முறை: புள்ளிகள் இல்லை, குறிப்புகள் இலவசம்.';
+
+  @override
+  String dailyLabel(String date) {
+    return 'தினசரி சவால் · $date';
+  }
+
+  @override
+  String dailyTimer(String time) {
+    return 'நேரம்: $time';
+  }
+
+  @override
+  String get dailyDoneTitle => 'சவால் முடிந்தது!';
+
+  @override
+  String dailyDoneBody(String time) {
+    return 'இன்றைய உங்கள் நேரம்: $time. புதிய எண்ணுக்கு நாளை மீண்டும் வாருங்கள்.';
+  }
+
+  @override
+  String get dailyRanking => 'இன்றைய தரவரிசை';
+
+  @override
+  String get dailyEmpty => 'இன்னும் யாரும் தீர்க்கவில்லை. முதல் ஆளாக இருங்கள்!';
+
+  @override
+  String get dailyGuest => 'தரவரிசையில் இடம்பெற உள்நுழையவும்.';
+
+  @override
+  String get dailyHintPenalty =>
+      'ஒவ்வொரு குறிப்பும் உங்கள் நேரத்தில் 30 வி சேர்க்கும்.';
+
+  @override
+  String get rankingError =>
+      'தரவரிசையை ஏற்ற முடியவில்லை. இணைப்பைச் சரிபார்க்கவும்.';
+
+  @override
+  String get dailyYou => 'நீங்கள்';
+
+  @override
+  String get chosenTitle => 'எண்ணைத் தேர்வுசெய்';
+
+  @override
+  String get chosenField => '1000 முதல் 9999 வரையிலான எண்';
+
+  @override
+  String get chosenInvalid => '1000 முதல் 9999 வரை ஒரு எண்ணை உள்ளிடவும்.';
+
+  @override
+  String get chosenUnsolvable =>
+      'இந்த நிலையில் இந்த எண்ணுக்குத் தீர்வு இல்லை. எளிதான நிலையை முயலவும்.';
+
+  @override
+  String get chosenPlay => 'விளையாடு';
+
+  @override
+  String get chosenAgain => 'வேறொன்றைத் தேர்வுசெய்';
+
+  @override
+  String get alreadySolvedNoPoints =>
+      'இந்த எண்ணை ஏற்கெனவே தீர்த்துவிட்டீர்கள், எனவே புதிய புள்ளிகள் இல்லை.';
+
+  @override
+  String pointsMultiplier(int points, int mult) {
+    return '+$points புள்ளிகள் (×$mult)';
+  }
+
+  @override
+  String get hintsOff => 'இந்த முறையில் குறிப்புகள் இல்லை.';
 }

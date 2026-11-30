@@ -451,4 +451,152 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get musicOff => 'إيقاف الموسيقى';
+
+  @override
+  String get modeTitle => 'وضع اللعب';
+
+  @override
+  String get modeClassic => 'كلاسيكي';
+
+  @override
+  String get modeClassicDesc => 'أرقام عشوائية بمستواك. نقاط مع كل حل.';
+
+  @override
+  String get modeDaily => 'التحدي اليومي';
+
+  @override
+  String get modeDailyDesc =>
+      'الرقم نفسه للجميع اليوم. حُلّه بسرعة لتتقدّم في الترتيب.';
+
+  @override
+  String get modeTimeAttack => 'ضد الساعة';
+
+  @override
+  String get modeTimeAttackDesc => '3 دقائق: حُلّ أكبر عدد ممكن من الأرقام.';
+
+  @override
+  String get modeZen => 'زِن';
+
+  @override
+  String get modeZenDesc => 'بلا نقاط ولا ضغط، والتلميحات مجانية. للتدرّب فقط.';
+
+  @override
+  String get modeChosen => 'اختر رقمًا';
+
+  @override
+  String get modeChosenDesc => 'اكتب أي رقم من 1000 إلى 9999 وحاول حلّه.';
+
+  @override
+  String get modeStreak => 'سلسلة';
+
+  @override
+  String get modeStreakDesc =>
+      'حُلّ على التوالي دون تخطٍّ أو تلميحات: كل 3 حلول متتالية تضاعف نقاطك.';
+
+  @override
+  String get timeLeft => 'الوقت المتبقي';
+
+  @override
+  String runSolved(int count) {
+    return 'المحلولة: $count';
+  }
+
+  @override
+  String get timeUp => 'انتهى الوقت!';
+
+  @override
+  String timeAttackResult(int count) {
+    return 'حللت $count من الأرقام في 3 دقائق.';
+  }
+
+  @override
+  String bestRun(int count) {
+    return 'الرقم القياسي: $count';
+  }
+
+  @override
+  String get playAgain => 'العب مجددًا';
+
+  @override
+  String get backToClassic => 'العودة إلى الكلاسيكي';
+
+  @override
+  String streakLabel(int count, int mult) {
+    return 'سلسلة $count · ×$mult';
+  }
+
+  @override
+  String streakBest(int count) {
+    return 'الأفضل: $count';
+  }
+
+  @override
+  String get zenLabel => 'وضع زِن: بلا نقاط والتلميحات مجانية.';
+
+  @override
+  String dailyLabel(String date) {
+    return 'التحدي اليومي · $date';
+  }
+
+  @override
+  String dailyTimer(String time) {
+    return 'الوقت: $time';
+  }
+
+  @override
+  String get dailyDoneTitle => 'اكتمل التحدي!';
+
+  @override
+  String dailyDoneBody(String time) {
+    return 'وقتك اليوم: $time. عُد غدًا لرقم جديد.';
+  }
+
+  @override
+  String get dailyRanking => 'ترتيب اليوم';
+
+  @override
+  String get dailyEmpty => 'لم يحلّه أحد بعد. كن الأول!';
+
+  @override
+  String get dailyGuest => 'سجّل الدخول لتظهر في الترتيب.';
+
+  @override
+  String get dailyHintPenalty => 'كل تلميح يضيف 30 ث إلى وقتك.';
+
+  @override
+  String get rankingError => 'تعذّر تحميل الترتيب. تحقّق من اتصالك.';
+
+  @override
+  String get dailyYou => 'أنت';
+
+  @override
+  String get chosenTitle => 'اختر رقمًا';
+
+  @override
+  String get chosenField => 'رقم من 1000 إلى 9999';
+
+  @override
+  String get chosenInvalid => 'اكتب رقمًا من 1000 إلى 9999.';
+
+  @override
+  String get chosenUnsolvable =>
+      'لا حل لهذا الرقم في هذا المستوى. جرّب مستوى أسهل.';
+
+  @override
+  String get chosenPlay => 'العب';
+
+  @override
+  String get chosenAgain => 'اختر رقمًا آخر';
+
+  @override
+  String get alreadySolvedNoPoints =>
+      'سبق أن حللت هذا الرقم، لذا لا نقاط جديدة.';
+
+  @override
+  String pointsMultiplier(int points, int mult) {
+    return '+$points نقاط (×$mult)';
+  }
+
+  @override
+  String get hintsOff => 'لا تلميحات في هذا الوضع.';
 }

@@ -451,4 +451,155 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get musicOff => 'Müziği kapat';
+
+  @override
+  String get modeTitle => 'Oyun modu';
+
+  @override
+  String get modeClassic => 'Klasik';
+
+  @override
+  String get modeClassicDesc =>
+      'Seviyene göre rastgele sayılar. Her çözüme puan.';
+
+  @override
+  String get modeDaily => 'Günlük meydan okuma';
+
+  @override
+  String get modeDailyDesc =>
+      'Bugün herkes için aynı sayı. Sıralamada yükselmek için hızlı çöz.';
+
+  @override
+  String get modeTimeAttack => 'Zamana karşı';
+
+  @override
+  String get modeTimeAttackDesc => '3 dakika: çözebildiğin kadar sayı çöz.';
+
+  @override
+  String get modeZen => 'Zen';
+
+  @override
+  String get modeZenDesc =>
+      'Puan yok, baskı yok, ipuçları serbest. Sadece pratik.';
+
+  @override
+  String get modeChosen => 'Sayı seç';
+
+  @override
+  String get modeChosenDesc =>
+      '1000 ile 9999 arasında bir sayı yaz ve çözmeyi dene.';
+
+  @override
+  String get modeStreak => 'Seri';
+
+  @override
+  String get modeStreakDesc =>
+      'Atlamadan ve ipucu almadan art arda çöz: art arda her 3 çözüm puanını katlar.';
+
+  @override
+  String get timeLeft => 'Kalan süre';
+
+  @override
+  String runSolved(int count) {
+    return 'Çözülen: $count';
+  }
+
+  @override
+  String get timeUp => 'Süre doldu!';
+
+  @override
+  String timeAttackResult(int count) {
+    return '3 dakikada $count sayı çözdün.';
+  }
+
+  @override
+  String bestRun(int count) {
+    return 'Rekor: $count';
+  }
+
+  @override
+  String get playAgain => 'Tekrar oyna';
+
+  @override
+  String get backToClassic => 'Klasiğe dön';
+
+  @override
+  String streakLabel(int count, int mult) {
+    return 'Seri $count · ×$mult';
+  }
+
+  @override
+  String streakBest(int count) {
+    return 'En iyi: $count';
+  }
+
+  @override
+  String get zenLabel => 'Zen modu: puan yok, ipuçları serbest.';
+
+  @override
+  String dailyLabel(String date) {
+    return 'Günlük meydan okuma · $date';
+  }
+
+  @override
+  String dailyTimer(String time) {
+    return 'Süre: $time';
+  }
+
+  @override
+  String get dailyDoneTitle => 'Meydan okuma tamamlandı!';
+
+  @override
+  String dailyDoneBody(String time) {
+    return 'Bugünkü süren: $time. Yeni bir sayı için yarın tekrar gel.';
+  }
+
+  @override
+  String get dailyRanking => 'Bugünün sıralaması';
+
+  @override
+  String get dailyEmpty => 'Henüz kimse çözmedi. İlk sen ol!';
+
+  @override
+  String get dailyGuest => 'Sıralamaya girmek için giriş yap.';
+
+  @override
+  String get dailyHintPenalty => 'Her ipucu sürene 30 sn ekler.';
+
+  @override
+  String get rankingError => 'Sıralama yüklenemedi. Bağlantını kontrol et.';
+
+  @override
+  String get dailyYou => 'sen';
+
+  @override
+  String get chosenTitle => 'Bir sayı seç';
+
+  @override
+  String get chosenField => '1000–9999 arası sayı';
+
+  @override
+  String get chosenInvalid => '1000 ile 9999 arasında bir sayı yaz.';
+
+  @override
+  String get chosenUnsolvable =>
+      'Bu sayının bu seviyede çözümü yok. Daha kolay bir seviye dene.';
+
+  @override
+  String get chosenPlay => 'Oyna';
+
+  @override
+  String get chosenAgain => 'Başka seç';
+
+  @override
+  String get alreadySolvedNoPoints =>
+      'Bu sayıyı zaten çözmüştün, bu yüzden yeni puan yok.';
+
+  @override
+  String pointsMultiplier(int points, int mult) {
+    return '+$points puan (×$mult)';
+  }
+
+  @override
+  String get hintsOff => 'Bu modda ipucu yok.';
 }

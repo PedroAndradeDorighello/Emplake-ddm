@@ -176,5 +176,116 @@
   "soundEffects": "Efeitos sonoros",
   "music": "Música",
   "musicOn": "Ligar música",
-  "musicOff": "Desligar música"
+  "musicOff": "Desligar música",
+  "modeTitle": "Modo de jogo",
+  "modeClassic": "Clássico",
+  "modeClassicDesc": "Números aleatórios no seu nível. Pontos a cada solução.",
+  "modeDaily": "Desafio diário",
+  "modeDailyDesc": "O mesmo número para todo mundo hoje. Resolva rápido para subir no ranking.",
+  "modeTimeAttack": "Contra o relógio",
+  "modeTimeAttackDesc": "3 minutos: resolva o máximo de números que conseguir.",
+  "modeZen": "Zen",
+  "modeZenDesc": "Sem pontos, sem pressa e com dicas livres. Só para praticar.",
+  "modeChosen": "Número escolhido",
+  "modeChosenDesc": "Digite qualquer número de 1000 a 9999 e tente resolver.",
+  "modeStreak": "Sequência",
+  "modeStreakDesc": "Acerte seguido, sem pular nem pedir dica: a cada 3 acertos os pontos se multiplicam.",
+  "timeLeft": "Tempo restante",
+  "runSolved": "Resolvidos: {count}",
+  "timeUp": "Acabou o tempo!",
+  "timeAttackResult": "Você resolveu {count} números em 3 minutos.",
+  "bestRun": "Recorde: {count}",
+  "playAgain": "Jogar de novo",
+  "backToClassic": "Voltar ao clássico",
+  "streakLabel": "Sequência {count} · ×{mult}",
+  "streakBest": "Melhor: {count}",
+  "zenLabel": "Modo zen: sem pontos e com dicas livres.",
+  "dailyLabel": "Desafio diário · {date}",
+  "dailyTimer": "Tempo: {time}",
+  "dailyDoneTitle": "Desafio concluído!",
+  "dailyDoneBody": "Seu tempo hoje: {time}. Volte amanhã para um número novo.",
+  "dailyRanking": "Ranking de hoje",
+  "dailyEmpty": "Ninguém resolveu ainda. Seja o primeiro!",
+  "dailyGuest": "Entre na sua conta para aparecer no ranking.",
+  "dailyHintPenalty": "Cada dica soma 30 s ao seu tempo.",
+  "rankingError": "Não foi possível carregar o ranking. Verifique sua conexão.",
+  "dailyYou": "você",
+  "chosenTitle": "Escolha um número",
+  "chosenField": "Número de 1000 a 9999",
+  "chosenInvalid": "Digite um número de 1000 a 9999.",
+  "chosenUnsolvable": "Esse número não tem solução neste nível. Tente um nível mais fácil.",
+  "chosenPlay": "Jogar",
+  "chosenAgain": "Escolher outro",
+  "alreadySolvedNoPoints": "Você já tinha resolvido este número, então não há pontos novos.",
+  "pointsMultiplier": "+{points} pontos (×{mult})",
+  "hintsOff": "Sem dicas neste modo.",
+  "@runSolved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@timeAttackResult": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@bestRun": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@streakLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "mult": {
+        "type": "int"
+      }
+    }
+  },
+  "@streakBest": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@dailyLabel": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@dailyTimer": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@dailyDoneBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@pointsMultiplier": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "mult": {
+        "type": "int"
+      }
+    }
+  }
 }

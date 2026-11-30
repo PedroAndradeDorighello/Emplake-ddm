@@ -453,4 +453,156 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get musicOff => 'Tắt nhạc';
+
+  @override
+  String get modeTitle => 'Chế độ chơi';
+
+  @override
+  String get modeClassic => 'Cổ điển';
+
+  @override
+  String get modeClassicDesc =>
+      'Số ngẫu nhiên theo mức của bạn. Có điểm cho mỗi lời giải.';
+
+  @override
+  String get modeDaily => 'Thử thách hằng ngày';
+
+  @override
+  String get modeDailyDesc =>
+      'Hôm nay mọi người cùng một số. Giải thật nhanh để leo bảng xếp hạng.';
+
+  @override
+  String get modeTimeAttack => 'Đua thời gian';
+
+  @override
+  String get modeTimeAttackDesc => '3 phút: giải càng nhiều số càng tốt.';
+
+  @override
+  String get modeZen => 'Zen';
+
+  @override
+  String get modeZenDesc =>
+      'Không điểm, không áp lực và gợi ý tự do. Chỉ để luyện tập.';
+
+  @override
+  String get modeChosen => 'Tự chọn số';
+
+  @override
+  String get modeChosenDesc => 'Nhập số bất kỳ từ 1000 đến 9999 và thử giải.';
+
+  @override
+  String get modeStreak => 'Chuỗi';
+
+  @override
+  String get modeStreakDesc =>
+      'Giải liên tiếp không bỏ qua hay dùng gợi ý: cứ 3 lần liên tiếp điểm của bạn được nhân lên.';
+
+  @override
+  String get timeLeft => 'Thời gian còn lại';
+
+  @override
+  String runSolved(int count) {
+    return 'Đã giải: $count';
+  }
+
+  @override
+  String get timeUp => 'Hết giờ!';
+
+  @override
+  String timeAttackResult(int count) {
+    return 'Bạn đã giải $count số trong 3 phút.';
+  }
+
+  @override
+  String bestRun(int count) {
+    return 'Kỷ lục: $count';
+  }
+
+  @override
+  String get playAgain => 'Chơi lại';
+
+  @override
+  String get backToClassic => 'Về chế độ cổ điển';
+
+  @override
+  String streakLabel(int count, int mult) {
+    return 'Chuỗi $count · ×$mult';
+  }
+
+  @override
+  String streakBest(int count) {
+    return 'Cao nhất: $count';
+  }
+
+  @override
+  String get zenLabel => 'Chế độ zen: không điểm và gợi ý tự do.';
+
+  @override
+  String dailyLabel(String date) {
+    return 'Thử thách hằng ngày · $date';
+  }
+
+  @override
+  String dailyTimer(String time) {
+    return 'Thời gian: $time';
+  }
+
+  @override
+  String get dailyDoneTitle => 'Hoàn thành thử thách!';
+
+  @override
+  String dailyDoneBody(String time) {
+    return 'Thời gian hôm nay của bạn: $time. Quay lại ngày mai để có số mới.';
+  }
+
+  @override
+  String get dailyRanking => 'Bảng xếp hạng hôm nay';
+
+  @override
+  String get dailyEmpty => 'Chưa ai giải được. Hãy là người đầu tiên!';
+
+  @override
+  String get dailyGuest => 'Đăng nhập để vào bảng xếp hạng.';
+
+  @override
+  String get dailyHintPenalty =>
+      'Mỗi gợi ý cộng 30 giây vào thời gian của bạn.';
+
+  @override
+  String get rankingError =>
+      'Không tải được bảng xếp hạng. Kiểm tra kết nối của bạn.';
+
+  @override
+  String get dailyYou => 'bạn';
+
+  @override
+  String get chosenTitle => 'Chọn một số';
+
+  @override
+  String get chosenField => 'Số từ 1000 đến 9999';
+
+  @override
+  String get chosenInvalid => 'Nhập một số từ 1000 đến 9999.';
+
+  @override
+  String get chosenUnsolvable =>
+      'Số này không có lời giải ở mức này. Hãy thử mức dễ hơn.';
+
+  @override
+  String get chosenPlay => 'Chơi';
+
+  @override
+  String get chosenAgain => 'Chọn số khác';
+
+  @override
+  String get alreadySolvedNoPoints =>
+      'Bạn đã giải số này rồi nên không có điểm mới.';
+
+  @override
+  String pointsMultiplier(int points, int mult) {
+    return '+$points điểm (×$mult)';
+  }
+
+  @override
+  String get hintsOff => 'Không có gợi ý ở chế độ này.';
 }

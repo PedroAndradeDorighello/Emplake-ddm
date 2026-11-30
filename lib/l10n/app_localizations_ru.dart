@@ -454,4 +454,157 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get musicOff => 'Выключить музыку';
+
+  @override
+  String get modeTitle => 'Режим игры';
+
+  @override
+  String get modeClassic => 'Классика';
+
+  @override
+  String get modeClassicDesc =>
+      'Случайные числа вашего уровня. Очки за каждое решение.';
+
+  @override
+  String get modeDaily => 'Задача дня';
+
+  @override
+  String get modeDailyDesc =>
+      'Сегодня одно число для всех. Решите быстрее, чтобы подняться в рейтинге.';
+
+  @override
+  String get modeTimeAttack => 'На время';
+
+  @override
+  String get modeTimeAttackDesc => '3 минуты: решите как можно больше чисел.';
+
+  @override
+  String get modeZen => 'Дзен';
+
+  @override
+  String get modeZenDesc =>
+      'Без очков, без спешки и со свободными подсказками. Просто практика.';
+
+  @override
+  String get modeChosen => 'Своё число';
+
+  @override
+  String get modeChosenDesc =>
+      'Введите любое число от 1000 до 9999 и попробуйте решить.';
+
+  @override
+  String get modeStreak => 'Серия';
+
+  @override
+  String get modeStreakDesc =>
+      'Решайте подряд без пропусков и подсказок: каждые 3 подряд умножают ваши очки.';
+
+  @override
+  String get timeLeft => 'Осталось времени';
+
+  @override
+  String runSolved(int count) {
+    return 'Решено: $count';
+  }
+
+  @override
+  String get timeUp => 'Время вышло!';
+
+  @override
+  String timeAttackResult(int count) {
+    return 'Решено за 3 минуты: $count.';
+  }
+
+  @override
+  String bestRun(int count) {
+    return 'Рекорд: $count';
+  }
+
+  @override
+  String get playAgain => 'Играть снова';
+
+  @override
+  String get backToClassic => 'Вернуться к классике';
+
+  @override
+  String streakLabel(int count, int mult) {
+    return 'Серия $count · ×$mult';
+  }
+
+  @override
+  String streakBest(int count) {
+    return 'Лучшая: $count';
+  }
+
+  @override
+  String get zenLabel => 'Режим дзен: без очков и со свободными подсказками.';
+
+  @override
+  String dailyLabel(String date) {
+    return 'Задача дня · $date';
+  }
+
+  @override
+  String dailyTimer(String time) {
+    return 'Время: $time';
+  }
+
+  @override
+  String get dailyDoneTitle => 'Задача решена!';
+
+  @override
+  String dailyDoneBody(String time) {
+    return 'Ваше время сегодня: $time. Возвращайтесь завтра за новым числом.';
+  }
+
+  @override
+  String get dailyRanking => 'Рейтинг дня';
+
+  @override
+  String get dailyEmpty => 'Пока никто не решил. Будьте первым!';
+
+  @override
+  String get dailyGuest => 'Войдите, чтобы попасть в рейтинг.';
+
+  @override
+  String get dailyHintPenalty =>
+      'Каждая подсказка добавляет 30 с к вашему времени.';
+
+  @override
+  String get rankingError =>
+      'Не удалось загрузить рейтинг. Проверьте подключение.';
+
+  @override
+  String get dailyYou => 'вы';
+
+  @override
+  String get chosenTitle => 'Выберите число';
+
+  @override
+  String get chosenField => 'Число от 1000 до 9999';
+
+  @override
+  String get chosenInvalid => 'Введите число от 1000 до 9999.';
+
+  @override
+  String get chosenUnsolvable =>
+      'У этого числа нет решения на этом уровне. Попробуйте уровень полегче.';
+
+  @override
+  String get chosenPlay => 'Играть';
+
+  @override
+  String get chosenAgain => 'Выбрать другое';
+
+  @override
+  String get alreadySolvedNoPoints =>
+      'Вы уже решали это число, поэтому новых очков нет.';
+
+  @override
+  String pointsMultiplier(int points, int mult) {
+    return '+$points очк. (×$mult)';
+  }
+
+  @override
+  String get hintsOff => 'В этом режиме подсказок нет.';
 }

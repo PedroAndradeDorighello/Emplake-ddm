@@ -437,4 +437,148 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get musicOff => '关闭音乐';
+
+  @override
+  String get modeTitle => '游戏模式';
+
+  @override
+  String get modeClassic => '经典';
+
+  @override
+  String get modeClassicDesc => '按你的难度随机出题。每次解出都得分。';
+
+  @override
+  String get modeDaily => '每日挑战';
+
+  @override
+  String get modeDailyDesc => '今天所有人都是同一个数字。解得越快，排名越高。';
+
+  @override
+  String get modeTimeAttack => '限时挑战';
+
+  @override
+  String get modeTimeAttackDesc => '3 分钟：尽可能多地解出数字。';
+
+  @override
+  String get modeZen => '禅';
+
+  @override
+  String get modeZenDesc => '没有分数，没有压力，提示随便用。只为练习。';
+
+  @override
+  String get modeChosen => '自选数字';
+
+  @override
+  String get modeChosenDesc => '输入 1000 到 9999 之间的任意数字，试着解出它。';
+
+  @override
+  String get modeStreak => '连胜';
+
+  @override
+  String get modeStreakDesc => '连续解出，不跳过、不用提示：每连续 3 次，得分倍数提升。';
+
+  @override
+  String get timeLeft => '剩余时间';
+
+  @override
+  String runSolved(int count) {
+    return '已解出：$count';
+  }
+
+  @override
+  String get timeUp => '时间到！';
+
+  @override
+  String timeAttackResult(int count) {
+    return '你在 3 分钟内解出了 $count 个数字。';
+  }
+
+  @override
+  String bestRun(int count) {
+    return '纪录：$count';
+  }
+
+  @override
+  String get playAgain => '再玩一次';
+
+  @override
+  String get backToClassic => '返回经典模式';
+
+  @override
+  String streakLabel(int count, int mult) {
+    return '连胜 $count · ×$mult';
+  }
+
+  @override
+  String streakBest(int count) {
+    return '最佳：$count';
+  }
+
+  @override
+  String get zenLabel => '禅模式：不计分，提示随便用。';
+
+  @override
+  String dailyLabel(String date) {
+    return '每日挑战 · $date';
+  }
+
+  @override
+  String dailyTimer(String time) {
+    return '用时：$time';
+  }
+
+  @override
+  String get dailyDoneTitle => '挑战完成！';
+
+  @override
+  String dailyDoneBody(String time) {
+    return '你今天的用时：$time。明天再来挑战新数字。';
+  }
+
+  @override
+  String get dailyRanking => '今日排名';
+
+  @override
+  String get dailyEmpty => '还没有人解出。来做第一个吧！';
+
+  @override
+  String get dailyGuest => '登录后即可进入排名。';
+
+  @override
+  String get dailyHintPenalty => '每条提示会给你的用时加 30 秒。';
+
+  @override
+  String get rankingError => '无法加载排名。请检查网络连接。';
+
+  @override
+  String get dailyYou => '你';
+
+  @override
+  String get chosenTitle => '选择数字';
+
+  @override
+  String get chosenField => '1000 到 9999 之间的数字';
+
+  @override
+  String get chosenInvalid => '请输入 1000 到 9999 之间的数字。';
+
+  @override
+  String get chosenUnsolvable => '这个数字在当前难度下无解。试试更简单的难度。';
+
+  @override
+  String get chosenPlay => '开始';
+
+  @override
+  String get chosenAgain => '换一个';
+
+  @override
+  String get alreadySolvedNoPoints => '你已经解出过这个数字，不再得分。';
+
+  @override
+  String pointsMultiplier(int points, int mult) {
+    return '+$points 分（×$mult）';
+  }
+
+  @override
+  String get hintsOff => '此模式下没有提示。';
 }

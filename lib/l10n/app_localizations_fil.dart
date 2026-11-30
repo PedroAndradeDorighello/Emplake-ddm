@@ -455,4 +455,158 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get musicOff => 'I-off ang musika';
+
+  @override
+  String get modeTitle => 'Mode ng laro';
+
+  @override
+  String get modeClassic => 'Classic';
+
+  @override
+  String get modeClassicDesc =>
+      'Mga random na numero sa level mo. May puntos sa bawat sagot.';
+
+  @override
+  String get modeDaily => 'Daily challenge';
+
+  @override
+  String get modeDailyDesc =>
+      'Iisang numero para sa lahat ngayong araw. Lutasin agad para umakyat sa ranking.';
+
+  @override
+  String get modeTimeAttack => 'Time attack';
+
+  @override
+  String get modeTimeAttackDesc =>
+      '3 minuto: lutasin ang pinakamaraming numero na kaya mo.';
+
+  @override
+  String get modeZen => 'Zen';
+
+  @override
+  String get modeZenDesc =>
+      'Walang puntos, walang pressure at libreng hint. Pagsasanay lang.';
+
+  @override
+  String get modeChosen => 'Pumili ng numero';
+
+  @override
+  String get modeChosenDesc =>
+      'Mag-type ng kahit anong numero mula 1000 hanggang 9999 at subukang lutasin.';
+
+  @override
+  String get modeStreak => 'Streak';
+
+  @override
+  String get modeStreakDesc =>
+      'Lutasin nang sunod-sunod nang walang laktaw o hint: bawat 3 sunod-sunod ay nagpaparami ng puntos mo.';
+
+  @override
+  String get timeLeft => 'Natitirang oras';
+
+  @override
+  String runSolved(int count) {
+    return 'Nalutas: $count';
+  }
+
+  @override
+  String get timeUp => 'Ubos na ang oras!';
+
+  @override
+  String timeAttackResult(int count) {
+    return 'Nalutas mo ang $count numero sa loob ng 3 minuto.';
+  }
+
+  @override
+  String bestRun(int count) {
+    return 'Record: $count';
+  }
+
+  @override
+  String get playAgain => 'Maglaro ulit';
+
+  @override
+  String get backToClassic => 'Bumalik sa classic';
+
+  @override
+  String streakLabel(int count, int mult) {
+    return 'Streak $count · ×$mult';
+  }
+
+  @override
+  String streakBest(int count) {
+    return 'Pinakamahusay: $count';
+  }
+
+  @override
+  String get zenLabel => 'Zen mode: walang puntos at libreng hint.';
+
+  @override
+  String dailyLabel(String date) {
+    return 'Daily challenge · $date';
+  }
+
+  @override
+  String dailyTimer(String time) {
+    return 'Oras: $time';
+  }
+
+  @override
+  String get dailyDoneTitle => 'Tapos na ang challenge!';
+
+  @override
+  String dailyDoneBody(String time) {
+    return 'Oras mo ngayon: $time. Bumalik bukas para sa bagong numero.';
+  }
+
+  @override
+  String get dailyRanking => 'Ranking ngayong araw';
+
+  @override
+  String get dailyEmpty => 'Wala pang nakalutas. Ikaw na ang mauna!';
+
+  @override
+  String get dailyGuest => 'Mag-sign in para mapasama sa ranking.';
+
+  @override
+  String get dailyHintPenalty =>
+      'Bawat hint ay nagdadagdag ng 30 s sa oras mo.';
+
+  @override
+  String get rankingError =>
+      'Hindi ma-load ang ranking. Tingnan ang koneksyon mo.';
+
+  @override
+  String get dailyYou => 'ikaw';
+
+  @override
+  String get chosenTitle => 'Pumili ng numero';
+
+  @override
+  String get chosenField => 'Numero mula 1000 hanggang 9999';
+
+  @override
+  String get chosenInvalid => 'Mag-type ng numero mula 1000 hanggang 9999.';
+
+  @override
+  String get chosenUnsolvable =>
+      'Walang solusyon ang numerong ito sa level na ito. Subukan ang mas madaling level.';
+
+  @override
+  String get chosenPlay => 'Laro';
+
+  @override
+  String get chosenAgain => 'Pumili ng iba';
+
+  @override
+  String get alreadySolvedNoPoints =>
+      'Nalutas mo na ang numerong ito, kaya walang bagong puntos.';
+
+  @override
+  String pointsMultiplier(int points, int mult) {
+    return '+$points puntos (×$mult)';
+  }
+
+  @override
+  String get hintsOff => 'Walang hint sa mode na ito.';
 }

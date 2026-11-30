@@ -442,4 +442,148 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get musicOff => '음악 끄기';
+
+  @override
+  String get modeTitle => '게임 모드';
+
+  @override
+  String get modeClassic => '클래식';
+
+  @override
+  String get modeClassicDesc => '내 난이도에 맞는 무작위 숫자. 풀 때마다 점수를 얻습니다.';
+
+  @override
+  String get modeDaily => '일일 챌린지';
+
+  @override
+  String get modeDailyDesc => '오늘은 모두에게 같은 숫자. 빨리 풀어 순위를 올리세요.';
+
+  @override
+  String get modeTimeAttack => '타임 어택';
+
+  @override
+  String get modeTimeAttackDesc => '3분: 최대한 많은 숫자를 풀어 보세요.';
+
+  @override
+  String get modeZen => '젠';
+
+  @override
+  String get modeZenDesc => '점수도 압박도 없고 힌트는 자유롭게. 그냥 연습하세요.';
+
+  @override
+  String get modeChosen => '숫자 선택';
+
+  @override
+  String get modeChosenDesc => '1000부터 9999 사이의 숫자를 입력하고 풀어 보세요.';
+
+  @override
+  String get modeStreak => '연속 정답';
+
+  @override
+  String get modeStreakDesc => '건너뛰기나 힌트 없이 연속으로 풀기: 3연속마다 점수가 배로 늘어납니다.';
+
+  @override
+  String get timeLeft => '남은 시간';
+
+  @override
+  String runSolved(int count) {
+    return '해결: $count';
+  }
+
+  @override
+  String get timeUp => '시간 종료!';
+
+  @override
+  String timeAttackResult(int count) {
+    return '3분 동안 $count개의 숫자를 풀었습니다.';
+  }
+
+  @override
+  String bestRun(int count) {
+    return '기록: $count';
+  }
+
+  @override
+  String get playAgain => '다시 하기';
+
+  @override
+  String get backToClassic => '클래식으로 돌아가기';
+
+  @override
+  String streakLabel(int count, int mult) {
+    return '연속 $count · ×$mult';
+  }
+
+  @override
+  String streakBest(int count) {
+    return '최고: $count';
+  }
+
+  @override
+  String get zenLabel => '젠 모드: 점수 없음, 힌트 자유.';
+
+  @override
+  String dailyLabel(String date) {
+    return '일일 챌린지 · $date';
+  }
+
+  @override
+  String dailyTimer(String time) {
+    return '시간: $time';
+  }
+
+  @override
+  String get dailyDoneTitle => '챌린지 완료!';
+
+  @override
+  String dailyDoneBody(String time) {
+    return '오늘 기록: $time. 내일 새로운 숫자로 다시 도전하세요.';
+  }
+
+  @override
+  String get dailyRanking => '오늘의 순위';
+
+  @override
+  String get dailyEmpty => '아직 아무도 풀지 못했습니다. 첫 번째가 되어 보세요!';
+
+  @override
+  String get dailyGuest => '순위에 오르려면 로그인하세요.';
+
+  @override
+  String get dailyHintPenalty => '힌트 하나마다 시간에 30초가 더해집니다.';
+
+  @override
+  String get rankingError => '순위를 불러올 수 없습니다. 연결을 확인하세요.';
+
+  @override
+  String get dailyYou => '나';
+
+  @override
+  String get chosenTitle => '숫자 선택';
+
+  @override
+  String get chosenField => '1000~9999 사이 숫자';
+
+  @override
+  String get chosenInvalid => '1000부터 9999 사이의 숫자를 입력하세요.';
+
+  @override
+  String get chosenUnsolvable => '이 숫자는 이 난이도에서 해가 없습니다. 더 쉬운 난이도를 시도해 보세요.';
+
+  @override
+  String get chosenPlay => '플레이';
+
+  @override
+  String get chosenAgain => '다른 숫자 선택';
+
+  @override
+  String get alreadySolvedNoPoints => '이미 푼 숫자라서 새 점수는 없습니다.';
+
+  @override
+  String pointsMultiplier(int points, int mult) {
+    return '+$points점 (×$mult)';
+  }
+
+  @override
+  String get hintsOff => '이 모드에서는 힌트를 쓸 수 없습니다.';
 }

@@ -453,4 +453,157 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get musicOff => 'Turn music off';
+
+  @override
+  String get modeTitle => 'Game mode';
+
+  @override
+  String get modeClassic => 'Classic';
+
+  @override
+  String get modeClassicDesc =>
+      'Random numbers at your level. Points for every solution.';
+
+  @override
+  String get modeDaily => 'Daily challenge';
+
+  @override
+  String get modeDailyDesc =>
+      'The same number for everyone today. Solve it fast to climb the ranking.';
+
+  @override
+  String get modeTimeAttack => 'Time attack';
+
+  @override
+  String get modeTimeAttackDesc =>
+      '3 minutes: solve as many numbers as you can.';
+
+  @override
+  String get modeZen => 'Zen';
+
+  @override
+  String get modeZenDesc =>
+      'No points, no pressure and free hints. Just practice.';
+
+  @override
+  String get modeChosen => 'Pick a number';
+
+  @override
+  String get modeChosenDesc =>
+      'Type any number from 1000 to 9999 and try to solve it.';
+
+  @override
+  String get modeStreak => 'Streak';
+
+  @override
+  String get modeStreakDesc =>
+      'Solve in a row without skipping or hints: every 3 in a row multiply your points.';
+
+  @override
+  String get timeLeft => 'Time left';
+
+  @override
+  String runSolved(int count) {
+    return 'Solved: $count';
+  }
+
+  @override
+  String get timeUp => 'Time’s up!';
+
+  @override
+  String timeAttackResult(int count) {
+    return 'You solved $count numbers in 3 minutes.';
+  }
+
+  @override
+  String bestRun(int count) {
+    return 'Record: $count';
+  }
+
+  @override
+  String get playAgain => 'Play again';
+
+  @override
+  String get backToClassic => 'Back to classic';
+
+  @override
+  String streakLabel(int count, int mult) {
+    return 'Streak $count · ×$mult';
+  }
+
+  @override
+  String streakBest(int count) {
+    return 'Best: $count';
+  }
+
+  @override
+  String get zenLabel => 'Zen mode: no points and free hints.';
+
+  @override
+  String dailyLabel(String date) {
+    return 'Daily challenge · $date';
+  }
+
+  @override
+  String dailyTimer(String time) {
+    return 'Time: $time';
+  }
+
+  @override
+  String get dailyDoneTitle => 'Challenge complete!';
+
+  @override
+  String dailyDoneBody(String time) {
+    return 'Your time today: $time. Come back tomorrow for a new number.';
+  }
+
+  @override
+  String get dailyRanking => 'Today’s ranking';
+
+  @override
+  String get dailyEmpty => 'Nobody has solved it yet. Be the first!';
+
+  @override
+  String get dailyGuest => 'Sign in to enter the ranking.';
+
+  @override
+  String get dailyHintPenalty => 'Each hint adds 30 s to your time.';
+
+  @override
+  String get rankingError =>
+      'Could not load the ranking. Check your connection.';
+
+  @override
+  String get dailyYou => 'you';
+
+  @override
+  String get chosenTitle => 'Pick a number';
+
+  @override
+  String get chosenField => 'Number from 1000 to 9999';
+
+  @override
+  String get chosenInvalid => 'Type a number from 1000 to 9999.';
+
+  @override
+  String get chosenUnsolvable =>
+      'This number has no solution at this level. Try an easier level.';
+
+  @override
+  String get chosenPlay => 'Play';
+
+  @override
+  String get chosenAgain => 'Pick another';
+
+  @override
+  String get alreadySolvedNoPoints =>
+      'You had already solved this number, so no new points.';
+
+  @override
+  String pointsMultiplier(int points, int mult) {
+    return '+$points points (×$mult)';
+  }
+
+  @override
+  String get hintsOff => 'No hints in this mode.';
 }

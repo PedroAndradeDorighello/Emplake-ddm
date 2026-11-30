@@ -453,4 +453,156 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get musicOff => 'Matikan musik';
+
+  @override
+  String get modeTitle => 'Mode permainan';
+
+  @override
+  String get modeClassic => 'Klasik';
+
+  @override
+  String get modeClassicDesc =>
+      'Angka acak sesuai levelmu. Poin untuk setiap solusi.';
+
+  @override
+  String get modeDaily => 'Tantangan harian';
+
+  @override
+  String get modeDailyDesc =>
+      'Angka yang sama untuk semua orang hari ini. Pecahkan dengan cepat untuk naik peringkat.';
+
+  @override
+  String get modeTimeAttack => 'Lawan waktu';
+
+  @override
+  String get modeTimeAttackDesc => '3 menit: pecahkan angka sebanyak mungkin.';
+
+  @override
+  String get modeZen => 'Zen';
+
+  @override
+  String get modeZenDesc =>
+      'Tanpa poin, tanpa tekanan, dan petunjuk gratis. Sekadar latihan.';
+
+  @override
+  String get modeChosen => 'Pilih angka';
+
+  @override
+  String get modeChosenDesc =>
+      'Ketik angka apa saja dari 1000 sampai 9999 dan coba pecahkan.';
+
+  @override
+  String get modeStreak => 'Beruntun';
+
+  @override
+  String get modeStreakDesc =>
+      'Pecahkan berturut-turut tanpa melewati atau petunjuk: tiap 3 beruntun melipatgandakan poinmu.';
+
+  @override
+  String get timeLeft => 'Sisa waktu';
+
+  @override
+  String runSolved(int count) {
+    return 'Terpecahkan: $count';
+  }
+
+  @override
+  String get timeUp => 'Waktu habis!';
+
+  @override
+  String timeAttackResult(int count) {
+    return 'Kamu memecahkan $count angka dalam 3 menit.';
+  }
+
+  @override
+  String bestRun(int count) {
+    return 'Rekor: $count';
+  }
+
+  @override
+  String get playAgain => 'Main lagi';
+
+  @override
+  String get backToClassic => 'Kembali ke klasik';
+
+  @override
+  String streakLabel(int count, int mult) {
+    return 'Beruntun $count · ×$mult';
+  }
+
+  @override
+  String streakBest(int count) {
+    return 'Terbaik: $count';
+  }
+
+  @override
+  String get zenLabel => 'Mode zen: tanpa poin dan petunjuk gratis.';
+
+  @override
+  String dailyLabel(String date) {
+    return 'Tantangan harian · $date';
+  }
+
+  @override
+  String dailyTimer(String time) {
+    return 'Waktu: $time';
+  }
+
+  @override
+  String get dailyDoneTitle => 'Tantangan selesai!';
+
+  @override
+  String dailyDoneBody(String time) {
+    return 'Waktumu hari ini: $time. Kembali besok untuk angka baru.';
+  }
+
+  @override
+  String get dailyRanking => 'Peringkat hari ini';
+
+  @override
+  String get dailyEmpty =>
+      'Belum ada yang memecahkannya. Jadilah yang pertama!';
+
+  @override
+  String get dailyGuest => 'Masuk untuk ikut peringkat.';
+
+  @override
+  String get dailyHintPenalty => 'Tiap petunjuk menambah 30 dtk ke waktumu.';
+
+  @override
+  String get rankingError => 'Gagal memuat peringkat. Periksa koneksimu.';
+
+  @override
+  String get dailyYou => 'kamu';
+
+  @override
+  String get chosenTitle => 'Pilih angka';
+
+  @override
+  String get chosenField => 'Angka 1000 sampai 9999';
+
+  @override
+  String get chosenInvalid => 'Ketik angka dari 1000 sampai 9999.';
+
+  @override
+  String get chosenUnsolvable =>
+      'Angka ini tidak punya solusi di level ini. Coba level yang lebih mudah.';
+
+  @override
+  String get chosenPlay => 'Main';
+
+  @override
+  String get chosenAgain => 'Pilih yang lain';
+
+  @override
+  String get alreadySolvedNoPoints =>
+      'Kamu sudah pernah memecahkan angka ini, jadi tidak ada poin baru.';
+
+  @override
+  String pointsMultiplier(int points, int mult) {
+    return '+$points poin (×$mult)';
+  }
+
+  @override
+  String get hintsOff => 'Tidak ada petunjuk di mode ini.';
 }

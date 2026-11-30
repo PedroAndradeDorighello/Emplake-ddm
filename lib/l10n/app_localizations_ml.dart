@@ -455,4 +455,158 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get musicOff => 'സംഗീതം ഓഫാക്കുക';
+
+  @override
+  String get modeTitle => 'ഗെയിം മോഡ്';
+
+  @override
+  String get modeClassic => 'ക്ലാസിക്';
+
+  @override
+  String get modeClassicDesc =>
+      'നിങ്ങളുടെ നിലയ്ക്കുള്ള ക്രമരഹിത സംഖ്യകൾ. ഓരോ പരിഹാരത്തിനും പോയിന്റ്.';
+
+  @override
+  String get modeDaily => 'ദിവസേനയുള്ള ചലഞ്ച്';
+
+  @override
+  String get modeDailyDesc =>
+      'ഇന്ന് എല്ലാവർക്കും ഒരേ സംഖ്യ. റാങ്കിങ്ങിൽ മുന്നേറാൻ വേഗം പരിഹരിക്കുക.';
+
+  @override
+  String get modeTimeAttack => 'സമയത്തോട് മത്സരം';
+
+  @override
+  String get modeTimeAttackDesc =>
+      '3 മിനിറ്റ്: കഴിയുന്നത്ര സംഖ്യകൾ പരിഹരിക്കുക.';
+
+  @override
+  String get modeZen => 'സെൻ';
+
+  @override
+  String get modeZenDesc =>
+      'പോയിന്റില്ല, സമ്മർദ്ദമില്ല, സൂചനകൾ സൗജന്യം. വെറും പരിശീലനം.';
+
+  @override
+  String get modeChosen => 'സംഖ്യ തിരഞ്ഞെടുക്കുക';
+
+  @override
+  String get modeChosenDesc =>
+      '1000 മുതൽ 9999 വരെയുള്ള ഏതെങ്കിലും സംഖ്യ നൽകി പരിഹരിക്കാൻ ശ്രമിക്കുക.';
+
+  @override
+  String get modeStreak => 'തുടർച്ച';
+
+  @override
+  String get modeStreakDesc =>
+      'ഒഴിവാക്കാതെയും സൂചനയില്ലാതെയും തുടർച്ചയായി പരിഹരിക്കുക: തുടർച്ചയായ ഓരോ 3 എണ്ണത്തിനും പോയിന്റുകൾ പലമടങ്ങാകും.';
+
+  @override
+  String get timeLeft => 'ശേഷിക്കുന്ന സമയം';
+
+  @override
+  String runSolved(int count) {
+    return 'പരിഹരിച്ചവ: $count';
+  }
+
+  @override
+  String get timeUp => 'സമയം കഴിഞ്ഞു!';
+
+  @override
+  String timeAttackResult(int count) {
+    return '3 മിനിറ്റിൽ നിങ്ങൾ $count സംഖ്യകൾ പരിഹരിച്ചു.';
+  }
+
+  @override
+  String bestRun(int count) {
+    return 'റെക്കോർഡ്: $count';
+  }
+
+  @override
+  String get playAgain => 'വീണ്ടും കളിക്കുക';
+
+  @override
+  String get backToClassic => 'ക്ലാസിക്കിലേക്ക് മടങ്ങുക';
+
+  @override
+  String streakLabel(int count, int mult) {
+    return 'തുടർച്ച $count · ×$mult';
+  }
+
+  @override
+  String streakBest(int count) {
+    return 'മികച്ചത്: $count';
+  }
+
+  @override
+  String get zenLabel => 'സെൻ മോഡ്: പോയിന്റില്ല, സൂചനകൾ സൗജന്യം.';
+
+  @override
+  String dailyLabel(String date) {
+    return 'ദിവസേനയുള്ള ചലഞ്ച് · $date';
+  }
+
+  @override
+  String dailyTimer(String time) {
+    return 'സമയം: $time';
+  }
+
+  @override
+  String get dailyDoneTitle => 'ചലഞ്ച് പൂർത്തിയായി!';
+
+  @override
+  String dailyDoneBody(String time) {
+    return 'ഇന്ന് നിങ്ങളുടെ സമയം: $time. പുതിയ സംഖ്യയ്ക്കായി നാളെ വീണ്ടും വരൂ.';
+  }
+
+  @override
+  String get dailyRanking => 'ഇന്നത്തെ റാങ്കിങ്';
+
+  @override
+  String get dailyEmpty => 'ഇതുവരെ ആരും പരിഹരിച്ചിട്ടില്ല. ആദ്യത്തെയാളാകൂ!';
+
+  @override
+  String get dailyGuest => 'റാങ്കിങ്ങിൽ ഇടം നേടാൻ സൈൻ ഇൻ ചെയ്യുക.';
+
+  @override
+  String get dailyHintPenalty =>
+      'ഓരോ സൂചനയും നിങ്ങളുടെ സമയത്തിൽ 30 സെ. കൂട്ടും.';
+
+  @override
+  String get rankingError =>
+      'റാങ്കിങ് ലോഡ് ചെയ്യാനായില്ല. കണക്ഷൻ പരിശോധിക്കുക.';
+
+  @override
+  String get dailyYou => 'നിങ്ങൾ';
+
+  @override
+  String get chosenTitle => 'സംഖ്യ തിരഞ്ഞെടുക്കുക';
+
+  @override
+  String get chosenField => '1000 മുതൽ 9999 വരെയുള്ള സംഖ്യ';
+
+  @override
+  String get chosenInvalid => '1000 മുതൽ 9999 വരെയുള്ള ഒരു സംഖ്യ നൽകുക.';
+
+  @override
+  String get chosenUnsolvable =>
+      'ഈ നിലയിൽ ഈ സംഖ്യയ്ക്ക് പരിഹാരമില്ല. എളുപ്പമുള്ള നില പരീക്ഷിക്കുക.';
+
+  @override
+  String get chosenPlay => 'കളിക്കുക';
+
+  @override
+  String get chosenAgain => 'മറ്റൊന്ന് തിരഞ്ഞെടുക്കുക';
+
+  @override
+  String get alreadySolvedNoPoints =>
+      'ഈ സംഖ്യ നിങ്ങൾ മുമ്പേ പരിഹരിച്ചതാണ്, അതിനാൽ പുതിയ പോയിന്റില്ല.';
+
+  @override
+  String pointsMultiplier(int points, int mult) {
+    return '+$points പോയിന്റ് (×$mult)';
+  }
+
+  @override
+  String get hintsOff => 'ഈ മോഡിൽ സൂചനകളില്ല.';
 }

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../l10n/app_localizations.dart';
 import '../models/difficulty.dart';
+import '../models/game_mode.dart';
 import '../providers/auth_provider.dart';
 import '../providers/game_provider.dart';
 import '../providers/settings_provider.dart';
@@ -14,6 +15,7 @@ import '../widgets/celebration.dart';
 import '../widgets/coach_marks.dart';
 import '../widgets/custom_loader.dart';
 import '../widgets/forge_board.dart';
+import '../widgets/game_modes.dart';
 import '../widgets/hint_card.dart';
 import '../widgets/latex_preview.dart';
 
@@ -44,13 +46,14 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     super.dispose();
   }
 
-  String _feedback(AppLocalizations l10n, GameViewState game) => switch (game.feedback) {
+  String _feedback(AppLocalizations l10n, GameViewState game) =>
+      switch (game.feedback) {
         VerifyFeedback.none => '',
-        VerifyFeedback.correct => '${l10n.correct} ${l10n.pointsGained(game.lastPoints)}',
+        VerifyFeedback.correct => _correctText(l10n, game),
         VerifyFeedback.incorrect => l10n.notEqualValues(
-            formatValue(game.leftValue),
-            formatValue(game.rightValue),
-          ),
+          formatValue(game.leftValue),
+          formatValue(game.rightValue),
+        ),
         VerifyFeedback.invalid => l10n.invalidExpression,
         VerifyFeedback.missingEquals => l10n.missingEquals,
         VerifyFeedback.nonIntegerDivision => l10n.nonIntegerDivision,
@@ -61,12 +64,39 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         VerifyFeedback.missingNumber => l10n.errorMissingNumber,
       };
 
+  /// Mensagem de acerto conforme o modo.
+  String _correctText(AppLocalizations l10n, GameViewState game) {
+    final m = game.mode;
+    return switch (m.mode) {
+      GameMode.zen => l10n.correct,
+      GameMode.daily =>
+        '${l10n.correct} ${l10n.dailyTimer(formatSeconds(m.dailyResult ?? 0))}',
+      GameMode.chosen when game.alreadySolved =>
+        '${l10n.correct} ${l10n.alreadySolvedNoPoints}',
+      GameMode.streak when game.lastMultiplier > 1 =>
+        '${l10n.correct} ${l10n.pointsMultiplier(game.lastPoints, game.lastMultiplier)}',
+      _ => '${l10n.correct} ${l10n.pointsGained(game.lastPoints)}',
+    };
+  }
+
   Future<void> _showTutorial() async {
     final l10n = AppLocalizations.of(context);
     await showCoachMarks(context, [
-      CoachStep(target: _boardKey, title: l10n.tutorialStep1Title, body: l10n.tutorialStep1Body),
-      CoachStep(target: _paletteKey, title: l10n.tutorialStep2Title, body: l10n.tutorialStep2Body),
-      CoachStep(target: _verifyKey, title: l10n.tutorialStep3Title, body: l10n.tutorialStep3Body),
+      CoachStep(
+        target: _boardKey,
+        title: l10n.tutorialStep1Title,
+        body: l10n.tutorialStep1Body,
+      ),
+      CoachStep(
+        target: _paletteKey,
+        title: l10n.tutorialStep2Title,
+        body: l10n.tutorialStep2Body,
+      ),
+      CoachStep(
+        target: _verifyKey,
+        title: l10n.tutorialStep3Title,
+        body: l10n.tutorialStep3Body,
+      ),
     ]);
     await ref.read(sharedPrefsProvider).setBool(kTutorialDoneKey, true);
     if (mounted) _focus.requestFocus();
@@ -76,7 +106,8 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   void _maybeFirstTutorial() {
     if (_tutorialChecked) return;
     _tutorialChecked = true;
-    if (ref.read(sharedPrefsProvider).getBool(kTutorialDoneKey) ?? false) return;
+    if (ref.read(sharedPrefsProvider).getBool(kTutorialDoneKey) ?? false)
+      return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _showTutorial();
     });
@@ -84,13 +115,17 @@ class _GameScreenState extends ConsumerState<GameScreen> {
 
   /// Atalhos no computador: digitar sinais, setas, Backspace, Ctrl+Z, Enter.
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {
-    if (event is! KeyDownEvent && event is! KeyRepeatEvent) return KeyEventResult.ignored;
+    if (event is! KeyDownEvent && event is! KeyRepeatEvent)
+      return KeyEventResult.ignored;
     final game = ref.read(gameProvider);
     final n = ref.read(gameProvider.notifier);
     final key = event.logicalKey;
-    final ctrl = HardwareKeyboard.instance.isControlPressed || HardwareKeyboard.instance.isMetaPressed;
+    final ctrl =
+        HardwareKeyboard.instance.isControlPressed ||
+        HardwareKeyboard.instance.isMetaPressed;
 
-    if (key == LogicalKeyboardKey.enter || key == LogicalKeyboardKey.numpadEnter) {
+    if (key == LogicalKeyboardKey.enter ||
+        key == LogicalKeyboardKey.numpadEnter) {
       game.locked ? n.advance() : n.verify();
       return KeyEventResult.handled;
     }
@@ -98,7 +133,8 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       n.undo();
       return KeyEventResult.handled;
     }
-    if (key == LogicalKeyboardKey.backspace || key == LogicalKeyboardKey.delete) {
+    if (key == LogicalKeyboardKey.backspace ||
+        key == LogicalKeyboardKey.delete) {
       n.backspace();
       return KeyEventResult.handled;
     }
@@ -121,7 +157,8 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       LogicalKeyboardKey.numpadParenLeft: '(',
       LogicalKeyboardKey.numpadParenRight: ')',
     };
-    final ch = event.character ??
+    final ch =
+        event.character ??
         numpad[key] ??
         (key.keyId < 0x80 ? String.fromCharCode(key.keyId) : null);
     final op = switch (ch) {
@@ -155,6 +192,11 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     final textTheme = Theme.of(context).textTheme;
 
     ref.listen(tutorialRequestProvider, (_, __) => _showTutorial());
+    // Modo "Número escolhido": pede o número quando o jogo sinaliza.
+    ref.listen(gameProvider.select((g) => g.mode.wantsPick), (prev, next) {
+      if (next && prev != true) showChosenDialog(context, ref);
+    });
+    final mode = game.mode;
 
     if (game.loading) {
       return ForgeLoader(message: l10n.loadingProgress);
@@ -176,7 +218,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
           child: Row(
             children: [
-              Text(l10n.difficulty),
+              const ModeButton(),
               const Spacer(),
               Text('${l10n.score}: '),
               // Pontuação sobe contando quando você acerta.
@@ -185,34 +227,40 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                 duration: const Duration(milliseconds: 700),
                 builder: (context, v, _) => Text(
                   '$v',
-                  style: TextStyle(fontWeight: FontWeight.w800, color: scheme.primary),
+                  style: TextStyle(
+                    fontWeight: FontWeight.w800,
+                    color: scheme.primary,
+                  ),
                 ),
               ),
             ],
           ),
         ),
         // Wrap em vez de rolagem horizontal: os 4 níveis ficam sempre visíveis.
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            alignment: WrapAlignment.center,
-            children: [
-              for (final d in Difficulty.values)
-                ChoiceChip(
-                  label: Text(switch (d) {
-                    Difficulty.easy => l10n.easy,
-                    Difficulty.intermediate => l10n.intermediate,
-                    Difficulty.advanced => l10n.advanced,
-                    Difficulty.hard => l10n.hard,
-                  }),
-                  selected: game.puzzle.difficulty == d,
-                  onSelected: (_) => notifier.setDifficulty(d),
-                ),
-            ],
+        // No desafio diário o nível é fixo para todos.
+        if (mode.mode.choosesDifficulty)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              alignment: WrapAlignment.center,
+              children: [
+                for (final d in Difficulty.values)
+                  ChoiceChip(
+                    label: Text(switch (d) {
+                      Difficulty.easy => l10n.easy,
+                      Difficulty.intermediate => l10n.intermediate,
+                      Difficulty.advanced => l10n.advanced,
+                      Difficulty.hard => l10n.hard,
+                    }),
+                    selected: game.puzzle.difficulty == d,
+                    onSelected: (_) => notifier.setDifficulty(d),
+                  ),
+              ],
+            ),
           ),
-        ),
+        ModeBanner(game: game),
       ],
     );
 
@@ -221,7 +269,11 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       const SizedBox(height: 16),
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: Text(l10n.selectSlot, style: textTheme.bodySmall, textAlign: TextAlign.center),
+        child: Text(
+          l10n.selectSlot,
+          style: textTheme.bodySmall,
+          textAlign: TextAlign.center,
+        ),
       ),
       const SizedBox(height: 12),
       Padding(
@@ -233,7 +285,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
             child: ForgeBoard(
               puzzle: game.puzzle,
               resetKey: game.resetAnim,
-              locked: game.locked,
+              locked: game.frozen,
               onSelect: notifier.selectSlot,
               onHoverSelect: (id) => notifier.selectSlot(id, silent: true),
               onDrop: notifier.drop,
@@ -258,6 +310,11 @@ class _GameScreenState extends ConsumerState<GameScreen> {
           digits: game.puzzle.digits,
           level: game.hintLevel,
           onMore: notifier.requestHint,
+          note: switch (mode.mode) {
+            GameMode.daily => l10n.dailyHintPenalty,
+            GameMode.zen => '',
+            _ => null,
+          },
         ),
       if (game.hintMissing)
         Padding(
@@ -294,37 +351,46 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       ),
     ];
 
-    final palette = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
-          child: Text(l10n.operatorsForLevel),
-        ),
-        AnimatedOpacity(
-          duration: const Duration(milliseconds: 200),
-          opacity: game.locked ? 0.4 : 1,
-          child: Directionality(
-            textDirection: TextDirection.ltr,
-            child: KeyedSubtree(
-              key: _paletteKey,
-              child: OperatorStamps(
-                operators: game.puzzle.difficulty.operators,
-                enabled: !game.locked,
-                onStamp: notifier.stamp,
+    // Fim do tempo / desafio do dia feito: o resultado ocupa o lugar dos sinais.
+    final Widget palette = mode.timeUp
+        ? const RunResultCard()
+        : mode.dailyDone
+        ? const DailyDoneCard()
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+                child: Text(l10n.operatorsForLevel),
               ),
-            ),
-          ),
-        ),
-      ],
-    );
+              AnimatedOpacity(
+                duration: const Duration(milliseconds: 200),
+                opacity: game.frozen ? 0.4 : 1,
+                child: Directionality(
+                  textDirection: TextDirection.ltr,
+                  child: KeyedSubtree(
+                    key: _paletteKey,
+                    child: OperatorStamps(
+                      operators: game.puzzle.difficulty.operators,
+                      enabled: !game.frozen,
+                      onStamp: notifier.stamp,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          );
 
-    final compactButton = OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 8));
+    final compactButton = OutlinedButton.styleFrom(
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+    );
     final actions = SafeArea(
       top: false,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-        child: game.locked
+        child: mode.timeUp || mode.dailyDone
+            ? const SizedBox.shrink()
+            : game.locked
             ? SizedBox(
                 width: double.infinity,
                 child: FilledButton.icon(
@@ -352,17 +418,18 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                     icon: const Icon(Icons.undo_rounded),
                   ),
                   const SizedBox(width: 4),
-                  IconButton.filled(
-                    tooltip: l10n.hint,
-                    style: IconButton.styleFrom(
-                      backgroundColor: brand.chalkYellow,
-                      foregroundColor: brand.inkOn(brand.chalkYellow),
+                  if (mode.mode.allowsHints)
+                    IconButton.filled(
+                      tooltip: l10n.hint,
+                      style: IconButton.styleFrom(
+                        backgroundColor: brand.chalkYellow,
+                        foregroundColor: brand.inkOn(brand.chalkYellow),
+                      ),
+                      onPressed: game.hintLevel < kMaxHints && !game.hintMissing
+                          ? notifier.requestHint
+                          : null,
+                      icon: const Icon(Icons.lightbulb_rounded),
                     ),
-                    onPressed: game.hintLevel < kMaxHints && !game.hintMissing
-                        ? notifier.requestHint
-                        : null,
-                    icon: const Icon(Icons.lightbulb_rounded),
-                  ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: OutlinedButton(
@@ -371,20 +438,28 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                       child: _FitLabel(l10n.clear),
                     ),
                   ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: OutlinedButton(
-                      style: compactButton,
-                      onPressed: notifier.skip,
-                      child: _FitLabel(l10n.skip),
+                  if (mode.mode != GameMode.daily) ...[
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: OutlinedButton(
+                        style: compactButton,
+                        onPressed: notifier.skip,
+                        child: _FitLabel(
+                          mode.mode == GameMode.chosen
+                              ? l10n.chosenAgain
+                              : l10n.skip,
+                        ),
+                      ),
                     ),
-                  ),
+                  ],
                   const SizedBox(width: 8),
                   Expanded(
                     flex: 2,
                     child: FilledButton(
                       key: _verifyKey,
-                      style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 8)),
+                      style: FilledButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                      ),
                       onPressed: notifier.verify,
                       child: _FitLabel(l10n.verify),
                     ),
@@ -411,7 +486,9 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                         Expanded(
                           flex: 3,
                           child: SingleChildScrollView(
-                            child: Column(children: [levelPicker, ...boardArea]),
+                            child: Column(
+                              children: [levelPicker, ...boardArea],
+                            ),
                           ),
                         ),
                         const VerticalDivider(width: 1),
@@ -421,7 +498,12 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                             children: [
                               Expanded(
                                 child: SingleChildScrollView(
-                                  padding: const EdgeInsets.fromLTRB(16, 24, 16, 16),
+                                  padding: const EdgeInsets.fromLTRB(
+                                    16,
+                                    24,
+                                    16,
+                                    16,
+                                  ),
                                   child: palette,
                                 ),
                               ),
@@ -450,7 +532,15 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                           child: Column(
                             children: [
                               ...content,
-                              Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 16), child: palette),
+                              Padding(
+                                padding: const EdgeInsets.fromLTRB(
+                                  16,
+                                  0,
+                                  16,
+                                  16,
+                                ),
+                                child: palette,
+                              ),
                             ],
                           ),
                         ),
@@ -480,14 +570,20 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         title: Text(l10n.appTitle),
         actions: [
           // Atalho para ligar/desligar a música sem sair do jogo.
-          Consumer(builder: (context, ref, _) {
-            final musicOn = ref.watch(settingsProvider.select((s) => s.musicOn));
-            return IconButton(
-              tooltip: musicOn ? l10n.musicOff : l10n.musicOn,
-              onPressed: ref.read(settingsProvider.notifier).toggleMusic,
-              icon: Icon(musicOn ? Icons.music_note_rounded : Icons.music_off_rounded),
-            );
-          }),
+          Consumer(
+            builder: (context, ref, _) {
+              final musicOn = ref.watch(
+                settingsProvider.select((s) => s.musicOn),
+              );
+              return IconButton(
+                tooltip: musicOn ? l10n.musicOff : l10n.musicOn,
+                onPressed: ref.read(settingsProvider.notifier).toggleMusic,
+                icon: Icon(
+                  musicOn ? Icons.music_note_rounded : Icons.music_off_rounded,
+                ),
+              );
+            },
+          ),
           const AccountButton(),
         ],
       ),
@@ -500,7 +596,9 @@ class _GameScreenState extends ConsumerState<GameScreen> {
             Positioned.fill(child: body),
             Positioned.fill(
               child: ConfettiBurst(
-                trigger: game.locked ? game.resetAnim * 10000 + game.puzzle.number : -1,
+                trigger: game.locked
+                    ? game.resetAnim * 10000 + game.puzzle.number
+                    : -1,
                 active: game.locked,
               ),
             ),
@@ -519,9 +617,6 @@ class _FitLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return FittedBox(
-      fit: BoxFit.scaleDown,
-      child: Text(text, maxLines: 1),
-    );
+    return FittedBox(fit: BoxFit.scaleDown, child: Text(text, maxLines: 1));
   }
 }

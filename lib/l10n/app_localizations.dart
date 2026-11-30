@@ -979,6 +979,258 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Turn music off'**
   String get musicOff;
+
+  /// No description provided for @modeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Game mode'**
+  String get modeTitle;
+
+  /// No description provided for @modeClassic.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get modeClassic;
+
+  /// No description provided for @modeClassicDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Random numbers at your level. Points for every solution.'**
+  String get modeClassicDesc;
+
+  /// No description provided for @modeDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily challenge'**
+  String get modeDaily;
+
+  /// No description provided for @modeDailyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'The same number for everyone today. Solve it fast to climb the ranking.'**
+  String get modeDailyDesc;
+
+  /// No description provided for @modeTimeAttack.
+  ///
+  /// In en, this message translates to:
+  /// **'Time attack'**
+  String get modeTimeAttack;
+
+  /// No description provided for @modeTimeAttackDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'3 minutes: solve as many numbers as you can.'**
+  String get modeTimeAttackDesc;
+
+  /// No description provided for @modeZen.
+  ///
+  /// In en, this message translates to:
+  /// **'Zen'**
+  String get modeZen;
+
+  /// No description provided for @modeZenDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'No points, no pressure and free hints. Just practice.'**
+  String get modeZenDesc;
+
+  /// No description provided for @modeChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a number'**
+  String get modeChosen;
+
+  /// No description provided for @modeChosenDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Type any number from 1000 to 9999 and try to solve it.'**
+  String get modeChosenDesc;
+
+  /// No description provided for @modeStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak'**
+  String get modeStreak;
+
+  /// No description provided for @modeStreakDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Solve in a row without skipping or hints: every 3 in a row multiply your points.'**
+  String get modeStreakDesc;
+
+  /// No description provided for @timeLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Time left'**
+  String get timeLeft;
+
+  /// No description provided for @runSolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Solved: {count}'**
+  String runSolved(int count);
+
+  /// No description provided for @timeUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Time’s up!'**
+  String get timeUp;
+
+  /// No description provided for @timeAttackResult.
+  ///
+  /// In en, this message translates to:
+  /// **'You solved {count} numbers in 3 minutes.'**
+  String timeAttackResult(int count);
+
+  /// No description provided for @bestRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Record: {count}'**
+  String bestRun(int count);
+
+  /// No description provided for @playAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Play again'**
+  String get playAgain;
+
+  /// No description provided for @backToClassic.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to classic'**
+  String get backToClassic;
+
+  /// No description provided for @streakLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak {count} · ×{mult}'**
+  String streakLabel(int count, int mult);
+
+  /// No description provided for @streakBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Best: {count}'**
+  String streakBest(int count);
+
+  /// No description provided for @zenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Zen mode: no points and free hints.'**
+  String get zenLabel;
+
+  /// No description provided for @dailyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily challenge · {date}'**
+  String dailyLabel(String date);
+
+  /// No description provided for @dailyTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Time: {time}'**
+  String dailyTimer(String time);
+
+  /// No description provided for @dailyDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge complete!'**
+  String get dailyDoneTitle;
+
+  /// No description provided for @dailyDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your time today: {time}. Come back tomorrow for a new number.'**
+  String dailyDoneBody(String time);
+
+  /// No description provided for @dailyRanking.
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s ranking'**
+  String get dailyRanking;
+
+  /// No description provided for @dailyEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has solved it yet. Be the first!'**
+  String get dailyEmpty;
+
+  /// No description provided for @dailyGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to enter the ranking.'**
+  String get dailyGuest;
+
+  /// No description provided for @dailyHintPenalty.
+  ///
+  /// In en, this message translates to:
+  /// **'Each hint adds 30 s to your time.'**
+  String get dailyHintPenalty;
+
+  /// No description provided for @rankingError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the ranking. Check your connection.'**
+  String get rankingError;
+
+  /// No description provided for @dailyYou.
+  ///
+  /// In en, this message translates to:
+  /// **'you'**
+  String get dailyYou;
+
+  /// No description provided for @chosenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a number'**
+  String get chosenTitle;
+
+  /// No description provided for @chosenField.
+  ///
+  /// In en, this message translates to:
+  /// **'Number from 1000 to 9999'**
+  String get chosenField;
+
+  /// No description provided for @chosenInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a number from 1000 to 9999.'**
+  String get chosenInvalid;
+
+  /// No description provided for @chosenUnsolvable.
+  ///
+  /// In en, this message translates to:
+  /// **'This number has no solution at this level. Try an easier level.'**
+  String get chosenUnsolvable;
+
+  /// No description provided for @chosenPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get chosenPlay;
+
+  /// No description provided for @chosenAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick another'**
+  String get chosenAgain;
+
+  /// No description provided for @alreadySolvedNoPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'You had already solved this number, so no new points.'**
+  String get alreadySolvedNoPoints;
+
+  /// No description provided for @pointsMultiplier.
+  ///
+  /// In en, this message translates to:
+  /// **'+{points} points (×{mult})'**
+  String pointsMultiplier(int points, int mult);
+
+  /// No description provided for @hintsOff.
+  ///
+  /// In en, this message translates to:
+  /// **'No hints in this mode.'**
+  String get hintsOff;
 }
 
 class _AppLocalizationsDelegate

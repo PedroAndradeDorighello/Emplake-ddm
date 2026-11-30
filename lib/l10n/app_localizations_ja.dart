@@ -441,4 +441,148 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get musicOff => '音楽をオフ';
+
+  @override
+  String get modeTitle => 'ゲームモード';
+
+  @override
+  String get modeClassic => 'クラシック';
+
+  @override
+  String get modeClassicDesc => 'レベルに合わせたランダムな数字。解くたびにポイント獲得。';
+
+  @override
+  String get modeDaily => 'デイリーチャレンジ';
+
+  @override
+  String get modeDailyDesc => '今日は全員が同じ数字。早く解いてランキング上位を目指そう。';
+
+  @override
+  String get modeTimeAttack => 'タイムアタック';
+
+  @override
+  String get modeTimeAttackDesc => '3 分間：できるだけ多くの数字を解こう。';
+
+  @override
+  String get modeZen => '禅';
+
+  @override
+  String get modeZenDesc => 'ポイントなし、プレッシャーなし、ヒントは自由。練習用です。';
+
+  @override
+  String get modeChosen => '数字を選ぶ';
+
+  @override
+  String get modeChosenDesc => '1000〜9999 の好きな数字を入力して解いてみよう。';
+
+  @override
+  String get modeStreak => '連続正解';
+
+  @override
+  String get modeStreakDesc => 'スキップやヒントなしで連続で解こう：3 連続ごとにポイントが倍増。';
+
+  @override
+  String get timeLeft => '残り時間';
+
+  @override
+  String runSolved(int count) {
+    return 'クリア：$count';
+  }
+
+  @override
+  String get timeUp => 'タイムアップ！';
+
+  @override
+  String timeAttackResult(int count) {
+    return '3 分間で $count 個の数字を解きました。';
+  }
+
+  @override
+  String bestRun(int count) {
+    return '記録：$count';
+  }
+
+  @override
+  String get playAgain => 'もう一度プレイ';
+
+  @override
+  String get backToClassic => 'クラシックに戻る';
+
+  @override
+  String streakLabel(int count, int mult) {
+    return '連続 $count · ×$mult';
+  }
+
+  @override
+  String streakBest(int count) {
+    return '最高：$count';
+  }
+
+  @override
+  String get zenLabel => '禅モード：ポイントなし、ヒントは自由。';
+
+  @override
+  String dailyLabel(String date) {
+    return 'デイリーチャレンジ · $date';
+  }
+
+  @override
+  String dailyTimer(String time) {
+    return 'タイム：$time';
+  }
+
+  @override
+  String get dailyDoneTitle => 'チャレンジ達成！';
+
+  @override
+  String dailyDoneBody(String time) {
+    return '今日のタイム：$time。明日また新しい数字に挑戦しよう。';
+  }
+
+  @override
+  String get dailyRanking => '今日のランキング';
+
+  @override
+  String get dailyEmpty => 'まだ誰も解いていません。一番乗りを目指そう！';
+
+  @override
+  String get dailyGuest => 'ランキングに参加するにはログインしてください。';
+
+  @override
+  String get dailyHintPenalty => 'ヒント 1 つごとにタイムに 30 秒加算されます。';
+
+  @override
+  String get rankingError => 'ランキングを読み込めませんでした。接続を確認してください。';
+
+  @override
+  String get dailyYou => 'あなた';
+
+  @override
+  String get chosenTitle => '数字を選ぶ';
+
+  @override
+  String get chosenField => '1000〜9999 の数字';
+
+  @override
+  String get chosenInvalid => '1000〜9999 の数字を入力してください。';
+
+  @override
+  String get chosenUnsolvable => 'この数字はこのレベルでは解けません。もっと易しいレベルを試してください。';
+
+  @override
+  String get chosenPlay => 'プレイ';
+
+  @override
+  String get chosenAgain => '別の数字を選ぶ';
+
+  @override
+  String get alreadySolvedNoPoints => 'この数字はすでに解いているため、新しいポイントはありません。';
+
+  @override
+  String pointsMultiplier(int points, int mult) {
+    return '+$points ポイント（×$mult）';
+  }
+
+  @override
+  String get hintsOff => 'このモードではヒントは使えません。';
 }
