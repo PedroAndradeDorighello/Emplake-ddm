@@ -135,5 +135,9 @@
   "presetChalk": "칠판",
   "fontHandwritten": "손글씨",
   "customColorHint": "휠을 드래그해 색을 고르세요. 아래 막대로 어두운 정도를 정합니다.",
-  "fontSizePreview": "텍스트가 이렇게 보입니다."
+  "fontSizePreview": "텍스트가 이렇게 보입니다.",
+  "soundEffects": "효과음",
+  "music": "음악",
+  "musicOn": "음악 켜기",
+  "musicOff": "음악 끄기"
 }

@@ -135,5 +135,9 @@
   "presetChalk": "Tablica",
   "fontHandwritten": "Odręczna",
   "customColorHint": "Przeciągnij po kole, aby wybrać kolor. Pasek poniżej ustala, jak ciemny jest.",
-  "fontSizePreview": "Tak będzie wyglądał tekst."
+  "fontSizePreview": "Tak będzie wyglądał tekst.",
+  "soundEffects": "Efekty dźwiękowe",
+  "music": "Muzyka",
+  "musicOn": "Włącz muzykę",
+  "musicOff": "Wyłącz muzykę"
 }

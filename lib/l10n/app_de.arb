@@ -135,5 +135,9 @@
   "presetChalk": "Tafel",
   "fontHandwritten": "Handschrift",
   "customColorHint": "Ziehe auf dem Farbrad, um deine Farbe zu wählen. Der Regler darunter bestimmt, wie dunkel sie ist.",
-  "fontSizePreview": "So wird der Text aussehen."
+  "fontSizePreview": "So wird der Text aussehen.",
+  "soundEffects": "Soundeffekte",
+  "music": "Musik",
+  "musicOn": "Musik einschalten",
+  "musicOff": "Musik ausschalten"
 }

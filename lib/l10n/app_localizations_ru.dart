@@ -442,4 +442,16 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get fontSizePreview => 'Так будет выглядеть текст.';
+
+  @override
+  String get soundEffects => 'Звуковые эффекты';
+
+  @override
+  String get music => 'Музыка';
+
+  @override
+  String get musicOn => 'Включить музыку';
+
+  @override
+  String get musicOff => 'Выключить музыку';
 }

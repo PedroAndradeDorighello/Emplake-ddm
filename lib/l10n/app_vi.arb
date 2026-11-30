@@ -135,5 +135,9 @@
   "presetChalk": "Bảng phấn",
   "fontHandwritten": "Chữ viết tay",
   "customColorHint": "Kéo trên vòng màu để chọn màu. Thanh bên dưới chỉnh độ đậm nhạt.",
-  "fontSizePreview": "Chữ sẽ trông như thế này."
+  "fontSizePreview": "Chữ sẽ trông như thế này.",
+  "soundEffects": "Hiệu ứng âm thanh",
+  "music": "Nhạc nền",
+  "musicOn": "Bật nhạc",
+  "musicOff": "Tắt nhạc"
 }

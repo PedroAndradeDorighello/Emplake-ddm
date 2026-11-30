@@ -135,5 +135,9 @@
   "presetChalk": "Papan tulis",
   "fontHandwritten": "Tulisan tangan",
   "customColorHint": "Geser di roda untuk memilih warnamu. Bilah di bawah mengatur seberapa gelap warnanya.",
-  "fontSizePreview": "Beginilah tampilan teksnya."
+  "fontSizePreview": "Beginilah tampilan teksnya.",
+  "soundEffects": "Efek suara",
+  "music": "Musik",
+  "musicOn": "Nyalakan musik",
+  "musicOff": "Matikan musik"
 }

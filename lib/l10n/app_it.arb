@@ -135,5 +135,9 @@
   "presetChalk": "Lavagna",
   "fontHandwritten": "Scritta a mano",
   "customColorHint": "Trascina sulla ruota per scegliere il tuo colore. La barra sotto ne regola l'intensità.",
-  "fontSizePreview": "Ecco come apparirà il testo."
+  "fontSizePreview": "Ecco come apparirà il testo.",
+  "soundEffects": "Effetti sonori",
+  "music": "Musica",
+  "musicOn": "Attiva la musica",
+  "musicOff": "Disattiva la musica"
 }

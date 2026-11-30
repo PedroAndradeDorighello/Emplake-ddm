@@ -177,20 +177,43 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               ),
               _Section(
-                icon: s.soundIcon,
+                icon: Icons.music_note_rounded,
                 title: l10n.sound,
-                child: Row(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    IconButton.filledTonal(
-                      tooltip: s.soundActive ? l10n.soundOff : l10n.soundOn,
-                      onPressed: n.toggleSoundMute,
-                      icon: Icon(s.soundIcon),
+                    Text(l10n.soundEffects, style: Theme.of(context).textTheme.labelLarge),
+                    Row(
+                      children: [
+                        IconButton.filledTonal(
+                          tooltip: s.soundActive ? l10n.soundOff : l10n.soundOn,
+                          onPressed: n.toggleSoundMute,
+                          icon: Icon(s.soundIcon),
+                        ),
+                        Expanded(
+                          child: Slider(
+                            value: s.soundMuted ? 0 : s.soundVolume.clamp(0.0, 1.0),
+                            onChanged: n.setSoundVolume,
+                          ),
+                        ),
+                      ],
                     ),
-                    Expanded(
-                      child: Slider(
-                        value: s.soundMuted ? 0 : s.soundVolume.clamp(0.0, 1.0),
-                        onChanged: n.setSoundVolume,
-                      ),
+                    const SizedBox(height: 8),
+                    Text(l10n.music, style: Theme.of(context).textTheme.labelLarge),
+                    Row(
+                      children: [
+                        IconButton.filledTonal(
+                          tooltip: s.musicOn ? l10n.musicOff : l10n.musicOn,
+                          onPressed: n.toggleMusic,
+                          icon: Icon(s.musicOn ? Icons.music_note_rounded : Icons.music_off_rounded),
+                        ),
+                        Expanded(
+                          child: Slider(
+                            value: s.musicOn ? s.musicVolume.clamp(0.0, 1.0) : 0,
+                            onChanged: n.setMusicVolume,
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),

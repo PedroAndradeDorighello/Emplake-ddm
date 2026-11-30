@@ -441,4 +441,16 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get fontSizePreview => 'Chữ sẽ trông như thế này.';
+
+  @override
+  String get soundEffects => 'Hiệu ứng âm thanh';
+
+  @override
+  String get music => 'Nhạc nền';
+
+  @override
+  String get musicOn => 'Bật nhạc';
+
+  @override
+  String get musicOff => 'Tắt nhạc';
 }

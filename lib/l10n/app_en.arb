@@ -172,5 +172,9 @@
   "presetChalk": "Chalkboard",
   "fontHandwritten": "Handwritten",
   "customColorHint": "Drag on the wheel to pick your color. The bar below sets how dark it is.",
-  "fontSizePreview": "This is how the text will look."
+  "fontSizePreview": "This is how the text will look.",
+  "soundEffects": "Sound effects",
+  "music": "Music",
+  "musicOn": "Turn music on",
+  "musicOff": "Turn music off"
 }

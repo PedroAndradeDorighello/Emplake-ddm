@@ -135,5 +135,9 @@
   "presetChalk": "Kara tahta",
   "fontHandwritten": "El yazısı",
   "customColorHint": "Rengini seçmek için çarkta sürükle. Alttaki çubuk ne kadar koyu olacağını belirler.",
-  "fontSizePreview": "Metin böyle görünecek."
+  "fontSizePreview": "Metin böyle görünecek.",
+  "soundEffects": "Ses efektleri",
+  "music": "Müzik",
+  "musicOn": "Müziği aç",
+  "musicOff": "Müziği kapat"
 }

@@ -172,5 +172,9 @@
   "presetChalk": "Lousa",
   "fontHandwritten": "Manuscrita",
   "customColorHint": "Arraste na roda para escolher sua cor. A barra abaixo define o quanto ela é escura.",
-  "fontSizePreview": "É assim que o texto vai ficar."
+  "fontSizePreview": "É assim que o texto vai ficar.",
+  "soundEffects": "Efeitos sonoros",
+  "music": "Música",
+  "musicOn": "Ligar música",
+  "musicOff": "Desligar música"
 }

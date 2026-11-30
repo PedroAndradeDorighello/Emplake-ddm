@@ -425,4 +425,16 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get fontSizePreview => '文字将会是这个样子。';
+
+  @override
+  String get soundEffects => '音效';
+
+  @override
+  String get music => '音乐';
+
+  @override
+  String get musicOn => '开启音乐';
+
+  @override
+  String get musicOff => '关闭音乐';
 }

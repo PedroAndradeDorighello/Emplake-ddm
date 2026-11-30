@@ -443,4 +443,16 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get fontSizePreview => 'Ganito ang magiging hitsura ng teksto.';
+
+  @override
+  String get soundEffects => 'Mga sound effect';
+
+  @override
+  String get music => 'Musika';
+
+  @override
+  String get musicOn => 'I-on ang musika';
+
+  @override
+  String get musicOff => 'I-off ang musika';
 }

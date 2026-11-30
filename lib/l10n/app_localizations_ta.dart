@@ -444,4 +444,16 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get fontSizePreview => 'உரை இப்படித் தோன்றும்.';
+
+  @override
+  String get soundEffects => 'ஒலி விளைவுகள்';
+
+  @override
+  String get music => 'இசை';
+
+  @override
+  String get musicOn => 'இசையை இயக்கு';
+
+  @override
+  String get musicOff => 'இசையை அணை';
 }

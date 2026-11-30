@@ -430,4 +430,16 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get fontSizePreview => '텍스트가 이렇게 보입니다.';
+
+  @override
+  String get soundEffects => '효과음';
+
+  @override
+  String get music => '음악';
+
+  @override
+  String get musicOn => '음악 켜기';
+
+  @override
+  String get musicOff => '음악 끄기';
 }

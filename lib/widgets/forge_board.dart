@@ -14,10 +14,14 @@ class ForgeBoard extends StatefulWidget {
     required this.onSelect,
     required this.onDrop,
     required this.onRemove,
+    this.onHoverSelect,
     this.locked = false,
   });
 
   final PuzzleState puzzle;
+
+  /// Seleção ao arrastar por cima (silenciosa). Padrão: [onSelect].
+  final ValueChanged<SlotId>? onHoverSelect;
 
   /// Equação já acertada: nada pode ser movido até avançar.
   final bool locked;
@@ -109,6 +113,7 @@ class _ForgeBoardState extends State<ForgeBoard> {
                     raw: puzzle.prefix,
                     ghost: _ghost,
                     onTap: () => widget.onSelect(SlotId.prefix),
+                    onHover: () => (widget.onHoverSelect ?? widget.onSelect)(SlotId.prefix),
                     onDrop: (drag, index) =>
                         widget.onDrop(SlotId.prefix, drag, index),
                     onRemove: (index) => widget.onRemove(SlotId.prefix, index),
@@ -124,6 +129,7 @@ class _ForgeBoardState extends State<ForgeBoard> {
                     raw: puzzle.mids[0],
                     ghost: _ghost,
                     onTap: () => widget.onSelect(SlotId.mid0),
+                    onHover: () => (widget.onHoverSelect ?? widget.onSelect)(SlotId.mid0),
                     onDrop: (drag, index) =>
                         widget.onDrop(SlotId.mid0, drag, index),
                     onRemove: (index) => widget.onRemove(SlotId.mid0, index),
@@ -138,6 +144,7 @@ class _ForgeBoardState extends State<ForgeBoard> {
                     raw: puzzle.mids[1],
                     ghost: _ghost,
                     onTap: () => widget.onSelect(SlotId.mid1),
+                    onHover: () => (widget.onHoverSelect ?? widget.onSelect)(SlotId.mid1),
                     onDrop: (drag, index) =>
                         widget.onDrop(SlotId.mid1, drag, index),
                     onRemove: (index) => widget.onRemove(SlotId.mid1, index),
@@ -152,6 +159,7 @@ class _ForgeBoardState extends State<ForgeBoard> {
                     raw: puzzle.mids[2],
                     ghost: _ghost,
                     onTap: () => widget.onSelect(SlotId.mid2),
+                    onHover: () => (widget.onHoverSelect ?? widget.onSelect)(SlotId.mid2),
                     onDrop: (drag, index) =>
                         widget.onDrop(SlotId.mid2, drag, index),
                     onRemove: (index) => widget.onRemove(SlotId.mid2, index),
@@ -166,6 +174,7 @@ class _ForgeBoardState extends State<ForgeBoard> {
                     raw: puzzle.suffix,
                     ghost: _ghost,
                     onTap: () => widget.onSelect(SlotId.suffix),
+                    onHover: () => (widget.onHoverSelect ?? widget.onSelect)(SlotId.suffix),
                     onDrop: (drag, index) =>
                         widget.onDrop(SlotId.suffix, drag, index),
                     onRemove: (index) => widget.onRemove(SlotId.suffix, index),
@@ -190,6 +199,7 @@ class _SlotChip extends StatefulWidget {
     required this.onTap,
     required this.onDrop,
     required this.onRemove,
+    required this.onHover,
     this.hint = false,
     this.selected = false,
     this.locked = false,
@@ -202,6 +212,7 @@ class _SlotChip extends StatefulWidget {
   final VoidCallback onTap;
   final void Function(OpDrag drag, int index) onDrop;
   final ValueChanged<int> onRemove;
+  final VoidCallback onHover;
   final bool hint;
   final bool selected;
   final bool locked;
@@ -287,7 +298,7 @@ class _SlotChipState extends State<_SlotChip> {
             widget.ghost.hover(widget.slot, next, details.data);
             // Passar arrastando por cima conta como interação: este espaço
             // acende e o anterior apaga.
-            if (!widget.selected && !widget.locked) widget.onTap();
+            if (!widget.selected && !widget.locked) widget.onHover();
           },
           onLeave: (_) => widget.ghost.leave(widget.slot),
           onAcceptWithDetails: (details) {

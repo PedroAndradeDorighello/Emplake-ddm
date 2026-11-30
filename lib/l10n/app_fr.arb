@@ -135,5 +135,9 @@
   "presetChalk": "Tableau noir",
   "fontHandwritten": "Manuscrite",
   "customColorHint": "Faites glisser sur la roue pour choisir votre couleur. La barre ci-dessous règle son intensité.",
-  "fontSizePreview": "Voici à quoi ressemblera le texte."
+  "fontSizePreview": "Voici à quoi ressemblera le texte.",
+  "soundEffects": "Effets sonores",
+  "music": "Musique",
+  "musicOn": "Activer la musique",
+  "musicOff": "Désactiver la musique"
 }

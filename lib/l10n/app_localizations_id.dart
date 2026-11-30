@@ -441,4 +441,16 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get fontSizePreview => 'Beginilah tampilan teksnya.';
+
+  @override
+  String get soundEffects => 'Efek suara';
+
+  @override
+  String get music => 'Musik';
+
+  @override
+  String get musicOn => 'Nyalakan musik';
+
+  @override
+  String get musicOff => 'Matikan musik';
 }

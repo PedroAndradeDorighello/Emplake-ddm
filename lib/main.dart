@@ -71,22 +71,24 @@ class EmplakeApp extends ConsumerWidget {
       });
     });
     void syncSound(SettingsState s) {
-      ref.read(soundServiceProvider).apply(
-            enabled: s.soundActive,
-            volume: s.soundVolume,
-          );
+      final sound = ref.read(soundServiceProvider);
+      sound.apply(enabled: s.soundActive, volume: s.soundVolume);
+      sound.applyMusic(enabled: s.musicOn, volume: s.musicVolume);
     }
 
     ref.listen(settingsProvider, (previous, next) {
       if (previous?.soundMuted == next.soundMuted &&
-          previous?.soundVolume == next.soundVolume) {
+          previous?.soundVolume == next.soundVolume &&
+          previous?.musicOn == next.musicOn &&
+          previous?.musicVolume == next.musicVolume) {
         return;
       }
       syncSound(next);
     });
     final sound = ref.read(soundServiceProvider);
     if (sound.enabled != settings.soundActive ||
-        sound.volume != settings.soundVolume) {
+        sound.volume != settings.soundVolume ||
+        sound.musicEnabled != (settings.musicOn && settings.musicVolume > 0.001)) {
       Future.microtask(() => syncSound(settings));
     }
 
@@ -114,7 +116,11 @@ class EmplakeApp extends ConsumerWidget {
         final user = settings.fontSize / 16;
         final media = MediaQuery.of(context);
         // Lousa (escuro) ou papel quadriculado (claro) atrás de todas as telas.
-        Widget app = BrandBackground(child: child ?? const SizedBox.shrink());
+        // Primeiro toque na tela: libera a música se o navegador a bloqueou.
+        Widget app = Listener(
+          onPointerDown: (_) => ref.read(soundServiceProvider).resumeMusicIfPending(),
+          child: BrandBackground(child: child ?? const SizedBox.shrink()),
+        );
         // Panjabi ocidental (shahmukhi) é RTL, mas o Flutter trata "pa" como LTR.
         if (languageFor(settings.locale).rtl &&
             Directionality.of(context) == TextDirection.ltr) {

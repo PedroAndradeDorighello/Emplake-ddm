@@ -135,5 +135,9 @@
   "presetChalk": "Papan tulis",
   "fontHandwritten": "Tulisan tangan",
   "customColorHint": "Geser ing roda kanggo milih wernamu. Bar ing ngisor ngatur sepira petenge.",
-  "fontSizePreview": "Mangkene tampilane tulisan."
+  "fontSizePreview": "Mangkene tampilane tulisan.",
+  "soundEffects": "Efek swara",
+  "music": "Musik",
+  "musicOn": "Uripake musik",
+  "musicOff": "Pateni musik"
 }

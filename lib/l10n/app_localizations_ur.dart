@@ -440,4 +440,16 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get fontSizePreview => 'متن ایسا دکھائی دے گا۔';
+
+  @override
+  String get soundEffects => 'صوتی اثرات';
+
+  @override
+  String get music => 'موسیقی';
+
+  @override
+  String get musicOn => 'موسیقی آن کریں';
+
+  @override
+  String get musicOff => 'موسیقی بند کریں';
 }

@@ -135,5 +135,9 @@
   "presetChalk": "تختہ",
   "fontHandwritten": "ہتھ دی لکھائی",
   "customColorHint": "اپنا رنگ چنن لئی پہیے اتے کھچو۔ تھلے والی پٹی دسدی اے کہ رنگ کنا گوڑھا ہووے۔",
-  "fontSizePreview": "لکھت انج دسے گی۔"
+  "fontSizePreview": "لکھت انج دسے گی۔",
+  "soundEffects": "آواز دے اثرات",
+  "music": "موسیقی",
+  "musicOn": "موسیقی چلاؤ",
+  "musicOff": "موسیقی بند کرو"
 }

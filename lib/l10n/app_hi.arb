@@ -135,5 +135,9 @@
   "presetChalk": "चॉकबोर्ड",
   "fontHandwritten": "हस्तलिखित",
   "customColorHint": "अपना रंग चुनने के लिए पहिये पर खींचें। नीचे की पट्टी तय करती है कि रंग कितना गहरा होगा।",
-  "fontSizePreview": "टेक्स्ट ऐसा दिखेगा।"
+  "fontSizePreview": "टेक्स्ट ऐसा दिखेगा।",
+  "soundEffects": "साउंड इफ़ेक्ट",
+  "music": "संगीत",
+  "musicOn": "संगीत चालू करें",
+  "musicOff": "संगीत बंद करें"
 }

@@ -135,5 +135,9 @@
   "presetChalk": "تختہ سیاہ",
   "fontHandwritten": "ہاتھ کی لکھائی",
   "customColorHint": "اپنا رنگ چننے کے لیے پہیے پر کھینچیں۔ نیچے والی پٹی طے کرتی ہے کہ رنگ کتنا گہرا ہو۔",
-  "fontSizePreview": "متن ایسا دکھائی دے گا۔"
+  "fontSizePreview": "متن ایسا دکھائی دے گا۔",
+  "soundEffects": "صوتی اثرات",
+  "music": "موسیقی",
+  "musicOn": "موسیقی آن کریں",
+  "musicOff": "موسیقی بند کریں"
 }

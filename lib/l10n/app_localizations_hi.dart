@@ -440,4 +440,16 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get fontSizePreview => 'टेक्स्ट ऐसा दिखेगा।';
+
+  @override
+  String get soundEffects => 'साउंड इफ़ेक्ट';
+
+  @override
+  String get music => 'संगीत';
+
+  @override
+  String get musicOn => 'संगीत चालू करें';
+
+  @override
+  String get musicOff => 'संगीत बंद करें';
 }

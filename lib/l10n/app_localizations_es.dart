@@ -442,4 +442,16 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get fontSizePreview => 'Así se verá el texto.';
+
+  @override
+  String get soundEffects => 'Efectos de sonido';
+
+  @override
+  String get music => 'Música';
+
+  @override
+  String get musicOn => 'Activar música';
+
+  @override
+  String get musicOff => 'Desactivar música';
 }

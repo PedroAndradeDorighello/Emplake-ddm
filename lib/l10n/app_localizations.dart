@@ -955,6 +955,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This is how the text will look.'**
   String get fontSizePreview;
+
+  /// No description provided for @soundEffects.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound effects'**
+  String get soundEffects;
+
+  /// No description provided for @music.
+  ///
+  /// In en, this message translates to:
+  /// **'Music'**
+  String get music;
+
+  /// No description provided for @musicOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn music on'**
+  String get musicOn;
+
+  /// No description provided for @musicOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn music off'**
+  String get musicOff;
 }
 
 class _AppLocalizationsDelegate

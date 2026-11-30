@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../services/progress_repository.dart';
+import '../services/sound_service.dart';
 import 'auth_provider.dart';
 
 /// Novos valores sempre no fim: o índice é gravado no SharedPreferences.
@@ -22,6 +23,8 @@ class SettingsState {
     this.schemeVariant = DynamicSchemeVariant.tonalSpot,
     this.soundMuted = true,
     this.soundVolume = 0,
+    this.musicOn = false,
+    this.musicVolume = 0.5,
     this.locale = const Locale('pt'),
   });
 
@@ -33,6 +36,10 @@ class SettingsState {
   final DynamicSchemeVariant schemeVariant;
   final bool soundMuted;
   final double soundVolume;
+
+  /// Música de fundo: desligada até o usuário ligar (som é opcional).
+  final bool musicOn;
+  final double musicVolume;
   final Locale locale;
 
   bool get soundActive => !soundMuted && soundVolume > 0.001;
@@ -61,6 +68,8 @@ class SettingsState {
     DynamicSchemeVariant? schemeVariant,
     bool? soundMuted,
     double? soundVolume,
+    bool? musicOn,
+    double? musicVolume,
     Locale? locale,
   }) {
     return SettingsState(
@@ -72,6 +81,8 @@ class SettingsState {
       schemeVariant: schemeVariant ?? this.schemeVariant,
       soundMuted: soundMuted ?? this.soundMuted,
       soundVolume: soundVolume ?? this.soundVolume,
+      musicOn: musicOn ?? this.musicOn,
+      musicVolume: musicVolume ?? this.musicVolume,
       locale: locale ?? this.locale,
     );
   }
@@ -88,6 +99,8 @@ Map<String, dynamic> profileFields(SettingsState s, {String? lastRoute}) => {
       'locale': s.locale.languageCode,
       'soundVolume': s.soundVolume,
       'soundMuted': s.soundMuted,
+      'musicOn': s.musicOn,
+      'musicVolume': s.musicVolume,
       'lastRoute': ?lastRoute,
     };
 
@@ -110,6 +123,8 @@ SettingsState applyProfile(SettingsState base, Map<String, dynamic> map) {
     schemeVariant: _enumByName(DynamicSchemeVariant.values, map['scheme']),
     soundVolume: (map['soundVolume'] as num?)?.toDouble(),
     soundMuted: map['soundMuted'] as bool?,
+    musicOn: map['musicOn'] as bool?,
+    musicVolume: (map['musicVolume'] as num?)?.toDouble(),
     locale: lang is String && lang.isNotEmpty ? Locale(lang) : null,
   );
 }
@@ -173,8 +188,8 @@ class SettingsNotifier extends StateNotifier<SettingsState> {
 
   /// Mudo local (convidado / saída). Não sobe ao Firebase.
   Future<void> resetSoundToMute() async {
-    if (state.soundMuted && state.soundVolume <= 0.001) return;
-    state = state.copyWith(soundMuted: true, soundVolume: 0);
+    if (state.soundMuted && state.soundVolume <= 0.001 && !state.musicOn) return;
+    state = state.copyWith(soundMuted: true, soundVolume: 0, musicOn: false);
     await _writeLocal();
   }
 
@@ -200,7 +215,10 @@ class SettingsNotifier extends StateNotifier<SettingsState> {
     return route;
   }
 
+  void _click() => _ref.read(soundServiceProvider).playClick();
+
   void setThemeMode(ThemeMode m) {
+    _click();
     state = state.copyWith(themeMode: m);
     _persist();
   }
@@ -211,6 +229,7 @@ class SettingsNotifier extends StateNotifier<SettingsState> {
   }
 
   void setFontFamily(AppFontFamily f) {
+    _click();
     state = state.copyWith(fontFamily: f);
     _persist();
   }
@@ -221,6 +240,7 @@ class SettingsNotifier extends StateNotifier<SettingsState> {
   }
 
   void setPreset(ThemePreset p) {
+    _click();
     state = state.copyWith(preset: p);
     _persist();
   }
@@ -242,6 +262,17 @@ class SettingsNotifier extends StateNotifier<SettingsState> {
     _persist();
   }
 
+  void toggleMusic() {
+    state = state.copyWith(musicOn: !state.musicOn);
+    _persist();
+  }
+
+  void setMusicVolume(double v) {
+    final volume = v.clamp(0.0, 1.0);
+    state = state.copyWith(musicVolume: volume, musicOn: volume > 0.001);
+    _persist();
+  }
+
   void setSoundVolume(double v) {
     final volume = v.clamp(0.0, 1.0);
     state = state.copyWith(
@@ -252,6 +283,7 @@ class SettingsNotifier extends StateNotifier<SettingsState> {
   }
 
   void setLocale(Locale l) {
+    _click();
     state = state.copyWith(locale: l);
     _persist();
   }

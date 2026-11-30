@@ -135,5 +135,9 @@
   "presetChalk": "السبورة",
   "fontHandwritten": "خط اليد",
   "customColorHint": "اسحب على العجلة لاختيار لونك. يحدد الشريط أدناه مدى قتامته.",
-  "fontSizePreview": "هكذا سيبدو النص."
+  "fontSizePreview": "هكذا سيبدو النص.",
+  "soundEffects": "المؤثرات الصوتية",
+  "music": "الموسيقى",
+  "musicOn": "تشغيل الموسيقى",
+  "musicOff": "إيقاف الموسيقى"
 }

@@ -135,5 +135,9 @@
   "presetChalk": "黑板",
   "fontHandwritten": "手写体",
   "customColorHint": "在色轮上拖动以选择颜色。下方的滑块用于调整深浅。",
-  "fontSizePreview": "文字将会是这个样子。"
+  "fontSizePreview": "文字将会是这个样子。",
+  "soundEffects": "音效",
+  "music": "音乐",
+  "musicOn": "开启音乐",
+  "musicOff": "关闭音乐"
 }

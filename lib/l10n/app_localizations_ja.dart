@@ -429,4 +429,16 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get fontSizePreview => 'テキストはこのように表示されます。';
+
+  @override
+  String get soundEffects => '効果音';
+
+  @override
+  String get music => '音楽';
+
+  @override
+  String get musicOn => '音楽をオン';
+
+  @override
+  String get musicOff => '音楽をオフ';
 }

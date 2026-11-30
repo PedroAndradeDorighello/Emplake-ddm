@@ -135,5 +135,9 @@
   "presetChalk": "Pisara",
   "fontHandwritten": "Sulat-kamay",
   "customColorHint": "I-drag sa gulong para piliin ang iyong kulay. Itinatakda ng bar sa ibaba kung gaano ito kadilim.",
-  "fontSizePreview": "Ganito ang magiging hitsura ng teksto."
+  "fontSizePreview": "Ganito ang magiging hitsura ng teksto.",
+  "soundEffects": "Mga sound effect",
+  "music": "Musika",
+  "musicOn": "I-on ang musika",
+  "musicOff": "I-off ang musika"
 }

@@ -439,4 +439,16 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get fontSizePreview => 'Metin böyle görünecek.';
+
+  @override
+  String get soundEffects => 'Ses efektleri';
+
+  @override
+  String get music => 'Müzik';
+
+  @override
+  String get musicOn => 'Müziği aç';
+
+  @override
+  String get musicOff => 'Müziği kapat';
 }

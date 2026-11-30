@@ -9,6 +9,7 @@ import '../providers/settings_provider.dart';
 import '../providers/tutorial_provider.dart';
 import '../router/app_router.dart';
 import '../services/progress_repository.dart';
+import '../services/sound_service.dart';
 import '../theme/brand.dart';
 import '../theme/screen_scale.dart';
 import '../widgets/help_dialog.dart';
@@ -81,6 +82,7 @@ class _ShellScaffoldState extends ConsumerState<ShellScaffold> {
           item(Icons.settings_rounded, l10n.navSettings),
         ],
         onTap: (i) async {
+          ref.read(soundServiceProvider).playClick();
           if (i != _helpIndex) {
             context.go(_routes[i]!);
             return;

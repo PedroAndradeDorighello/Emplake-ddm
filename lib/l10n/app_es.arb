@@ -135,5 +135,9 @@
   "presetChalk": "Pizarra",
   "fontHandwritten": "Manuscrita",
   "customColorHint": "Arrastra sobre la rueda para elegir tu color. La barra de abajo define qué tan oscuro es.",
-  "fontSizePreview": "Así se verá el texto."
+  "fontSizePreview": "Así se verá el texto.",
+  "soundEffects": "Efectos de sonido",
+  "music": "Música",
+  "musicOn": "Activar música",
+  "musicOff": "Desactivar música"
 }

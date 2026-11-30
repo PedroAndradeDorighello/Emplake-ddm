@@ -440,4 +440,16 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get fontSizePreview => 'লেখাটি এমন দেখাবে।';
+
+  @override
+  String get soundEffects => 'সাউন্ড ইফেক্ট';
+
+  @override
+  String get music => 'সংগীত';
+
+  @override
+  String get musicOn => 'সংগীত চালু করুন';
+
+  @override
+  String get musicOff => 'সংগীত বন্ধ করুন';
 }

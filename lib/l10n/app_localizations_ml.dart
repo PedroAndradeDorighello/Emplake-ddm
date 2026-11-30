@@ -443,4 +443,16 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get fontSizePreview => 'ടെക്സ്റ്റ് ഇങ്ങനെയായിരിക്കും കാണുക.';
+
+  @override
+  String get soundEffects => 'ശബ്ദ ഇഫക്റ്റുകൾ';
+
+  @override
+  String get music => 'സംഗീതം';
+
+  @override
+  String get musicOn => 'സംഗീതം ഓണാക്കുക';
+
+  @override
+  String get musicOff => 'സംഗീതം ഓഫാക്കുക';
 }

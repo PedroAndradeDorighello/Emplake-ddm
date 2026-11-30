@@ -442,4 +442,16 @@ class AppLocalizationsJv extends AppLocalizations {
 
   @override
   String get fontSizePreview => 'Mangkene tampilane tulisan.';
+
+  @override
+  String get soundEffects => 'Efek swara';
+
+  @override
+  String get music => 'Musik';
+
+  @override
+  String get musicOn => 'Uripake musik';
+
+  @override
+  String get musicOff => 'Pateni musik';
 }

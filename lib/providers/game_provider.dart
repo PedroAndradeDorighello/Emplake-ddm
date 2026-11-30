@@ -164,6 +164,7 @@ class GameNotifier extends StateNotifier<GameViewState> {
   }
 
   void _newPuzzle(int number, Difficulty d, UserProgress progress) {
+    // (sons de pular/avançar/trocar nível ficam em quem chama)
     _history.clear();
     state = GameViewState(
       puzzle: PuzzleState(digits: digitsOf(number), difficulty: d),
@@ -198,10 +199,13 @@ class GameNotifier extends StateNotifier<GameViewState> {
       difficulty: d,
     );
     _newPuzzle(n, d, state.progress);
+    _sound.playClick();
   }
 
-  void selectSlot(SlotId id) {
+  /// [silent]: seleção por arrastar por cima (sem som a cada passada).
+  void selectSlot(SlotId id, {bool silent = false}) {
     if (state.locked) return;
+    if (!silent && state.puzzle.selectedSlot != id) _sound.playSelect();
     state = state.copyWith(
       puzzle: state.puzzle.copyWith(selectedSlot: id),
       feedback: VerifyFeedback.none,
@@ -227,11 +231,14 @@ class GameNotifier extends StateNotifier<GameViewState> {
   void removePlaced(SlotId slot, int index) {
     if (state.locked) return;
     _edit(state.puzzle.removeAt(slot, index), sound: false);
+    _sound.playRemove();
   }
 
   void backspace() {
     if (state.locked) return;
+    final before = state.puzzle;
     _edit(state.puzzle.backspace(), sound: false);
+    if (!identical(before, state.puzzle)) _sound.playRemove();
   }
 
   /// Revela a próxima dica (cada uma custa 1 ponto neste número).
@@ -247,6 +254,7 @@ class GameNotifier extends StateNotifier<GameViewState> {
       hintSolution: solution,
       hintLevel: state.hintLevel + 1,
     );
+    _sound.playHint();
   }
 
   /// Muda o espaço selecionado com as setas do teclado.
@@ -268,6 +276,7 @@ class GameNotifier extends StateNotifier<GameViewState> {
       feedback: VerifyFeedback.none,
       canUndo: _history.isNotEmpty,
     );
+    _sound.playUndo();
   }
 
   void clearOps() {
@@ -276,6 +285,7 @@ class GameNotifier extends StateNotifier<GameViewState> {
     if (cleared.displayExpression == state.puzzle.displayExpression) return;
     _edit(cleared, sound: false);
     state = state.copyWith(resetAnim: state.resetAnim + 1);
+    _sound.playClear();
   }
 
   Future<void> verify() async {
@@ -343,6 +353,7 @@ class GameNotifier extends StateNotifier<GameViewState> {
       difficulty: d,
     );
     _newPuzzle(next, d, state.progress);
+    _sound.playNext();
   }
 
   Future<void> skip() async {
@@ -359,6 +370,7 @@ class GameNotifier extends StateNotifier<GameViewState> {
     );
     // Troca o número na hora; a gravação na nuvem segue em segundo plano.
     _newPuzzle(next, d, nextProgress);
+    _sound.playSkip();
     await _repo.save(_uid, nextProgress);
   }
 }

@@ -235,6 +235,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               resetKey: game.resetAnim,
               locked: game.locked,
               onSelect: notifier.selectSlot,
+              onHoverSelect: (id) => notifier.selectSlot(id, silent: true),
               onDrop: notifier.drop,
               onRemove: notifier.removePlaced,
             ),
@@ -477,7 +478,18 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.appTitle),
-        actions: const [AccountButton()],
+        actions: [
+          // Atalho para ligar/desligar a música sem sair do jogo.
+          Consumer(builder: (context, ref, _) {
+            final musicOn = ref.watch(settingsProvider.select((s) => s.musicOn));
+            return IconButton(
+              tooltip: musicOn ? l10n.musicOff : l10n.musicOn,
+              onPressed: ref.read(settingsProvider.notifier).toggleMusic,
+              icon: Icon(musicOn ? Icons.music_note_rounded : Icons.music_off_rounded),
+            );
+          }),
+          const AccountButton(),
+        ],
       ),
       body: Focus(
         focusNode: _focus,

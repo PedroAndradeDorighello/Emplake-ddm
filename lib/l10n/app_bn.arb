@@ -135,5 +135,9 @@
   "presetChalk": "চকবোর্ড",
   "fontHandwritten": "হাতের লেখা",
   "customColorHint": "রঙ বেছে নিতে চাকার উপর টানুন। নিচের বারটি ঠিক করে রঙটি কতটা গাঢ় হবে।",
-  "fontSizePreview": "লেখাটি এমন দেখাবে।"
+  "fontSizePreview": "লেখাটি এমন দেখাবে।",
+  "soundEffects": "সাউন্ড ইফেক্ট",
+  "music": "সংগীত",
+  "musicOn": "সংগীত চালু করুন",
+  "musicOff": "সংগীত বন্ধ করুন"
 }

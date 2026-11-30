@@ -439,4 +439,16 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get fontSizePreview => 'لکھت انج دسے گی۔';
+
+  @override
+  String get soundEffects => 'آواز دے اثرات';
+
+  @override
+  String get music => 'موسیقی';
+
+  @override
+  String get musicOn => 'موسیقی چلاؤ';
+
+  @override
+  String get musicOff => 'موسیقی بند کرو';
 }

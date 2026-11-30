@@ -135,5 +135,9 @@
   "presetChalk": "黒板",
   "fontHandwritten": "手書き",
   "customColorHint": "ホイールをドラッグして色を選びます。下のバーで暗さを調整できます。",
-  "fontSizePreview": "テキストはこのように表示されます。"
+  "fontSizePreview": "テキストはこのように表示されます。",
+  "soundEffects": "効果音",
+  "music": "音楽",
+  "musicOn": "音楽をオン",
+  "musicOff": "音楽をオフ"
 }

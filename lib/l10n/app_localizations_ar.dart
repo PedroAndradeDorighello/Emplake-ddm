@@ -439,4 +439,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fontSizePreview => 'هكذا سيبدو النص.';
+
+  @override
+  String get soundEffects => 'المؤثرات الصوتية';
+
+  @override
+  String get music => 'الموسيقى';
+
+  @override
+  String get musicOn => 'تشغيل الموسيقى';
+
+  @override
+  String get musicOff => 'إيقاف الموسيقى';
 }
