@@ -166,5 +166,11 @@
         "type": "int"
       }
     }
-  }
+  },
+  "appearance": "Appearance",
+  "palette": "Palette",
+  "presetChalk": "Chalkboard",
+  "fontHandwritten": "Handwritten",
+  "customColorHint": "Drag on the wheel to pick your color. The bar below sets how dark it is.",
+  "fontSizePreview": "This is how the text will look."
 }

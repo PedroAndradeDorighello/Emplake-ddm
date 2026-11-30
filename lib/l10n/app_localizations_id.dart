@@ -422,4 +422,23 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get legendNotYet => 'Belum';
+
+  @override
+  String get appearance => 'Tampilan';
+
+  @override
+  String get palette => 'Palet';
+
+  @override
+  String get presetChalk => 'Papan tulis';
+
+  @override
+  String get fontHandwritten => 'Tulisan tangan';
+
+  @override
+  String get customColorHint =>
+      'Geser di roda untuk memilih warnamu. Bilah di bawah mengatur seberapa gelap warnanya.';
+
+  @override
+  String get fontSizePreview => 'Beginilah tampilan teksnya.';
 }

@@ -422,4 +422,23 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get legendNotYet => 'Chưa giải';
+
+  @override
+  String get appearance => 'Giao diện';
+
+  @override
+  String get palette => 'Bảng màu';
+
+  @override
+  String get presetChalk => 'Bảng phấn';
+
+  @override
+  String get fontHandwritten => 'Chữ viết tay';
+
+  @override
+  String get customColorHint =>
+      'Kéo trên vòng màu để chọn màu. Thanh bên dưới chỉnh độ đậm nhạt.';
+
+  @override
+  String get fontSizePreview => 'Chữ sẽ trông như thế này.';
 }

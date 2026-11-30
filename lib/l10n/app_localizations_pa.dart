@@ -420,4 +420,23 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get legendNotYet => 'حالے نہیں';
+
+  @override
+  String get appearance => 'دکھاوٹ';
+
+  @override
+  String get palette => 'رنگاں دی پیلٹ';
+
+  @override
+  String get presetChalk => 'تختہ';
+
+  @override
+  String get fontHandwritten => 'ہتھ دی لکھائی';
+
+  @override
+  String get customColorHint =>
+      'اپنا رنگ چنن لئی پہیے اتے کھچو۔ تھلے والی پٹی دسدی اے کہ رنگ کنا گوڑھا ہووے۔';
+
+  @override
+  String get fontSizePreview => 'لکھت انج دسے گی۔';
 }

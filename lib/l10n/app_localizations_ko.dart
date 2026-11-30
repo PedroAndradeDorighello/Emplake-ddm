@@ -412,4 +412,22 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get legendNotYet => '미해결';
+
+  @override
+  String get appearance => '화면 모드';
+
+  @override
+  String get palette => '팔레트';
+
+  @override
+  String get presetChalk => '칠판';
+
+  @override
+  String get fontHandwritten => '손글씨';
+
+  @override
+  String get customColorHint => '휠을 드래그해 색을 고르세요. 아래 막대로 어두운 정도를 정합니다.';
+
+  @override
+  String get fontSizePreview => '텍스트가 이렇게 보입니다.';
 }

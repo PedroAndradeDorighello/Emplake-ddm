@@ -18,6 +18,7 @@ import 'screens/login_screen.dart';
 import 'services/progress_repository.dart';
 import 'services/sound_service.dart';
 import 'theme/app_theme.dart';
+import 'theme/brand.dart';
 import 'theme/screen_scale.dart';
 
 Future<void> main() async {
@@ -112,7 +113,8 @@ class EmplakeApp extends ConsumerWidget {
         final scale = ScreenScale.of(context);
         final user = settings.fontSize / 16;
         final media = MediaQuery.of(context);
-        var app = child ?? const SizedBox.shrink();
+        // Lousa (escuro) ou papel quadriculado (claro) atrás de todas as telas.
+        Widget app = BrandBackground(child: child ?? const SizedBox.shrink());
         // Panjabi ocidental (shahmukhi) é RTL, mas o Flutter trata "pa" como LTR.
         if (languageFor(settings.locale).rtl &&
             Directionality.of(context) == TextDirection.ltr) {

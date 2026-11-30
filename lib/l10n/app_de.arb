@@ -129,5 +129,11 @@
   "progressLevelCount": "{solved} von {total}",
   "progressMapTitle": "Karte der Zahlen 1000–9999",
   "progressMapHint": "Jedes Feld ist eine Zahl. Tippe auf eine gelöste, um deine Lösung zu sehen.",
-  "legendNotYet": "Noch nicht"
+  "legendNotYet": "Noch nicht",
+  "appearance": "Darstellung",
+  "palette": "Farbpalette",
+  "presetChalk": "Tafel",
+  "fontHandwritten": "Handschrift",
+  "customColorHint": "Ziehe auf dem Farbrad, um deine Farbe zu wählen. Der Regler darunter bestimmt, wie dunkel sie ist.",
+  "fontSizePreview": "So wird der Text aussehen."
 }

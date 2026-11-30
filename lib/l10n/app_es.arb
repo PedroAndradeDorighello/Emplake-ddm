@@ -129,5 +129,11 @@
   "progressLevelCount": "{solved} de {total}",
   "progressMapTitle": "Mapa de números 1000–9999",
   "progressMapHint": "Cada casilla es un número. Toca uno resuelto para ver tu solución.",
-  "legendNotYet": "Aún no"
+  "legendNotYet": "Aún no",
+  "appearance": "Apariencia",
+  "palette": "Paleta",
+  "presetChalk": "Pizarra",
+  "fontHandwritten": "Manuscrita",
+  "customColorHint": "Arrastra sobre la rueda para elegir tu color. La barra de abajo define qué tan oscuro es.",
+  "fontSizePreview": "Así se verá el texto."
 }

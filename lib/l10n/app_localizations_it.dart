@@ -425,4 +425,23 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get legendNotYet => 'Non ancora';
+
+  @override
+  String get appearance => 'Aspetto';
+
+  @override
+  String get palette => 'Tavolozza';
+
+  @override
+  String get presetChalk => 'Lavagna';
+
+  @override
+  String get fontHandwritten => 'Scritta a mano';
+
+  @override
+  String get customColorHint =>
+      'Trascina sulla ruota per scegliere il tuo colore. La barra sotto ne regola l\'intensità.';
+
+  @override
+  String get fontSizePreview => 'Ecco come apparirà il testo.';
 }

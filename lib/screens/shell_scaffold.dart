@@ -9,6 +9,7 @@ import '../providers/settings_provider.dart';
 import '../providers/tutorial_provider.dart';
 import '../router/app_router.dart';
 import '../services/progress_repository.dart';
+import '../theme/brand.dart';
 import '../theme/screen_scale.dart';
 import '../widgets/help_dialog.dart';
 
@@ -41,7 +42,6 @@ class _ShellScaffoldState extends ConsumerState<ShellScaffold> {
     final l10n = AppLocalizations.of(context);
     final loc = GoRouterState.of(context).uri.toString();
     final index = _indexFor(loc);
-    final scheme = Theme.of(context).colorScheme;
     final prefs = ref.watch(sharedPrefsProvider);
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
@@ -52,12 +52,14 @@ class _ShellScaffoldState extends ConsumerState<ShellScaffold> {
       await ref.read(progressRepositoryProvider).mergeProfile(auth.uid, {'lastRoute': loc});
     });
 
+    final brand = BrandColors.of(context);
+    // Ícones sólidos na cor da moldura (madeira da lousa / capa do caderno).
     Widget item(IconData icon, String label) => Semantics(
           label: label,
           button: true,
           child: Tooltip(
             message: label,
-            child: Icon(icon, color: scheme.onPrimary),
+            child: Icon(icon, color: brand.onFrame, size: 26),
           ),
         );
 
@@ -68,15 +70,15 @@ class _ShellScaffoldState extends ConsumerState<ShellScaffold> {
         index: index,
         height: ScreenScale.of(context).compact ? 52 : 64,
         backgroundColor: Colors.transparent,
-        color: scheme.primary,
-        buttonBackgroundColor: scheme.primary,
+        color: brand.frame,
+        buttonBackgroundColor: brand.frame,
         animationDuration: const Duration(milliseconds: 280),
         items: [
-          item(Icons.sports_esports, l10n.navGame),
-          item(Icons.emoji_events_outlined, l10n.navProgress),
-          item(Icons.help_outline, l10n.navHelp),
-          item(Icons.account_circle_outlined, l10n.navAccount),
-          item(Icons.settings, l10n.navSettings),
+          item(Icons.sports_esports_rounded, l10n.navGame),
+          item(Icons.emoji_events_rounded, l10n.navProgress),
+          item(Icons.help_rounded, l10n.navHelp),
+          item(Icons.account_circle_rounded, l10n.navAccount),
+          item(Icons.settings_rounded, l10n.navSettings),
         ],
         onTap: (i) async {
           if (i != _helpIndex) {

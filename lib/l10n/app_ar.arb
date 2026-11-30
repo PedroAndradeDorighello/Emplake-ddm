@@ -129,5 +129,11 @@
   "progressLevelCount": "{solved} من {total}",
   "progressMapTitle": "خريطة الأرقام 1000–9999",
   "progressMapHint": "كل مربع رقم. اضغط على رقم حللته لرؤية حلّك.",
-  "legendNotYet": "ليس بعد"
+  "legendNotYet": "ليس بعد",
+  "appearance": "المظهر",
+  "palette": "لوحة الألوان",
+  "presetChalk": "السبورة",
+  "fontHandwritten": "خط اليد",
+  "customColorHint": "اسحب على العجلة لاختيار لونك. يحدد الشريط أدناه مدى قتامته.",
+  "fontSizePreview": "هكذا سيبدو النص."
 }

@@ -411,4 +411,22 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get legendNotYet => '未クリア';
+
+  @override
+  String get appearance => '外観';
+
+  @override
+  String get palette => 'パレット';
+
+  @override
+  String get presetChalk => '黒板';
+
+  @override
+  String get fontHandwritten => '手書き';
+
+  @override
+  String get customColorHint => 'ホイールをドラッグして色を選びます。下のバーで暗さを調整できます。';
+
+  @override
+  String get fontSizePreview => 'テキストはこのように表示されます。';
 }

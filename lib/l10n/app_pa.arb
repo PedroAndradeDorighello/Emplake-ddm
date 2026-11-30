@@ -129,5 +129,11 @@
   "progressLevelCount": "{solved} وچوں {total}",
   "progressMapTitle": "نمبراں دا نقشہ 1000–9999",
   "progressMapHint": "ہر خانہ اک نمبر اے۔ اپنا حل ویکھن لئی کسے حل کیتے نمبر تے ٹیپ کرو۔",
-  "legendNotYet": "حالے نہیں"
+  "legendNotYet": "حالے نہیں",
+  "appearance": "دکھاوٹ",
+  "palette": "رنگاں دی پیلٹ",
+  "presetChalk": "تختہ",
+  "fontHandwritten": "ہتھ دی لکھائی",
+  "customColorHint": "اپنا رنگ چنن لئی پہیے اتے کھچو۔ تھلے والی پٹی دسدی اے کہ رنگ کنا گوڑھا ہووے۔",
+  "fontSizePreview": "لکھت انج دسے گی۔"
 }

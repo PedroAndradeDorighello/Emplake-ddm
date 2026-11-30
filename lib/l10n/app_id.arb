@@ -129,5 +129,11 @@
   "progressLevelCount": "{solved} dari {total}",
   "progressMapTitle": "Peta angka 1000–9999",
   "progressMapHint": "Setiap kotak adalah satu angka. Ketuk yang sudah terpecahkan untuk melihat solusimu.",
-  "legendNotYet": "Belum"
+  "legendNotYet": "Belum",
+  "appearance": "Tampilan",
+  "palette": "Palet",
+  "presetChalk": "Papan tulis",
+  "fontHandwritten": "Tulisan tangan",
+  "customColorHint": "Geser di roda untuk memilih warnamu. Bilah di bawah mengatur seberapa gelap warnanya.",
+  "fontSizePreview": "Beginilah tampilan teksnya."
 }

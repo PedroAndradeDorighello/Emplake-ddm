@@ -425,4 +425,23 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get legendNotYet => 'இன்னும் இல்லை';
+
+  @override
+  String get appearance => 'தோற்றம்';
+
+  @override
+  String get palette => 'வண்ணத் தொகுப்பு';
+
+  @override
+  String get presetChalk => 'கரும்பலகை';
+
+  @override
+  String get fontHandwritten => 'கையெழுத்து';
+
+  @override
+  String get customColorHint =>
+      'உங்கள் நிறத்தைத் தேர்ந்தெடுக்க சக்கரத்தில் இழுக்கவும். கீழே உள்ள பட்டை அது எவ்வளவு அடர்த்தியானது என்பதை அமைக்கும்.';
+
+  @override
+  String get fontSizePreview => 'உரை இப்படித் தோன்றும்.';
 }

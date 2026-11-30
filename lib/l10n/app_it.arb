@@ -129,5 +129,11 @@
   "progressLevelCount": "{solved} di {total}",
   "progressMapTitle": "Mappa dei numeri 1000–9999",
   "progressMapHint": "Ogni quadrato è un numero. Toccane uno risolto per vedere la tua soluzione.",
-  "legendNotYet": "Non ancora"
+  "legendNotYet": "Non ancora",
+  "appearance": "Aspetto",
+  "palette": "Tavolozza",
+  "presetChalk": "Lavagna",
+  "fontHandwritten": "Scritta a mano",
+  "customColorHint": "Trascina sulla ruota per scegliere il tuo colore. La barra sotto ne regola l'intensità.",
+  "fontSizePreview": "Ecco come apparirà il testo."
 }

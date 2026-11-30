@@ -407,4 +407,22 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get legendNotYet => '未解出';
+
+  @override
+  String get appearance => '外观';
+
+  @override
+  String get palette => '配色';
+
+  @override
+  String get presetChalk => '黑板';
+
+  @override
+  String get fontHandwritten => '手写体';
+
+  @override
+  String get customColorHint => '在色轮上拖动以选择颜色。下方的滑块用于调整深浅。';
+
+  @override
+  String get fontSizePreview => '文字将会是这个样子。';
 }

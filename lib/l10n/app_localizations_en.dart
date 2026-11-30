@@ -422,4 +422,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get legendNotYet => 'Not yet';
+
+  @override
+  String get appearance => 'Appearance';
+
+  @override
+  String get palette => 'Palette';
+
+  @override
+  String get presetChalk => 'Chalkboard';
+
+  @override
+  String get fontHandwritten => 'Handwritten';
+
+  @override
+  String get customColorHint =>
+      'Drag on the wheel to pick your color. The bar below sets how dark it is.';
+
+  @override
+  String get fontSizePreview => 'This is how the text will look.';
 }

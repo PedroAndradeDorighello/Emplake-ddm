@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../l10n/app_localizations.dart';
 import '../providers/auth_provider.dart';
+import '../theme/brand.dart';
 
 /// Avatar no canto da AppBar que leva à página de Conta.
 class AccountButton extends ConsumerWidget {
@@ -32,22 +33,19 @@ class AccountAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final brand = BrandColors.of(context);
     final photo = session.photoUrl;
     final name = session.displayName ?? session.email ?? '';
+    // Contraste fixo com a moldura: fundo claro e ícone sólido na cor da moldura.
     return CircleAvatar(
       radius: radius,
-      backgroundColor: session.isGuest ? scheme.surfaceContainerHighest : scheme.primaryContainer,
+      backgroundColor: brand.onFrame,
       foregroundImage: photo == null ? null : NetworkImage(photo),
       child: session.isGuest || name.isEmpty
-          ? Icon(Icons.person_outline, size: radius * 1.2, color: scheme.onSurfaceVariant)
+          ? Icon(Icons.person_rounded, size: radius * 1.3, color: brand.frame)
           : Text(
               name.characters.first.toUpperCase(),
-              style: TextStyle(
-                fontSize: radius * 0.9,
-                fontWeight: FontWeight.w700,
-                color: scheme.onPrimaryContainer,
-              ),
+              style: brandHand(size: radius * 1.2, color: brand.frame),
             ),
     );
   }

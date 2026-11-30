@@ -8,6 +8,7 @@ import '../providers/auth_provider.dart';
 import '../providers/game_provider.dart';
 import '../providers/settings_provider.dart';
 import '../providers/tutorial_provider.dart';
+import '../theme/brand.dart';
 import '../widgets/account_button.dart';
 import '../widgets/celebration.dart';
 import '../widgets/coach_marks.dart';
@@ -150,6 +151,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     final notifier = ref.read(gameProvider.notifier);
     final isGuest = ref.watch(authProvider.select((a) => a.isGuest));
     final scheme = Theme.of(context).colorScheme;
+    final brand = BrandColors.of(context);
     final textTheme = Theme.of(context).textTheme;
 
     ref.listen(tutorialRequestProvider, (_, __) => _showTutorial());
@@ -337,18 +339,28 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               )
             : Row(
                 children: [
+                  // Ícones sólidos com cores explícitas: legíveis em lousa e papel.
                   IconButton.outlined(
                     tooltip: l10n.undo,
+                    style: IconButton.styleFrom(
+                      foregroundColor: brand.onTile,
+                      backgroundColor: brand.tile,
+                      side: BorderSide(color: brand.tileEdge, width: 1.5),
+                    ),
                     onPressed: game.canUndo ? notifier.undo : null,
-                    icon: const Icon(Icons.undo),
+                    icon: const Icon(Icons.undo_rounded),
                   ),
                   const SizedBox(width: 4),
-                  IconButton.filledTonal(
+                  IconButton.filled(
                     tooltip: l10n.hint,
+                    style: IconButton.styleFrom(
+                      backgroundColor: brand.chalkYellow,
+                      foregroundColor: brand.inkOn(brand.chalkYellow),
+                    ),
                     onPressed: game.hintLevel < kMaxHints && !game.hintMissing
                         ? notifier.requestHint
                         : null,
-                    icon: const Icon(Icons.lightbulb_outline),
+                    icon: const Icon(Icons.lightbulb_rounded),
                   ),
                   const SizedBox(width: 8),
                   Expanded(

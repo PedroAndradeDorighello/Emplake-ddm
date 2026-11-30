@@ -129,5 +129,11 @@
   "progressLevelCount": "{solved} sa {total}",
   "progressMapTitle": "Mapa ng mga numerong 1000–9999",
   "progressMapHint": "Bawat parisukat ay isang numero. I-tap ang nalutas mo para makita ang solusyon mo.",
-  "legendNotYet": "Hindi pa"
+  "legendNotYet": "Hindi pa",
+  "appearance": "Hitsura",
+  "palette": "Paleta",
+  "presetChalk": "Pisara",
+  "fontHandwritten": "Sulat-kamay",
+  "customColorHint": "I-drag sa gulong para piliin ang iyong kulay. Itinatakda ng bar sa ibaba kung gaano ito kadilim.",
+  "fontSizePreview": "Ganito ang magiging hitsura ng teksto."
 }

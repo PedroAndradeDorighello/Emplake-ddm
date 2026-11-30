@@ -129,5 +129,11 @@
   "progressLevelCount": "{solved} sur {total}",
   "progressMapTitle": "Carte des nombres 1000–9999",
   "progressMapHint": "Chaque case est un nombre. Touchez-en un résolu pour voir votre solution.",
-  "legendNotYet": "Pas encore"
+  "legendNotYet": "Pas encore",
+  "appearance": "Apparence",
+  "palette": "Palette",
+  "presetChalk": "Tableau noir",
+  "fontHandwritten": "Manuscrite",
+  "customColorHint": "Faites glisser sur la roue pour choisir votre couleur. La barre ci-dessous règle son intensité.",
+  "fontSizePreview": "Voici à quoi ressemblera le texte."
 }

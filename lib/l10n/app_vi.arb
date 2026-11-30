@@ -129,5 +129,11 @@
   "progressLevelCount": "{solved}/{total}",
   "progressMapTitle": "Bản đồ các số 1000–9999",
   "progressMapHint": "Mỗi ô là một số. Chạm vào ô đã giải để xem lời giải của bạn.",
-  "legendNotYet": "Chưa giải"
+  "legendNotYet": "Chưa giải",
+  "appearance": "Giao diện",
+  "palette": "Bảng màu",
+  "presetChalk": "Bảng phấn",
+  "fontHandwritten": "Chữ viết tay",
+  "customColorHint": "Kéo trên vòng màu để chọn màu. Thanh bên dưới chỉnh độ đậm nhạt.",
+  "fontSizePreview": "Chữ sẽ trông như thế này."
 }

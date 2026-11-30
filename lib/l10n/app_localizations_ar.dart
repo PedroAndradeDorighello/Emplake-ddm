@@ -420,4 +420,23 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get legendNotYet => 'ليس بعد';
+
+  @override
+  String get appearance => 'المظهر';
+
+  @override
+  String get palette => 'لوحة الألوان';
+
+  @override
+  String get presetChalk => 'السبورة';
+
+  @override
+  String get fontHandwritten => 'خط اليد';
+
+  @override
+  String get customColorHint =>
+      'اسحب على العجلة لاختيار لونك. يحدد الشريط أدناه مدى قتامته.';
+
+  @override
+  String get fontSizePreview => 'هكذا سيبدو النص.';
 }

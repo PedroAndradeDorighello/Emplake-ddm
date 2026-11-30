@@ -424,4 +424,23 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get legendNotYet => 'Noch nicht';
+
+  @override
+  String get appearance => 'Darstellung';
+
+  @override
+  String get palette => 'Farbpalette';
+
+  @override
+  String get presetChalk => 'Tafel';
+
+  @override
+  String get fontHandwritten => 'Handschrift';
+
+  @override
+  String get customColorHint =>
+      'Ziehe auf dem Farbrad, um deine Farbe zu wählen. Der Regler darunter bestimmt, wie dunkel sie ist.';
+
+  @override
+  String get fontSizePreview => 'So wird der Text aussehen.';
 }

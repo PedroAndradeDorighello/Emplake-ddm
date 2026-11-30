@@ -129,5 +129,11 @@
   "progressLevelCount": "{solved} из {total}",
   "progressMapTitle": "Карта чисел 1000–9999",
   "progressMapHint": "Каждая клетка — число. Нажмите на решённое, чтобы увидеть своё решение.",
-  "legendNotYet": "Пока нет"
+  "legendNotYet": "Пока нет",
+  "appearance": "Оформление",
+  "palette": "Палитра",
+  "presetChalk": "Школьная доска",
+  "fontHandwritten": "Рукописный",
+  "customColorHint": "Проведите по кругу, чтобы выбрать цвет. Полоса ниже задаёт его яркость.",
+  "fontSizePreview": "Так будет выглядеть текст."
 }

@@ -129,5 +129,11 @@
   "progressLevelCount": "{solved} / {total}",
   "progressMapTitle": "1000–9999 の数字マップ",
   "progressMapHint": "各マスが 1 つの数字です。クリアしたマスをタップすると答えを見られます。",
-  "legendNotYet": "未クリア"
+  "legendNotYet": "未クリア",
+  "appearance": "外観",
+  "palette": "パレット",
+  "presetChalk": "黒板",
+  "fontHandwritten": "手書き",
+  "customColorHint": "ホイールをドラッグして色を選びます。下のバーで暗さを調整できます。",
+  "fontSizePreview": "テキストはこのように表示されます。"
 }

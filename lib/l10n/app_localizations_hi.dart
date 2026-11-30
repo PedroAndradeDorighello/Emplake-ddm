@@ -421,4 +421,23 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get legendNotYet => 'अभी नहीं';
+
+  @override
+  String get appearance => 'रूप';
+
+  @override
+  String get palette => 'रंग पैलेट';
+
+  @override
+  String get presetChalk => 'चॉकबोर्ड';
+
+  @override
+  String get fontHandwritten => 'हस्तलिखित';
+
+  @override
+  String get customColorHint =>
+      'अपना रंग चुनने के लिए पहिये पर खींचें। नीचे की पट्टी तय करती है कि रंग कितना गहरा होगा।';
+
+  @override
+  String get fontSizePreview => 'टेक्स्ट ऐसा दिखेगा।';
 }

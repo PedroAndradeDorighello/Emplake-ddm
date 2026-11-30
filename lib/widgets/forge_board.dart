@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../models/puzzle_state.dart';
+import '../theme/brand.dart';
+import 'chalk_tile.dart';
 import '../theme/screen_scale.dart';
 
 /// UI única: "Forja de equações" — dígitos em lingotes, encaixes como moldes.
@@ -71,7 +73,6 @@ class _ForgeBoardState extends State<ForgeBoard> {
   @override
   Widget build(BuildContext context) {
     final puzzle = widget.puzzle;
-    final scheme = Theme.of(context).colorScheme;
     return LayoutBuilder(
       builder: (context, constraints) {
         final digitSize = ScreenScale.of(context)
@@ -113,11 +114,7 @@ class _ForgeBoardState extends State<ForgeBoard> {
                     onRemove: (index) => widget.onRemove(SlotId.prefix, index),
                     hint: true,
                   ),
-                  _DigitIngot(
-                    digit: puzzle.digits[0],
-                    size: digitSize,
-                    color: scheme.primary,
-                  ),
+                  ChalkTile(glyph: '${puzzle.digits[0]}', size: digitSize),
                   _SlotChip(
                     height: digitSize * 1.15,
                     slot: SlotId.mid0,
@@ -131,11 +128,7 @@ class _ForgeBoardState extends State<ForgeBoard> {
                         widget.onDrop(SlotId.mid0, drag, index),
                     onRemove: (index) => widget.onRemove(SlotId.mid0, index),
                   ),
-                  _DigitIngot(
-                    digit: puzzle.digits[1],
-                    size: digitSize,
-                    color: scheme.primary,
-                  ),
+                  ChalkTile(glyph: '${puzzle.digits[1]}', size: digitSize),
                   _SlotChip(
                     height: digitSize * 1.15,
                     slot: SlotId.mid1,
@@ -149,11 +142,7 @@ class _ForgeBoardState extends State<ForgeBoard> {
                         widget.onDrop(SlotId.mid1, drag, index),
                     onRemove: (index) => widget.onRemove(SlotId.mid1, index),
                   ),
-                  _DigitIngot(
-                    digit: puzzle.digits[2],
-                    size: digitSize,
-                    color: scheme.primary,
-                  ),
+                  ChalkTile(glyph: '${puzzle.digits[2]}', size: digitSize),
                   _SlotChip(
                     height: digitSize * 1.15,
                     slot: SlotId.mid2,
@@ -167,11 +156,7 @@ class _ForgeBoardState extends State<ForgeBoard> {
                         widget.onDrop(SlotId.mid2, drag, index),
                     onRemove: (index) => widget.onRemove(SlotId.mid2, index),
                   ),
-                  _DigitIngot(
-                    digit: puzzle.digits[3],
-                    size: digitSize,
-                    color: scheme.primary,
-                  ),
+                  ChalkTile(glyph: '${puzzle.digits[3]}', size: digitSize),
                   _SlotChip(
                     height: digitSize * 1.15,
                     slot: SlotId.suffix,
@@ -192,60 +177,6 @@ class _ForgeBoardState extends State<ForgeBoard> {
           ),
         );
       },
-    );
-  }
-}
-
-class _DigitIngot extends StatelessWidget {
-  const _DigitIngot({
-    required this.digit,
-    required this.size,
-    required this.color,
-  });
-
-  final int digit;
-  final double size;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size * 1.15,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            Color.lerp(color, Colors.white, 0.25)!,
-            color,
-            Color.lerp(color, Colors.black, 0.35)!,
-          ],
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: color.withValues(alpha: 0.35),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(4),
-        child: FittedBox(
-          child: Text(
-            '$digit',
-            style: const TextStyle(
-              color: Colors.white,
-              fontWeight: FontWeight.w800,
-              fontSize: 32,
-              shadows: [Shadow(blurRadius: 4, color: Colors.black45)],
-            ),
-          ),
-        ),
-      ),
     );
   }
 }
@@ -513,14 +444,10 @@ class _PlacedToken extends StatelessWidget {
       width: size,
       height: size * 1.15,
       child: FittedBox(
+        // Sinal escrito a giz/caneta, como os dígitos.
         child: Text(
           op,
-          style: TextStyle(
-            fontWeight: FontWeight.w800,
-            fontSize: 32,
-            height: 1,
-            color: Theme.of(context).colorScheme.onSurface,
-          ),
+          style: brandHand(size: 40, color: BrandColors.of(context).chalkWhite),
         ),
       ),
     );
@@ -562,45 +489,51 @@ class OperatorStamps extends StatelessWidget {
     ['⌊', '⌋', '⌈', '⌉'],
   ];
 
-  static (Color, Color) _colors(ColorScheme s, int group) => switch (group) {
-        0 => (s.primary, s.onPrimary),
-        1 => (s.primaryContainer, s.onPrimaryContainer),
-        2 => (s.secondaryContainer, s.onSecondaryContainer),
-        3 => (s.tertiaryContainer, s.onTertiaryContainer),
-        _ => (s.surfaceContainerHighest, s.onSurface),
-      };
+  /// Gizes coloridos por grupo; o = em giz amarelo, o mais visível.
+  static (Color, Color) _colors(BrandColors b, int group) {
+    final bg = switch (group) {
+      0 => b.chalkYellow,
+      1 => b.tile,
+      2 => b.chalkBlue,
+      3 => b.chalkPink,
+      _ => b.chalkGreen,
+    };
+    return (bg, group == 1 ? b.onTile : b.inkOn(bg));
+  }
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final brand = BrandColors.of(context);
     final groups = <Widget>[];
     for (var g = 0; g < _groups.length; g++) {
       final ops = _groups[g].where(operators.contains).toList();
       if (ops.isEmpty) continue;
-      final (bg, fg) = _colors(scheme, g);
-      groups.add(Wrap(
-        spacing: 6,
-        runSpacing: 6,
-        children: [
-          for (final op in ops)
-            Draggable<OpDrag>(
-              maxSimultaneousDrags: enabled ? 1 : 0,
-              data: OpDrag.palette(op),
-              dragAnchorStrategy: pointerDragAnchorStrategy,
-              feedback: _OpFeedback(op: op),
-              childWhenDragging: Opacity(
-                opacity: 0.35,
-                child: _OpFace(op: op, background: bg, foreground: fg),
+      final (bg, fg) = _colors(brand, g);
+      groups.add(
+        Wrap(
+          spacing: 6,
+          runSpacing: 6,
+          children: [
+            for (final op in ops)
+              Draggable<OpDrag>(
+                maxSimultaneousDrags: enabled ? 1 : 0,
+                data: OpDrag.palette(op),
+                dragAnchorStrategy: pointerDragAnchorStrategy,
+                feedback: _OpFeedback(op: op),
+                childWhenDragging: Opacity(
+                  opacity: 0.35,
+                  child: _OpFace(op: op, background: bg, foreground: fg),
+                ),
+                child: _OpFace(
+                  op: op,
+                  background: bg,
+                  foreground: fg,
+                  onTap: enabled ? () => onStamp(op) : null,
+                ),
               ),
-              child: _OpFace(
-                op: op,
-                background: bg,
-                foreground: fg,
-                onTap: enabled ? () => onStamp(op) : null,
-              ),
-            ),
-        ],
-      ));
+          ],
+        ),
+      );
     }
     return Wrap(
       spacing: 16,
@@ -628,8 +561,9 @@ class _OpFace extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: background,
-      elevation: 1,
-      shape: const StadiumBorder(),
+      shape: StadiumBorder(
+        side: BorderSide(color: BrandColors.of(context).tileEdge),
+      ),
       child: InkWell(
         customBorder: const StadiumBorder(),
         onTap: onTap,
@@ -639,10 +573,7 @@ class _OpFace extends StatelessWidget {
             widthFactor: 1,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 14),
-              child: Text(
-                op,
-                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 22, color: foreground),
-              ),
+              child: Text(op, style: brandHand(size: 28, color: foreground)),
             ),
           ),
         ),
@@ -658,21 +589,14 @@ class _OpFeedback extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final brand = BrandColors.of(context);
     return Material(
-      color: scheme.secondaryContainer,
-      borderRadius: BorderRadius.circular(8),
-      elevation: 4,
+      color: brand.chalkYellow,
+      borderRadius: BorderRadius.circular(10),
+      elevation: 6,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        child: Text(
-          op,
-          style: TextStyle(
-            fontWeight: FontWeight.w800,
-            fontSize: 20,
-            color: scheme.onSecondaryContainer,
-          ),
-        ),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+        child: Text(op, style: brandHand(size: 30, color: brand.inkOn(brand.chalkYellow))),
       ),
     );
   }

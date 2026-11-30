@@ -129,5 +129,11 @@
   "progressLevelCount": "{solved} saka {total}",
   "progressMapTitle": "Peta angka 1000–9999",
   "progressMapHint": "Saben kothak iku siji angka. Tutul sing wis rampung kanggo ndeleng solusimu.",
-  "legendNotYet": "Durung"
+  "legendNotYet": "Durung",
+  "appearance": "Tampilan",
+  "palette": "Palet",
+  "presetChalk": "Papan tulis",
+  "fontHandwritten": "Tulisan tangan",
+  "customColorHint": "Geser ing roda kanggo milih wernamu. Bar ing ngisor ngatur sepira petenge.",
+  "fontSizePreview": "Mangkene tampilane tulisan."
 }

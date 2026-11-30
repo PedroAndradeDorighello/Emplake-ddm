@@ -129,5 +129,11 @@
   "progressLevelCount": "{solved} / {total}",
   "progressMapTitle": "संख्याओं का नक्शा 1000–9999",
   "progressMapHint": "हर खाना एक संख्या है। अपना हल देखने के लिए हल की गई किसी संख्या पर टैप करें।",
-  "legendNotYet": "अभी नहीं"
+  "legendNotYet": "अभी नहीं",
+  "appearance": "रूप",
+  "palette": "रंग पैलेट",
+  "presetChalk": "चॉकबोर्ड",
+  "fontHandwritten": "हस्तलिखित",
+  "customColorHint": "अपना रंग चुनने के लिए पहिये पर खींचें। नीचे की पट्टी तय करती है कि रंग कितना गहरा होगा।",
+  "fontSizePreview": "टेक्स्ट ऐसा दिखेगा।"
 }

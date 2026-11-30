@@ -424,4 +424,23 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get legendNotYet => 'Hindi pa';
+
+  @override
+  String get appearance => 'Hitsura';
+
+  @override
+  String get palette => 'Paleta';
+
+  @override
+  String get presetChalk => 'Pisara';
+
+  @override
+  String get fontHandwritten => 'Sulat-kamay';
+
+  @override
+  String get customColorHint =>
+      'I-drag sa gulong para piliin ang iyong kulay. Itinatakda ng bar sa ibaba kung gaano ito kadilim.';
+
+  @override
+  String get fontSizePreview => 'Ganito ang magiging hitsura ng teksto.';
 }

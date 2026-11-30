@@ -919,6 +919,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not yet'**
   String get legendNotYet;
+
+  /// No description provided for @appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get appearance;
+
+  /// No description provided for @palette.
+  ///
+  /// In en, this message translates to:
+  /// **'Palette'**
+  String get palette;
+
+  /// No description provided for @presetChalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Chalkboard'**
+  String get presetChalk;
+
+  /// No description provided for @fontHandwritten.
+  ///
+  /// In en, this message translates to:
+  /// **'Handwritten'**
+  String get fontHandwritten;
+
+  /// No description provided for @customColorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag on the wheel to pick your color. The bar below sets how dark it is.'**
+  String get customColorHint;
+
+  /// No description provided for @fontSizePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'This is how the text will look.'**
+  String get fontSizePreview;
 }
 
 class _AppLocalizationsDelegate

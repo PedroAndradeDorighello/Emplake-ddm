@@ -129,5 +129,11 @@
   "progressLevelCount": "{solved}/{total}",
   "progressMapTitle": "1000–9999 sayı haritası",
   "progressMapHint": "Her kare bir sayıdır. Çözümünü görmek için çözdüğün birine dokun.",
-  "legendNotYet": "Henüz değil"
+  "legendNotYet": "Henüz değil",
+  "appearance": "Görünüm",
+  "palette": "Palet",
+  "presetChalk": "Kara tahta",
+  "fontHandwritten": "El yazısı",
+  "customColorHint": "Rengini seçmek için çarkta sürükle. Alttaki çubuk ne kadar koyu olacağını belirler.",
+  "fontSizePreview": "Metin böyle görünecek."
 }

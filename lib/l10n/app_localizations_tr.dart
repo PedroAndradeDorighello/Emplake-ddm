@@ -420,4 +420,23 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get legendNotYet => 'Henüz değil';
+
+  @override
+  String get appearance => 'Görünüm';
+
+  @override
+  String get palette => 'Palet';
+
+  @override
+  String get presetChalk => 'Kara tahta';
+
+  @override
+  String get fontHandwritten => 'El yazısı';
+
+  @override
+  String get customColorHint =>
+      'Rengini seçmek için çarkta sürükle. Alttaki çubuk ne kadar koyu olacağını belirler.';
+
+  @override
+  String get fontSizePreview => 'Metin böyle görünecek.';
 }

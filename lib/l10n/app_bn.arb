@@ -129,5 +129,11 @@
   "progressLevelCount": "{solved} / {total}",
   "progressMapTitle": "সংখ্যার মানচিত্র 1000–9999",
   "progressMapHint": "প্রতিটি ঘর একটি সংখ্যা। আপনার সমাধান দেখতে সমাধান করা কোনোটিতে ট্যাপ করুন।",
-  "legendNotYet": "এখনো নয়"
+  "legendNotYet": "এখনো নয়",
+  "appearance": "চেহারা",
+  "palette": "রঙের প্যালেট",
+  "presetChalk": "চকবোর্ড",
+  "fontHandwritten": "হাতের লেখা",
+  "customColorHint": "রঙ বেছে নিতে চাকার উপর টানুন। নিচের বারটি ঠিক করে রঙটি কতটা গাঢ় হবে।",
+  "fontSizePreview": "লেখাটি এমন দেখাবে।"
 }

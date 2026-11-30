@@ -422,4 +422,23 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get legendNotYet => 'Jeszcze nie';
+
+  @override
+  String get appearance => 'Wygląd';
+
+  @override
+  String get palette => 'Paleta';
+
+  @override
+  String get presetChalk => 'Tablica';
+
+  @override
+  String get fontHandwritten => 'Odręczna';
+
+  @override
+  String get customColorHint =>
+      'Przeciągnij po kole, aby wybrać kolor. Pasek poniżej ustala, jak ciemny jest.';
+
+  @override
+  String get fontSizePreview => 'Tak będzie wyglądał tekst.';
 }

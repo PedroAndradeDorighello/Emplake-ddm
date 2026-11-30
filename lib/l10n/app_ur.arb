@@ -129,5 +129,11 @@
   "progressLevelCount": "{solved} از {total}",
   "progressMapTitle": "نمبروں کا نقشہ 1000–9999",
   "progressMapHint": "ہر خانہ ایک نمبر ہے۔ اپنا حل دیکھنے کے لیے کسی حل شدہ نمبر پر ٹیپ کریں۔",
-  "legendNotYet": "ابھی نہیں"
+  "legendNotYet": "ابھی نہیں",
+  "appearance": "ظاہری شکل",
+  "palette": "رنگوں کی پیلیٹ",
+  "presetChalk": "تختہ سیاہ",
+  "fontHandwritten": "ہاتھ کی لکھائی",
+  "customColorHint": "اپنا رنگ چننے کے لیے پہیے پر کھینچیں۔ نیچے والی پٹی طے کرتی ہے کہ رنگ کتنا گہرا ہو۔",
+  "fontSizePreview": "متن ایسا دکھائی دے گا۔"
 }

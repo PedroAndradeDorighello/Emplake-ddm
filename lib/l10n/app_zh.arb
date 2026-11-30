@@ -129,5 +129,11 @@
   "progressLevelCount": "{solved}/{total}",
   "progressMapTitle": "数字 1000–9999 地图",
   "progressMapHint": "每个方块代表一个数字。点击已解出的方块查看你的答案。",
-  "legendNotYet": "未解出"
+  "legendNotYet": "未解出",
+  "appearance": "外观",
+  "palette": "配色",
+  "presetChalk": "黑板",
+  "fontHandwritten": "手写体",
+  "customColorHint": "在色轮上拖动以选择颜色。下方的滑块用于调整深浅。",
+  "fontSizePreview": "文字将会是这个样子。"
 }

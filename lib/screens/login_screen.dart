@@ -66,10 +66,11 @@ class LoginScreen extends ConsumerWidget {
               gradient: LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
+                // Véu leve: deixa a lousa/papel da identidade aparecer por baixo.
                 colors: [
-                  scheme.primary.withValues(alpha: 0.18),
-                  scheme.surface,
-                  scheme.tertiary.withValues(alpha: 0.12),
+                  scheme.primary.withValues(alpha: 0.10),
+                  Colors.transparent,
+                  scheme.tertiary.withValues(alpha: 0.08),
                 ],
               ),
             ),

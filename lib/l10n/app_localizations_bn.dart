@@ -421,4 +421,23 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get legendNotYet => 'এখনো নয়';
+
+  @override
+  String get appearance => 'চেহারা';
+
+  @override
+  String get palette => 'রঙের প্যালেট';
+
+  @override
+  String get presetChalk => 'চকবোর্ড';
+
+  @override
+  String get fontHandwritten => 'হাতের লেখা';
+
+  @override
+  String get customColorHint =>
+      'রঙ বেছে নিতে চাকার উপর টানুন। নিচের বারটি ঠিক করে রঙটি কতটা গাঢ় হবে।';
+
+  @override
+  String get fontSizePreview => 'লেখাটি এমন দেখাবে।';
 }

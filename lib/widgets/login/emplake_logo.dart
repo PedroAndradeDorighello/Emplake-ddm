@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../theme/brand.dart';
+import '../chalk_tile.dart';
 
 /// Marca do Emplake: uma pequena equação em "fichas" (3 + 4 = 7), montada só
 /// com widgets, que entra com um leve escalonamento.
@@ -57,7 +59,7 @@ class _EmplakeLogoState extends State<EmplakeLogo>
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final brand = BrandColors.of(context);
     final n = _parts.length;
     return Directionality(
       textDirection: TextDirection.ltr,
@@ -71,21 +73,19 @@ class _EmplakeLogoState extends State<EmplakeLogo>
               _Staggered(
                 animation: _steps[i],
                 child: _isDigit(_parts[i])
-                    ? _DigitTile(
-                        glyph: _parts[i],
-                        size: widget.tileSize,
-                        // O resultado ganha a cor de destaque.
-                        background: i == n - 1
-                            ? scheme.tertiaryContainer
-                            : scheme.primaryContainer,
-                        foreground: i == n - 1
-                            ? scheme.onTertiaryContainer
-                            : scheme.onPrimaryContainer,
+                    // Mesmas peças de giz do tabuleiro; o resultado em giz amarelo.
+                    ? Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 2),
+                        child: ChalkTile(
+                          glyph: _parts[i],
+                          size: widget.tileSize * 0.87,
+                          accent: i == n - 1,
+                        ),
                       )
                     : _OperatorGlyph(
                         glyph: _parts[i],
                         size: widget.tileSize,
-                        color: scheme.primary,
+                        color: brand.chalkWhite,
                       ),
               ),
           ],
@@ -116,49 +116,6 @@ class _Staggered extends AnimatedWidget {
   }
 }
 
-class _DigitTile extends StatelessWidget {
-  const _DigitTile({
-    required this.glyph,
-    required this.size,
-    required this.background,
-    required this.foreground,
-  });
-
-  final String glyph;
-  final double size;
-  final Color background;
-  final Color foreground;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: background,
-        borderRadius: BorderRadius.circular(size * 0.28),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.12),
-            blurRadius: 6,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Text(
-        glyph,
-        style: TextStyle(
-          fontSize: size * 0.55,
-          fontWeight: FontWeight.w900,
-          color: foreground,
-          height: 1,
-        ),
-      ),
-    );
-  }
-}
-
 class _OperatorGlyph extends StatelessWidget {
   const _OperatorGlyph({
     required this.glyph,
@@ -178,12 +135,7 @@ class _OperatorGlyph extends StatelessWidget {
       child: Center(
         child: Text(
           glyph,
-          style: TextStyle(
-            fontSize: size * 0.5,
-            fontWeight: FontWeight.w800,
-            color: color,
-            height: 1,
-          ),
+          style: brandHand(size: size * 0.62, color: color),
         ),
       ),
     );

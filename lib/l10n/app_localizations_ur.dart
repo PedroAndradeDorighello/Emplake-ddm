@@ -421,4 +421,23 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get legendNotYet => 'ابھی نہیں';
+
+  @override
+  String get appearance => 'ظاہری شکل';
+
+  @override
+  String get palette => 'رنگوں کی پیلیٹ';
+
+  @override
+  String get presetChalk => 'تختہ سیاہ';
+
+  @override
+  String get fontHandwritten => 'ہاتھ کی لکھائی';
+
+  @override
+  String get customColorHint =>
+      'اپنا رنگ چننے کے لیے پہیے پر کھینچیں۔ نیچے والی پٹی طے کرتی ہے کہ رنگ کتنا گہرا ہو۔';
+
+  @override
+  String get fontSizePreview => 'متن ایسا دکھائی دے گا۔';
 }

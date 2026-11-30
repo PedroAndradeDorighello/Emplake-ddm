@@ -423,4 +423,23 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get legendNotYet => 'Пока нет';
+
+  @override
+  String get appearance => 'Оформление';
+
+  @override
+  String get palette => 'Палитра';
+
+  @override
+  String get presetChalk => 'Школьная доска';
+
+  @override
+  String get fontHandwritten => 'Рукописный';
+
+  @override
+  String get customColorHint =>
+      'Проведите по кругу, чтобы выбрать цвет. Полоса ниже задаёт его яркость.';
+
+  @override
+  String get fontSizePreview => 'Так будет выглядеть текст.';
 }

@@ -424,4 +424,23 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get legendNotYet => 'ഇതുവരെ ഇല്ല';
+
+  @override
+  String get appearance => 'രൂപം';
+
+  @override
+  String get palette => 'നിറക്കൂട്ട്';
+
+  @override
+  String get presetChalk => 'ചോക്ക്ബോർഡ്';
+
+  @override
+  String get fontHandwritten => 'കൈയെഴുത്ത്';
+
+  @override
+  String get customColorHint =>
+      'നിറം തിരഞ്ഞെടുക്കാൻ ചക്രത്തിൽ വലിക്കുക. താഴെയുള്ള ബാർ അത് എത്ര ഇരുണ്ടതാണെന്ന് നിശ്ചയിക്കുന്നു.';
+
+  @override
+  String get fontSizePreview => 'ടെക്സ്റ്റ് ഇങ്ങനെയായിരിക്കും കാണുക.';
 }

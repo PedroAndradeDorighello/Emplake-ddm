@@ -5,8 +5,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../services/progress_repository.dart';
 import 'auth_provider.dart';
 
-enum AppFontFamily { roboto, garamond, helvetica, mono }
+/// Novos valores sempre no fim: o índice é gravado no SharedPreferences.
+enum AppFontFamily { roboto, garamond, helvetica, mono, handwritten }
 
+/// `systemSeed` é a paleta padrão "Lousa" (identidade do app). O nome fica
+/// por compatibilidade com o que já está gravado.
 enum ThemePreset { systemSeed, ocean, ember, forest, slate, custom }
 
 class SettingsState {

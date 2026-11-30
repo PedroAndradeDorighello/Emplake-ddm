@@ -423,4 +423,23 @@ class AppLocalizationsJv extends AppLocalizations {
 
   @override
   String get legendNotYet => 'Durung';
+
+  @override
+  String get appearance => 'Tampilan';
+
+  @override
+  String get palette => 'Palet';
+
+  @override
+  String get presetChalk => 'Papan tulis';
+
+  @override
+  String get fontHandwritten => 'Tulisan tangan';
+
+  @override
+  String get customColorHint =>
+      'Geser ing roda kanggo milih wernamu. Bar ing ngisor ngatur sepira petenge.';
+
+  @override
+  String get fontSizePreview => 'Mangkene tampilane tulisan.';
 }
