@@ -10,14 +10,16 @@ import '../l10n/app_localizations.dart';
 import '../providers/auth_provider.dart';
 import '../providers/settings_provider.dart';
 import '../widgets/language_picker.dart';
+import '../widgets/login/emplake_logo.dart';
+import '../widgets/login/math_symbol_background.dart';
 
 const _googleWebClientId =
     '726124199747-g6glgjqjhskv6ch1ht8saec4pi0a99ip.apps.googleusercontent.com';
 
 List<AuthProvider> emplakeAuthProviders() => [
-      EmailAuthProvider(),
-      GoogleProvider(clientId: _googleWebClientId),
-    ];
+  EmailAuthProvider(),
+  GoogleProvider(clientId: _googleWebClientId),
+];
 
 class LoginScreen extends ConsumerWidget {
   const LoginScreen({super.key});
@@ -33,63 +35,82 @@ class LoginScreen extends ConsumerWidget {
     final scheme = Theme.of(context).colorScheme;
     final wide = MediaQuery.sizeOf(context).width >= 720;
 
-    return Scaffold(
-      body: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              scheme.primary.withValues(alpha: 0.18),
-              scheme.surface,
-              scheme.tertiary.withValues(alpha: 0.12),
-            ],
-          ),
+    void onGuest() {
+      ref.read(authProvider.notifier).continueAsGuest();
+      _goPlay(context);
+    }
+
+    final authCard = Card(
+      margin: EdgeInsets.zero,
+      elevation: 2,
+      clipBehavior: Clip.antiAlias,
+      color: scheme.surfaceContainerLow,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+      child: Padding(
+        padding: EdgeInsets.all(wide ? 24 : 18),
+        child: _AuthPane(
+          settings: settings,
+          firebaseReady: firebaseReady,
+          onGuest: onGuest,
+          onSignedIn: () => _goPlay(context),
         ),
-        child: SafeArea(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: wide ? 880 : 440),
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: wide
-                    ? Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Expanded(child: _BrandPane()),
-                          const SizedBox(width: 24),
-                          Expanded(
-                            child: _AuthPane(
-                              settings: settings,
-                              firebaseReady: firebaseReady,
-                              onGuest: () {
-                                ref.read(authProvider.notifier).continueAsGuest();
-                                _goPlay(context);
-                              },
-                              onSignedIn: () => _goPlay(context),
-                            ),
-                          ),
-                        ],
-                      )
-                    : ListView(
-                        children: [
-                          const _BrandPane(),
-                          const SizedBox(height: 24),
-                          _AuthPane(
-                            settings: settings,
-                            firebaseReady: firebaseReady,
-                            onGuest: () {
-                              ref.read(authProvider.notifier).continueAsGuest();
-                              _goPlay(context);
-                            },
-                            onSignedIn: () => _goPlay(context),
-                          ),
-                        ],
-                      ),
+      ),
+    );
+
+    return Scaffold(
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  scheme.primary.withValues(alpha: 0.18),
+                  scheme.surface,
+                  scheme.tertiary.withValues(alpha: 0.12),
+                ],
               ),
             ),
           ),
-        ),
+          const MathSymbolBackground(),
+          SafeArea(
+            child: wide
+                ? Center(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.all(32),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 920),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            const Expanded(child: _BrandPane()),
+                            const SizedBox(width: 40),
+                            Expanded(child: authCard),
+                          ],
+                        ),
+                      ),
+                    ),
+                  )
+                : Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 460),
+                      child: ListView(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 24,
+                        ),
+                        children: [
+                          const _BrandPane(),
+                          const SizedBox(height: 24),
+                          authCard,
+                        ],
+                      ),
+                    ),
+                  ),
+          ),
+        ],
       ),
     );
   }
@@ -102,26 +123,33 @@ class _BrandPane extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final scheme = Theme.of(context).colorScheme;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          l10n.appTitle,
-          style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                fontWeight: FontWeight.w900,
-                color: scheme.primary,
-              ),
-        ),
-        const SizedBox(height: 8),
-        Text(l10n.loginSubtitle),
-        const SizedBox(height: 24),
-        Text(
-          kTeamDisplay,
-          style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
-        ),
-      ],
+    final textTheme = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsetsDirectional.symmetric(horizontal: 4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const EmplakeLogo(),
+          const SizedBox(height: 16),
+          Text(
+            l10n.appTitle,
+            style: textTheme.displaySmall?.copyWith(
+              fontWeight: FontWeight.w900,
+              color: scheme.primary,
+              letterSpacing: -0.5,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            l10n.loginSubtitle,
+            style: textTheme.bodyLarge?.copyWith(
+              color: scheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: 24),
+          const TeamCard(names: kTeamDisplay),
+        ],
+      ),
     );
   }
 }
@@ -180,7 +208,9 @@ class _AuthPane extends ConsumerWidget {
           FirebaseUIActions(
             actions: [
               AuthStateChangeAction<SignedIn>((context, state) => onSignedIn()),
-              AuthStateChangeAction<UserCreated>((context, state) => onSignedIn()),
+              AuthStateChangeAction<UserCreated>(
+                (context, state) => onSignedIn(),
+              ),
             ],
             child: LoginView(
               action: AuthAction.signIn,

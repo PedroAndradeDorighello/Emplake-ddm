@@ -230,7 +230,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'Você recebe quatro dígitos nesta ordem. Coloque sinais nos espaços antes do primeiro, entre eles e depois do último, até os dois lados do = ficarem iguais.\n\n• Toque num espaço para selecioná-lo (ele fica destacado) e depois toque num sinal para colocá-lo ali. Ou arraste o sinal direto para o espaço.\n• A expressão começa sem sinais. O = não vem no meio: coloque-o onde a igualdade fizer sentido.\n• Um espaço vazio junta os dígitos. 3 e 4 lado a lado formam 34.\n• Para remover um sinal, arraste-o para fora da expressão. Desfazer volta a última alteração.\n• Fácil traz raiz quadrada, raiz cúbica, fatorial, potência, módulo, chão e teto. Só nesse nível a divisão pode não ser inteira.\n• Intermediário tira chão e teto. Avançado fica com raiz quadrada, fatorial e módulo. Difícil fica com +, −, ×, ÷, parênteses e módulo.\n• Pular troca o número. Os que você já resolveu não aparecem de novo.\n• Dá para jogar sem conta. Entre pela aba Conta para salvar o progresso na nuvem.';
+      'Você recebe quatro dígitos nesta ordem. Coloque sinais nos espaços antes do primeiro, entre eles e depois do último, até os dois lados do = ficarem iguais.\n\n• Toque num espaço para selecioná-lo (ele fica destacado) e depois toque num sinal para colocá-lo ali. Ou arraste o sinal direto para o espaço.\n• A expressão começa sem sinais. O = não vem no meio: coloque-o onde a igualdade fizer sentido.\n• Um espaço vazio junta os dígitos. 3 e 4 lado a lado formam 34.\n• Para remover um sinal, arraste-o para fora da expressão. Desfazer volta a última alteração.\n• Fácil traz raiz quadrada, raiz cúbica, fatorial, potência, módulo, chão e teto. Só nesse nível a divisão pode não ser inteira.\n• Intermediário tira chão e teto. Avançado fica com raiz quadrada, fatorial e módulo. Difícil fica com +, −, ×, ÷, parênteses e módulo.\n• Pular troca o número. Os que você já resolveu não aparecem de novo.\n• Dá para jogar sem conta. Entre pela aba Conta para salvar o progresso na nuvem.\n• Travou? A lâmpada dá até 3 dicas; cada uma custa 1 ponto naquele número.\n• No computador você pode digitar os sinais, usar ← → para escolher o espaço, Backspace para apagar, Ctrl+Z para desfazer e Enter para verificar.';
 
   @override
   String get operatorsForLevel => 'Operadores deste nível';
@@ -323,4 +323,103 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get loginOptional =>
       'Entrar é opcional. Crie uma conta para guardar seu progresso na nuvem.';
+
+  @override
+  String notEqualValues(String left, String right) {
+    return 'Ainda não é igual: o lado esquerdo dá $left e o direito dá $right.';
+  }
+
+  @override
+  String get errorDivByZero => 'Não é permitido dividir por zero.';
+
+  @override
+  String get errorNegativeRoot => 'Há uma raiz quadrada de número negativo.';
+
+  @override
+  String get errorFactorial =>
+      'O fatorial (!) só vale para números inteiros de 0 a 20.';
+
+  @override
+  String get errorUnbalanced =>
+      'Confira os parênteses e as barras |: todo que abre precisa fechar.';
+
+  @override
+  String get errorMissingNumber => 'Falta um número ao lado de algum sinal.';
+
+  @override
+  String get hint => 'Dica';
+
+  @override
+  String hintTitle(int level, int total) {
+    return 'Dica $level de $total';
+  }
+
+  @override
+  String get moreHint => 'Mais uma dica';
+
+  @override
+  String get hintCostNote => 'Cada dica custa 1 ponto neste número.';
+
+  @override
+  String get hintNoMore =>
+      'Esta é a solução completa. Monte-a e toque em Verificar.';
+
+  @override
+  String get hintUnavailable => 'Não há dica para este número.';
+
+  @override
+  String pointsGained(int points) {
+    return '+$points pontos';
+  }
+
+  @override
+  String get tutorialStep1Title => 'Seus quatro dígitos';
+
+  @override
+  String get tutorialStep1Body =>
+      'Os dígitos ficam sempre nesta ordem. Você só coloca sinais nos espaços entre eles.';
+
+  @override
+  String get tutorialStep2Title => 'Escolha um espaço e um sinal';
+
+  @override
+  String get tutorialStep2Body =>
+      'Toque num espaço (ele acende) e toque num sinal abaixo. Você também pode arrastar o sinal direto para o espaço.';
+
+  @override
+  String get tutorialStep3Title => 'Deixe a equação verdadeira';
+
+  @override
+  String get tutorialStep3Body =>
+      'Coloque um = de modo que os dois lados tenham o mesmo valor e toque em Verificar. Travou? Peça uma dica ou pule.';
+
+  @override
+  String get tutorialNext => 'Próximo';
+
+  @override
+  String get tutorialDone => 'Vamos jogar!';
+
+  @override
+  String get tutorialSkip => 'Pular tutorial';
+
+  @override
+  String get showTutorial => 'Ver tutorial';
+
+  @override
+  String get progressByLevel => 'Resolvidos por nível';
+
+  @override
+  String progressLevelCount(int solved, int total) {
+    return '$solved de $total';
+  }
+
+  @override
+  String get progressMapTitle => 'Mapa dos números 1000–9999';
+
+  @override
+  String get progressMapHint =>
+      'Cada quadrado é um número. Toque num que você resolveu para ver a sua solução.';
+
+  @override
+  String get legendNotYet => 'Ainda não';
 }

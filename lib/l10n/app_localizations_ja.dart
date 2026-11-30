@@ -228,7 +228,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get helpBody =>
-      '4つの数字がこの順番で出されます。最初の数字の前、数字の間、最後の数字の後のすき間に記号を置いて、= の両辺を等しくしましょう。\n\n• すき間をタップして選び（ハイライトされます）、記号をタップするとそこに置けます。記号を直接すき間にドラッグしてもかまいません。\n• 式は空の状態から始まります。= は真ん中に固定されていません。等式が成り立つ位置に置きましょう。\n• 空いたすき間は数字をつなげます。3 と 4 が並ぶと 34 になります。\n• 記号を消すには、式の外へドラッグします。「元に戻す」で直前の変更を取り消せます。\n• 初級では平方根、立方根、階乗、べき乗、絶対値、床関数、天井関数が使えます。割り切れない割り算もこのレベルでのみ使えます。\n• 中級では床関数と天井関数がなくなります。上級では平方根、階乗、絶対値が残ります。難関では +、−、×、÷、かっこ、絶対値のみです。\n• スキップすると数字が変わります。解いた数字は再び出ません。\n• アカウントなしでも遊べます。「アカウント」タブでログインすると、進捗をクラウドに保存できます。';
+      '4つの数字がこの順番で出されます。最初の数字の前、数字の間、最後の数字の後のすき間に記号を置いて、= の両辺を等しくしましょう。\n\n• すき間をタップして選び（ハイライトされます）、記号をタップするとそこに置けます。記号を直接すき間にドラッグしてもかまいません。\n• 式は空の状態から始まります。= は真ん中に固定されていません。等式が成り立つ位置に置きましょう。\n• 空いたすき間は数字をつなげます。3 と 4 が並ぶと 34 になります。\n• 記号を消すには、式の外へドラッグします。「元に戻す」で直前の変更を取り消せます。\n• 初級では平方根、立方根、階乗、べき乗、絶対値、床関数、天井関数が使えます。割り切れない割り算もこのレベルでのみ使えます。\n• 中級では床関数と天井関数がなくなります。上級では平方根、階乗、絶対値が残ります。難関では +、−、×、÷、かっこ、絶対値のみです。\n• スキップすると数字が変わります。解いた数字は再び出ません。\n• アカウントなしでも遊べます。「アカウント」タブでログインすると、進捗をクラウドに保存できます。\n• 行き詰まったら、電球で最大 3 つのヒントが見られます。ヒント 1 つごとに、その数字で 1 ポイント減ります。\n• パソコンでは記号を直接入力でき、← → ですき間を選び、Backspace で消去、Ctrl+Z で元に戻す、Enter で判定できます。';
 
   @override
   String get operatorsForLevel => 'このレベルの演算子';
@@ -317,4 +317,98 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get loginOptional => 'ログインは任意です。アカウントを作成すると、進捗をクラウドに保存できます。';
+
+  @override
+  String notEqualValues(String left, String right) {
+    return 'まだ等しくありません：左辺は $left、右辺は $right です。';
+  }
+
+  @override
+  String get errorDivByZero => '0 で割ることはできません。';
+
+  @override
+  String get errorNegativeRoot => '負の数の平方根があります。';
+
+  @override
+  String get errorFactorial => '階乗（!）は 0 から 20 までの整数にしか使えません。';
+
+  @override
+  String get errorUnbalanced => 'かっこと | を確認してください。開いたものは必ず閉じる必要があります。';
+
+  @override
+  String get errorMissingNumber => '隣に数字がない記号があります。';
+
+  @override
+  String get hint => 'ヒント';
+
+  @override
+  String hintTitle(int level, int total) {
+    return 'ヒント $level/$total';
+  }
+
+  @override
+  String get moreHint => '次のヒント';
+
+  @override
+  String get hintCostNote => 'ヒント 1 つごとに、この数字で 1 ポイント減ります。';
+
+  @override
+  String get hintNoMore => 'これが完全な答えです。式を組み立てて「判定」をタップしましょう。';
+
+  @override
+  String get hintUnavailable => 'この数字にはヒントがありません。';
+
+  @override
+  String pointsGained(int points) {
+    return '+$points ポイント';
+  }
+
+  @override
+  String get tutorialStep1Title => '4つの数字';
+
+  @override
+  String get tutorialStep1Body => '数字の順番は常に変わりません。数字の間のすき間に記号を置くだけです。';
+
+  @override
+  String get tutorialStep2Title => 'すき間を選んで、記号を選ぶ';
+
+  @override
+  String get tutorialStep2Body =>
+      'すき間をタップし（ハイライトされます）、下の記号をタップします。記号を直接すき間にドラッグすることもできます。';
+
+  @override
+  String get tutorialStep3Title => '等式を成り立たせよう';
+
+  @override
+  String get tutorialStep3Body =>
+      '= を 1 つ置いて両辺を同じ値にし、「判定」をタップします。行き詰まったらヒントかスキップを使いましょう。';
+
+  @override
+  String get tutorialNext => '次へ';
+
+  @override
+  String get tutorialDone => 'さあ、遊ぼう！';
+
+  @override
+  String get tutorialSkip => 'チュートリアルをスキップ';
+
+  @override
+  String get showTutorial => 'チュートリアルを表示';
+
+  @override
+  String get progressByLevel => 'レベル別クリア数';
+
+  @override
+  String progressLevelCount(int solved, int total) {
+    return '$solved / $total';
+  }
+
+  @override
+  String get progressMapTitle => '1000–9999 の数字マップ';
+
+  @override
+  String get progressMapHint => '各マスが 1 つの数字です。クリアしたマスをタップすると答えを見られます。';
+
+  @override
+  String get legendNotYet => '未クリア';
 }

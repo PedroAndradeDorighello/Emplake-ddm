@@ -231,7 +231,7 @@ class AppLocalizationsJv extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'Sampeyan entuk papat angka kanthi urutan iki. Pasang tandha ing celah sadurunge angka kapisan, ing antarane, lan sawise angka pungkasan, nganti loro sisih = padha.\n\n• Tutul celah kanggo milih (celah bakal murub), banjur tutul tandha kanggo masang ing kono. Utawa seret tandha langsung menyang celah.\n• Ekspresi diwiwiti kosong. = ora dipasang ing tengah: pasang ing panggonan sing ndadekake persamaane cocog.\n• Celah kosong nggabungake angka. 3 lan 4 jejer dadi 34.\n• Kanggo mbusak tandha, seret metu saka ekspresi. Wurungake mbalekake owahan pungkasan.\n• Gampang nambahi oyot kuadrat, oyot kubik, faktorial, pangkat, nilai mutlak, bunderan mudhun, lan bunderan munggah. Mung tingkat iki sing ngidini pambagian ora bunder.\n• Madya ngilangi bunderan mudhun lan munggah. Lanjut nyisakake oyot kuadrat, faktorial, lan nilai mutlak. Angel nyisakake +, −, ×, ÷, kurung, lan nilai mutlak.\n• Liwati ngganti angkane. Angka sing wis rampung ora metu maneh.\n• Sampeyan bisa dolanan tanpa akun. Mlebu ing tab Akun kanggo nyimpen kemajuan ing cloud.';
+      'Sampeyan entuk papat angka kanthi urutan iki. Pasang tandha ing celah sadurunge angka kapisan, ing antarane, lan sawise angka pungkasan, nganti loro sisih = padha.\n\n• Tutul celah kanggo milih (celah bakal murub), banjur tutul tandha kanggo masang ing kono. Utawa seret tandha langsung menyang celah.\n• Ekspresi diwiwiti kosong. = ora dipasang ing tengah: pasang ing panggonan sing ndadekake persamaane cocog.\n• Celah kosong nggabungake angka. 3 lan 4 jejer dadi 34.\n• Kanggo mbusak tandha, seret metu saka ekspresi. Wurungake mbalekake owahan pungkasan.\n• Gampang nambahi oyot kuadrat, oyot kubik, faktorial, pangkat, nilai mutlak, bunderan mudhun, lan bunderan munggah. Mung tingkat iki sing ngidini pambagian ora bunder.\n• Madya ngilangi bunderan mudhun lan munggah. Lanjut nyisakake oyot kuadrat, faktorial, lan nilai mutlak. Angel nyisakake +, −, ×, ÷, kurung, lan nilai mutlak.\n• Liwati ngganti angkane. Angka sing wis rampung ora metu maneh.\n• Sampeyan bisa dolanan tanpa akun. Mlebu ing tab Akun kanggo nyimpen kemajuan ing cloud.\n• Mentok? Bohlam menehi nganti 3 pitunjuk; saben pitunjuk nyuda 1 poin kanggo angka kuwi.\n• Ing komputer sampeyan bisa ngetik tandha, nganggo ← → kanggo milih celah, Backspace kanggo mbusak, Ctrl+Z kanggo wurungake, lan Enter kanggo priksa.';
 
   @override
   String get operatorsForLevel => 'Operator tingkat iki';
@@ -324,4 +324,103 @@ class AppLocalizationsJv extends AppLocalizations {
   @override
   String get loginOptional =>
       'Mlebu iku ora wajib. Gawe akun kanggo nyimpen kemajuanmu ing cloud.';
+
+  @override
+  String notEqualValues(String left, String right) {
+    return 'Durung padha: sisih kiwa $left lan sisih tengen $right.';
+  }
+
+  @override
+  String get errorDivByZero => 'Ora entuk dibagi nol.';
+
+  @override
+  String get errorNegativeRoot => 'Ana oyot kuadrat saka angka negatif.';
+
+  @override
+  String get errorFactorial =>
+      'Faktorial (!) mung kanggo angka wutuh saka 0 nganti 20.';
+
+  @override
+  String get errorUnbalanced =>
+      'Priksa kurung lan garis |: saben sing dibukak kudu ditutup.';
+
+  @override
+  String get errorMissingNumber =>
+      'Ana tandha sing ora duwe angka ing sandhinge.';
+
+  @override
+  String get hint => 'Pitunjuk';
+
+  @override
+  String hintTitle(int level, int total) {
+    return 'Pitunjuk $level saka $total';
+  }
+
+  @override
+  String get moreHint => 'Pitunjuk liyane';
+
+  @override
+  String get hintCostNote => 'Saben pitunjuk nyuda 1 poin kanggo angka iki.';
+
+  @override
+  String get hintNoMore => 'Iki solusi lengkape. Susun banjur tutul Priksa.';
+
+  @override
+  String get hintUnavailable => 'Ora ana pitunjuk kanggo angka iki.';
+
+  @override
+  String pointsGained(int points) {
+    return '+$points poin';
+  }
+
+  @override
+  String get tutorialStep1Title => 'Papat angkamu';
+
+  @override
+  String get tutorialStep1Body =>
+      'Angka-angka iki tansah ing urutan iki. Sampeyan mung masang tandha ing celah ing antarane.';
+
+  @override
+  String get tutorialStep2Title => 'Pilih celah, banjur tandha';
+
+  @override
+  String get tutorialStep2Body =>
+      'Tutul celah (celah bakal murub) banjur tutul tandha ing ngisor. Sampeyan uga bisa nyeret tandha langsung menyang celah.';
+
+  @override
+  String get tutorialStep3Title => 'Gawe dadi bener';
+
+  @override
+  String get tutorialStep3Body =>
+      'Pasang siji = supaya loro sisih padha regane, banjur tutul Priksa. Mentok? Nganggo pitunjuk utawa liwati.';
+
+  @override
+  String get tutorialNext => 'Sabanjure';
+
+  @override
+  String get tutorialDone => 'Ayo dolanan!';
+
+  @override
+  String get tutorialSkip => 'Liwati tutorial';
+
+  @override
+  String get showTutorial => 'Tampilake tutorial';
+
+  @override
+  String get progressByLevel => 'Rampung saben tingkat';
+
+  @override
+  String progressLevelCount(int solved, int total) {
+    return '$solved saka $total';
+  }
+
+  @override
+  String get progressMapTitle => 'Peta angka 1000–9999';
+
+  @override
+  String get progressMapHint =>
+      'Saben kothak iku siji angka. Tutul sing wis rampung kanggo ndeleng solusimu.';
+
+  @override
+  String get legendNotYet => 'Durung';
 }

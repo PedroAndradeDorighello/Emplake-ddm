@@ -230,7 +230,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'Ricevi quattro cifre in quest\'ordine. Metti dei segni negli spazi prima della prima cifra, tra le cifre e dopo l\'ultima, finché i due lati di = non sono uguali.\n\n• Tocca uno spazio per selezionarlo (si illumina), poi tocca un segno per inserirlo lì. Oppure trascina un segno direttamente in uno spazio.\n• L\'espressione parte vuota. L\'= non è al centro: mettilo dove l\'uguaglianza ha senso.\n• Uno spazio vuoto unisce le cifre. 3 e 4 affiancati formano 34.\n• Per rimuovere un segno, trascinalo fuori dall\'espressione. Annulla toglie l\'ultima modifica.\n• Facile aggiunge radice quadrata, radice cubica, fattoriale, potenza, valore assoluto, parte intera inferiore e superiore. Solo questo livello consente una divisione non intera.\n• Intermedio toglie le parti intere. Avanzato tiene radice quadrata, fattoriale e valore assoluto. Difficile tiene +, −, ×, ÷, parentesi e valore assoluto.\n• Salta cambia il numero. Quelli già risolti non ricompaiono.\n• Puoi giocare senza account. Accedi dalla scheda Account per salvare i progressi nel cloud.';
+      'Ricevi quattro cifre in quest\'ordine. Metti dei segni negli spazi prima della prima cifra, tra le cifre e dopo l\'ultima, finché i due lati di = non sono uguali.\n\n• Tocca uno spazio per selezionarlo (si illumina), poi tocca un segno per inserirlo lì. Oppure trascina un segno direttamente in uno spazio.\n• L\'espressione parte vuota. L\'= non è al centro: mettilo dove l\'uguaglianza ha senso.\n• Uno spazio vuoto unisce le cifre. 3 e 4 affiancati formano 34.\n• Per rimuovere un segno, trascinalo fuori dall\'espressione. Annulla toglie l\'ultima modifica.\n• Facile aggiunge radice quadrata, radice cubica, fattoriale, potenza, valore assoluto, parte intera inferiore e superiore. Solo questo livello consente una divisione non intera.\n• Intermedio toglie le parti intere. Avanzato tiene radice quadrata, fattoriale e valore assoluto. Difficile tiene +, −, ×, ÷, parentesi e valore assoluto.\n• Salta cambia il numero. Quelli già risolti non ricompaiono.\n• Puoi giocare senza account. Accedi dalla scheda Account per salvare i progressi nel cloud.\n• Bloccato? La lampadina offre fino a 3 suggerimenti; ognuno costa 1 punto su quel numero.\n• Al computer puoi digitare i segni, usare ← → per scegliere uno spazio, Backspace per cancellare, Ctrl+Z per annullare e Enter per verificare.';
 
   @override
   String get operatorsForLevel => 'Operatori di questo livello';
@@ -323,4 +323,106 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get loginOptional =>
       'L\'accesso è facoltativo. Crea un account per conservare i progressi nel cloud.';
+
+  @override
+  String notEqualValues(String left, String right) {
+    return 'Non ancora uguale: a sinistra fa $left e a destra $right.';
+  }
+
+  @override
+  String get errorDivByZero => 'La divisione per zero non è consentita.';
+
+  @override
+  String get errorNegativeRoot =>
+      'C’è una radice quadrata di un numero negativo.';
+
+  @override
+  String get errorFactorial =>
+      'Il fattoriale (!) vale solo per numeri interi da 0 a 20.';
+
+  @override
+  String get errorUnbalanced =>
+      'Controlla le parentesi e le barre |: ognuna che si apre deve chiudersi.';
+
+  @override
+  String get errorMissingNumber => 'Manca un numero accanto a un segno.';
+
+  @override
+  String get hint => 'Suggerimento';
+
+  @override
+  String hintTitle(int level, int total) {
+    return 'Suggerimento $level di $total';
+  }
+
+  @override
+  String get moreHint => 'Un altro suggerimento';
+
+  @override
+  String get hintCostNote =>
+      'Ogni suggerimento costa 1 punto su questo numero.';
+
+  @override
+  String get hintNoMore =>
+      'Questa è la soluzione completa. Ricostruiscila e tocca Verifica.';
+
+  @override
+  String get hintUnavailable =>
+      'Nessun suggerimento disponibile per questo numero.';
+
+  @override
+  String pointsGained(int points) {
+    return '+$points punti';
+  }
+
+  @override
+  String get tutorialStep1Title => 'Le tue quattro cifre';
+
+  @override
+  String get tutorialStep1Body =>
+      'Queste cifre restano sempre in questo ordine. Aggiungi solo segni negli spazi tra di esse.';
+
+  @override
+  String get tutorialStep2Title => 'Scegli uno spazio, poi un segno';
+
+  @override
+  String get tutorialStep2Body =>
+      'Tocca uno spazio (si illumina) e poi un segno qui sotto. Puoi anche trascinare un segno direttamente in uno spazio.';
+
+  @override
+  String get tutorialStep3Title => 'Rendila vera';
+
+  @override
+  String get tutorialStep3Body =>
+      'Metti un = in modo che i due lati abbiano lo stesso valore, poi tocca Verifica. Bloccato? Usa un suggerimento o salta.';
+
+  @override
+  String get tutorialNext => 'Avanti';
+
+  @override
+  String get tutorialDone => 'Giochiamo!';
+
+  @override
+  String get tutorialSkip => 'Salta il tutorial';
+
+  @override
+  String get showTutorial => 'Mostra tutorial';
+
+  @override
+  String get progressByLevel => 'Risolti per livello';
+
+  @override
+  String progressLevelCount(int solved, int total) {
+    return '$solved di $total';
+  }
+
+  @override
+  String get progressMapTitle => 'Mappa dei numeri 1000–9999';
+
+  @override
+  String get progressMapHint =>
+      'Ogni quadrato è un numero. Toccane uno risolto per vedere la tua soluzione.';
+
+  @override
+  String get legendNotYet => 'Non ancora';
 }

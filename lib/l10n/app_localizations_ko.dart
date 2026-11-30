@@ -228,7 +228,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get helpBody =>
-      '네 개의 숫자가 이 순서대로 주어집니다. 첫 숫자 앞, 숫자 사이, 마지막 숫자 뒤의 빈칸에 기호를 넣어 = 양쪽이 같아지게 만드세요.\n\n• 빈칸을 탭해 선택하고(강조 표시됨) 기호를 탭하면 그 자리에 들어갑니다. 기호를 빈칸으로 바로 드래그해도 됩니다.\n• 식은 빈 상태로 시작합니다. =는 가운데에 고정되어 있지 않으니 등식이 성립하는 자리에 넣으세요.\n• 빈칸은 숫자를 이어 붙입니다. 3과 4가 나란히 있으면 34가 됩니다.\n• 기호를 지우려면 식 밖으로 드래그하세요. 실행 취소는 마지막 변경을 되돌립니다.\n• 초급에서는 제곱근, 세제곱근, 팩토리얼, 거듭제곱, 절댓값, 내림, 올림을 쓸 수 있습니다. 나누어떨어지지 않는 나눗셈도 이 난이도에서만 가능합니다.\n• 중급에서는 내림과 올림이 빠집니다. 고급에서는 제곱근, 팩토리얼, 절댓값이 남습니다. 최상급에서는 +, −, ×, ÷, 괄호, 절댓값만 쓸 수 있습니다.\n• 건너뛰기를 누르면 숫자가 바뀝니다. 이미 푼 숫자는 다시 나오지 않습니다.\n• 계정 없이도 플레이할 수 있습니다. 계정 탭에서 로그인하면 진행 상황을 클라우드에 저장합니다.';
+      '네 개의 숫자가 이 순서대로 주어집니다. 첫 숫자 앞, 숫자 사이, 마지막 숫자 뒤의 빈칸에 기호를 넣어 = 양쪽이 같아지게 만드세요.\n\n• 빈칸을 탭해 선택하고(강조 표시됨) 기호를 탭하면 그 자리에 들어갑니다. 기호를 빈칸으로 바로 드래그해도 됩니다.\n• 식은 빈 상태로 시작합니다. =는 가운데에 고정되어 있지 않으니 등식이 성립하는 자리에 넣으세요.\n• 빈칸은 숫자를 이어 붙입니다. 3과 4가 나란히 있으면 34가 됩니다.\n• 기호를 지우려면 식 밖으로 드래그하세요. 실행 취소는 마지막 변경을 되돌립니다.\n• 초급에서는 제곱근, 세제곱근, 팩토리얼, 거듭제곱, 절댓값, 내림, 올림을 쓸 수 있습니다. 나누어떨어지지 않는 나눗셈도 이 난이도에서만 가능합니다.\n• 중급에서는 내림과 올림이 빠집니다. 고급에서는 제곱근, 팩토리얼, 절댓값이 남습니다. 최상급에서는 +, −, ×, ÷, 괄호, 절댓값만 쓸 수 있습니다.\n• 건너뛰기를 누르면 숫자가 바뀝니다. 이미 푼 숫자는 다시 나오지 않습니다.\n• 계정 없이도 플레이할 수 있습니다. 계정 탭에서 로그인하면 진행 상황을 클라우드에 저장합니다.\n• 막혔나요? 전구를 누르면 힌트를 최대 3개까지 볼 수 있습니다. 힌트 하나마다 그 숫자에서 1점이 차감됩니다.\n• 컴퓨터에서는 기호를 직접 입력하고, ← →로 빈칸을 고르고, Backspace로 지우고, Ctrl+Z로 실행 취소하고, Enter로 확인할 수 있습니다.';
 
   @override
   String get operatorsForLevel => '이 난이도의 연산자';
@@ -318,4 +318,98 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get loginOptional => '로그인은 선택 사항입니다. 계정을 만들면 진행 상황을 클라우드에 보관할 수 있습니다.';
+
+  @override
+  String notEqualValues(String left, String right) {
+    return '아직 같지 않습니다: 왼쪽은 $left, 오른쪽은 $right입니다.';
+  }
+
+  @override
+  String get errorDivByZero => '0으로 나눌 수 없습니다.';
+
+  @override
+  String get errorNegativeRoot => '음수의 제곱근이 있습니다.';
+
+  @override
+  String get errorFactorial => '팩토리얼(!)은 0부터 20까지의 정수에만 쓸 수 있습니다.';
+
+  @override
+  String get errorUnbalanced => '괄호와 | 기호를 확인하세요. 연 것은 모두 닫아야 합니다.';
+
+  @override
+  String get errorMissingNumber => '옆에 숫자가 없는 기호가 있습니다.';
+
+  @override
+  String get hint => '힌트';
+
+  @override
+  String hintTitle(int level, int total) {
+    return '힌트 $level/$total';
+  }
+
+  @override
+  String get moreHint => '힌트 더 보기';
+
+  @override
+  String get hintCostNote => '힌트 하나마다 이 숫자에서 1점이 차감됩니다.';
+
+  @override
+  String get hintNoMore => '이것이 전체 해답입니다. 식을 완성하고 확인을 탭하세요.';
+
+  @override
+  String get hintUnavailable => '이 숫자에는 힌트가 없습니다.';
+
+  @override
+  String pointsGained(int points) {
+    return '+$points점';
+  }
+
+  @override
+  String get tutorialStep1Title => '네 개의 숫자';
+
+  @override
+  String get tutorialStep1Body => '숫자의 순서는 항상 그대로입니다. 숫자 사이 빈칸에 기호만 넣으면 됩니다.';
+
+  @override
+  String get tutorialStep2Title => '빈칸을 고르고, 기호를 고르세요';
+
+  @override
+  String get tutorialStep2Body =>
+      '빈칸을 탭하고(강조 표시됨) 아래 기호를 탭하세요. 기호를 빈칸으로 바로 드래그해도 됩니다.';
+
+  @override
+  String get tutorialStep3Title => '등식을 완성하세요';
+
+  @override
+  String get tutorialStep3Body =>
+      '=를 하나 넣어 양쪽 값을 같게 만든 뒤 확인을 탭하세요. 막히면 힌트나 건너뛰기를 쓰세요.';
+
+  @override
+  String get tutorialNext => '다음';
+
+  @override
+  String get tutorialDone => '시작하기!';
+
+  @override
+  String get tutorialSkip => '튜토리얼 건너뛰기';
+
+  @override
+  String get showTutorial => '튜토리얼 보기';
+
+  @override
+  String get progressByLevel => '난이도별 해결';
+
+  @override
+  String progressLevelCount(int solved, int total) {
+    return '$solved / $total';
+  }
+
+  @override
+  String get progressMapTitle => '1000–9999 숫자 지도';
+
+  @override
+  String get progressMapHint => '각 칸은 하나의 숫자입니다. 해결한 칸을 탭하면 내 풀이를 볼 수 있습니다.';
+
+  @override
+  String get legendNotYet => '미해결';
 }

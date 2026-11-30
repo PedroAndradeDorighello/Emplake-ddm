@@ -1,19 +1,29 @@
 import 'package:flutter/material.dart';
 import '../l10n/app_localizations.dart';
 
-Future<void> showHelpDialog(BuildContext context) {
+/// Devolve `true` se o usuário pediu para ver o tutorial guiado.
+Future<bool> showHelpDialog(BuildContext context) async {
   final l10n = AppLocalizations.of(context);
-  return showDialog<void>(
+  final result = await showDialog<bool>(
     context: context,
     builder: (ctx) => AlertDialog(
-      title: SelectableText(l10n.helpTitle),
-      content: SingleChildScrollView(child: SelectableText(l10n.helpBody)),
+      title: Text(l10n.helpTitle),
+      content: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 560),
+        child: SingleChildScrollView(child: Text(l10n.helpBody)),
+      ),
       actions: [
-        TextButton(
-          onPressed: () => Navigator.of(ctx).pop(),
+        TextButton.icon(
+          onPressed: () => Navigator.of(ctx).pop(true),
+          icon: const Icon(Icons.school_outlined),
+          label: Text(l10n.showTutorial),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.of(ctx).pop(false),
           child: Text(MaterialLocalizations.of(ctx).okButtonLabel),
         ),
       ],
     ),
   );
+  return result ?? false;
 }

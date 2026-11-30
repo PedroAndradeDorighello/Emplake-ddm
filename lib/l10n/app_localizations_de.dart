@@ -231,7 +231,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'Du bekommst vier Ziffern in dieser Reihenfolge. Setze Zeichen in die Lücken vor der ersten Ziffer, dazwischen und nach der letzten, bis beide Seiten von = gleich sind.\n\n• Tippe auf eine Lücke, um sie auszuwählen (sie leuchtet auf), dann auf ein Zeichen, um es dort einzusetzen. Oder zieh ein Zeichen direkt in eine Lücke.\n• Der Ausdruck beginnt leer. = steht nicht automatisch in der Mitte: Setze es dort, wo die Gleichung Sinn ergibt.\n• Eine leere Lücke verbindet Ziffern. 3 und 4 nebeneinander ergeben 34.\n• Um ein Zeichen zu entfernen, zieh es aus dem Ausdruck. Rückgängig macht deine letzte Änderung rückgängig.\n• Leicht bietet zusätzlich Quadratwurzel, Kubikwurzel, Fakultät, Potenz, Betrag, Abrunden und Aufrunden. Nur auf dieser Stufe ist eine nicht ganzzahlige Division erlaubt.\n• Mittel lässt Abrunden und Aufrunden weg. Fortgeschritten behält Quadratwurzel, Fakultät und Betrag. Schwer behält +, −, ×, ÷, Klammern und Betrag.\n• Überspringen tauscht die Zahl aus. Gelöste Zahlen kommen nicht wieder.\n• Du kannst ohne Konto spielen. Melde dich im Tab Konto an, um deinen Fortschritt in der Cloud zu speichern.';
+      'Du bekommst vier Ziffern in dieser Reihenfolge. Setze Zeichen in die Lücken vor der ersten Ziffer, dazwischen und nach der letzten, bis beide Seiten von = gleich sind.\n\n• Tippe auf eine Lücke, um sie auszuwählen (sie leuchtet auf), dann auf ein Zeichen, um es dort einzusetzen. Oder zieh ein Zeichen direkt in eine Lücke.\n• Der Ausdruck beginnt leer. = steht nicht automatisch in der Mitte: Setze es dort, wo die Gleichung Sinn ergibt.\n• Eine leere Lücke verbindet Ziffern. 3 und 4 nebeneinander ergeben 34.\n• Um ein Zeichen zu entfernen, zieh es aus dem Ausdruck. Rückgängig macht deine letzte Änderung rückgängig.\n• Leicht bietet zusätzlich Quadratwurzel, Kubikwurzel, Fakultät, Potenz, Betrag, Abrunden und Aufrunden. Nur auf dieser Stufe ist eine nicht ganzzahlige Division erlaubt.\n• Mittel lässt Abrunden und Aufrunden weg. Fortgeschritten behält Quadratwurzel, Fakultät und Betrag. Schwer behält +, −, ×, ÷, Klammern und Betrag.\n• Überspringen tauscht die Zahl aus. Gelöste Zahlen kommen nicht wieder.\n• Du kannst ohne Konto spielen. Melde dich im Tab Konto an, um deinen Fortschritt in der Cloud zu speichern.\n• Kommst du nicht weiter? Die Glühbirne gibt bis zu 3 Tipps; jeder kostet 1 Punkt bei dieser Zahl.\n• Am Computer kannst du die Zeichen tippen, mit ← → eine Lücke wählen, mit Backspace löschen, mit Ctrl+Z rückgängig machen und mit Enter prüfen.';
 
   @override
   String get operatorsForLevel => 'Operatoren dieser Stufe';
@@ -324,4 +324,104 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get loginOptional =>
       'Die Anmeldung ist optional. Erstelle ein Konto, um deinen Fortschritt in der Cloud zu speichern.';
+
+  @override
+  String notEqualValues(String left, String right) {
+    return 'Noch nicht gleich: links steht $left, rechts $right.';
+  }
+
+  @override
+  String get errorDivByZero => 'Division durch null ist nicht erlaubt.';
+
+  @override
+  String get errorNegativeRoot =>
+      'Es gibt eine Quadratwurzel aus einer negativen Zahl.';
+
+  @override
+  String get errorFactorial =>
+      'Die Fakultät (!) gilt nur für ganze Zahlen von 0 bis 20.';
+
+  @override
+  String get errorUnbalanced =>
+      'Prüfe die Klammern und | Striche: Jedes, das sich öffnet, muss sich schließen.';
+
+  @override
+  String get errorMissingNumber => 'Neben einem Zeichen fehlt eine Zahl.';
+
+  @override
+  String get hint => 'Tipp';
+
+  @override
+  String hintTitle(int level, int total) {
+    return 'Tipp $level von $total';
+  }
+
+  @override
+  String get moreHint => 'Noch ein Tipp';
+
+  @override
+  String get hintCostNote => 'Jeder Tipp kostet 1 Punkt bei dieser Zahl.';
+
+  @override
+  String get hintNoMore =>
+      'Das ist die vollständige Lösung. Baue sie nach und tippe auf Prüfen.';
+
+  @override
+  String get hintUnavailable => 'Für diese Zahl gibt es keinen Tipp.';
+
+  @override
+  String pointsGained(int points) {
+    return '+$points Punkte';
+  }
+
+  @override
+  String get tutorialStep1Title => 'Deine vier Ziffern';
+
+  @override
+  String get tutorialStep1Body =>
+      'Die Ziffern bleiben immer in dieser Reihenfolge. Du setzt nur Zeichen in die Lücken dazwischen.';
+
+  @override
+  String get tutorialStep2Title => 'Lücke wählen, dann Zeichen';
+
+  @override
+  String get tutorialStep2Body =>
+      'Tippe auf eine Lücke (sie leuchtet auf) und dann unten auf ein Zeichen. Du kannst ein Zeichen auch direkt in eine Lücke ziehen.';
+
+  @override
+  String get tutorialStep3Title => 'Mach sie wahr';
+
+  @override
+  String get tutorialStep3Body =>
+      'Setze ein = so, dass beide Seiten gleich sind, und tippe auf Prüfen. Kommst du nicht weiter? Nimm einen Tipp oder überspringe.';
+
+  @override
+  String get tutorialNext => 'Weiter';
+
+  @override
+  String get tutorialDone => 'Los geht’s!';
+
+  @override
+  String get tutorialSkip => 'Tutorial überspringen';
+
+  @override
+  String get showTutorial => 'Tutorial anzeigen';
+
+  @override
+  String get progressByLevel => 'Gelöst nach Stufe';
+
+  @override
+  String progressLevelCount(int solved, int total) {
+    return '$solved von $total';
+  }
+
+  @override
+  String get progressMapTitle => 'Karte der Zahlen 1000–9999';
+
+  @override
+  String get progressMapHint =>
+      'Jedes Feld ist eine Zahl. Tippe auf eine gelöste, um deine Lösung zu sehen.';
+
+  @override
+  String get legendNotYet => 'Noch nicht';
 }

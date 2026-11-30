@@ -230,7 +230,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'تحصل على أربعة أرقام بهذا الترتيب. ضع العلامات في الفراغات قبل الرقم الأول وبين الأرقام وبعد الأخير، حتى يتساوى طرفا =.\n\n• اضغط على فراغ لتحديده (سيُضاء)، ثم اضغط على علامة لوضعها فيه. أو اسحب العلامة مباشرة إلى الفراغ.\n• يبدأ التعبير فارغًا. لا توضع = في المنتصف تلقائيًا: ضعها حيث تكون المساواة منطقية.\n• الفراغ المتروك فارغًا يدمج الأرقام. 3 و4 متجاوران يصبحان 34.\n• لإزالة علامة، اسحبها خارج التعبير. زر التراجع يلغي آخر تغيير.\n• المستوى السهل يضيف الجذر التربيعي والجذر التكعيبي والمضروب والأس والقيمة المطلقة والأرضية والسقف. هذا المستوى وحده يسمح بقسمة لا تعطي عددًا صحيحًا.\n• المتوسط يحذف الأرضية والسقف. المتقدّم يُبقي الجذر التربيعي والمضروب والقيمة المطلقة. الصعب يُبقي +، −، ×، ÷، والأقواس والقيمة المطلقة.\n• التخطي يستبدل الرقم. الأرقام المحلولة لا تظهر مرة أخرى.\n• يمكنك اللعب بدون حساب. سجّل الدخول من تبويب الحساب لحفظ تقدّمك في السحابة.';
+      'تحصل على أربعة أرقام بهذا الترتيب. ضع العلامات في الفراغات قبل الرقم الأول وبين الأرقام وبعد الأخير، حتى يتساوى طرفا =.\n\n• اضغط على فراغ لتحديده (سيُضاء)، ثم اضغط على علامة لوضعها فيه. أو اسحب العلامة مباشرة إلى الفراغ.\n• يبدأ التعبير فارغًا. لا توضع = في المنتصف تلقائيًا: ضعها حيث تكون المساواة منطقية.\n• الفراغ المتروك فارغًا يدمج الأرقام. 3 و4 متجاوران يصبحان 34.\n• لإزالة علامة، اسحبها خارج التعبير. زر التراجع يلغي آخر تغيير.\n• المستوى السهل يضيف الجذر التربيعي والجذر التكعيبي والمضروب والأس والقيمة المطلقة والأرضية والسقف. هذا المستوى وحده يسمح بقسمة لا تعطي عددًا صحيحًا.\n• المتوسط يحذف الأرضية والسقف. المتقدّم يُبقي الجذر التربيعي والمضروب والقيمة المطلقة. الصعب يُبقي +، −، ×، ÷، والأقواس والقيمة المطلقة.\n• التخطي يستبدل الرقم. الأرقام المحلولة لا تظهر مرة أخرى.\n• يمكنك اللعب بدون حساب. سجّل الدخول من تبويب الحساب لحفظ تقدّمك في السحابة.\n• عالق؟ يمنحك المصباح حتى 3 تلميحات؛ كل تلميح يكلّف نقطة واحدة على هذا الرقم.\n• على الحاسوب يمكنك كتابة العلامات، واستخدام ← → لاختيار فراغ، وBackspace للحذف، وCtrl+Z للتراجع، وEnter للتحقّق.';
 
   @override
   String get operatorsForLevel => 'عمليات هذا المستوى';
@@ -323,4 +323,101 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get loginOptional =>
       'تسجيل الدخول اختياري. أنشئ حسابًا لحفظ تقدّمك في السحابة.';
+
+  @override
+  String notEqualValues(String left, String right) {
+    return 'لم يتساويا بعد: الطرف الأيسر $left والطرف الأيمن $right.';
+  }
+
+  @override
+  String get errorDivByZero => 'القسمة على صفر غير مسموحة.';
+
+  @override
+  String get errorNegativeRoot => 'يوجد جذر تربيعي لعدد سالب.';
+
+  @override
+  String get errorFactorial =>
+      'المضروب (!) يعمل فقط على الأعداد الصحيحة من 0 إلى 20.';
+
+  @override
+  String get errorUnbalanced =>
+      'تحقّق من الأقواس وعلامات |: كل ما يُفتح يجب أن يُغلق.';
+
+  @override
+  String get errorMissingNumber => 'هناك علامة ينقصها رقم بجانبها.';
+
+  @override
+  String get hint => 'تلميح';
+
+  @override
+  String hintTitle(int level, int total) {
+    return 'تلميح $level من $total';
+  }
+
+  @override
+  String get moreHint => 'تلميح آخر';
+
+  @override
+  String get hintCostNote => 'كل تلميح يكلّف نقطة واحدة على هذا الرقم.';
+
+  @override
+  String get hintNoMore => 'هذا هو الحل الكامل. كوّنه ثم اضغط تحقّق.';
+
+  @override
+  String get hintUnavailable => 'لا يوجد تلميح لهذا الرقم.';
+
+  @override
+  String pointsGained(int points) {
+    return '+$points نقاط';
+  }
+
+  @override
+  String get tutorialStep1Title => 'أرقامك الأربعة';
+
+  @override
+  String get tutorialStep1Body =>
+      'تبقى هذه الأرقام دائمًا بهذا الترتيب. أنت تضيف العلامات فقط في الفراغات بينها.';
+
+  @override
+  String get tutorialStep2Title => 'اختر فراغًا ثم علامة';
+
+  @override
+  String get tutorialStep2Body =>
+      'اضغط على فراغ (سيُضاء) ثم اضغط على علامة بالأسفل. يمكنك أيضًا سحب العلامة مباشرة إلى الفراغ.';
+
+  @override
+  String get tutorialStep3Title => 'اجعلها صحيحة';
+
+  @override
+  String get tutorialStep3Body =>
+      'ضع علامة = واحدة ليصبح للطرفين القيمة نفسها، ثم اضغط تحقّق. عالق؟ استخدم تلميحًا أو تخطَّ.';
+
+  @override
+  String get tutorialNext => 'التالي';
+
+  @override
+  String get tutorialDone => 'هيا نلعب!';
+
+  @override
+  String get tutorialSkip => 'تخطي الشرح';
+
+  @override
+  String get showTutorial => 'عرض الشرح';
+
+  @override
+  String get progressByLevel => 'المحلولة حسب المستوى';
+
+  @override
+  String progressLevelCount(int solved, int total) {
+    return '$solved من $total';
+  }
+
+  @override
+  String get progressMapTitle => 'خريطة الأرقام 1000–9999';
+
+  @override
+  String get progressMapHint => 'كل مربع رقم. اضغط على رقم حللته لرؤية حلّك.';
+
+  @override
+  String get legendNotYet => 'ليس بعد';
 }

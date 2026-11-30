@@ -230,7 +230,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'Recibes cuatro dígitos en este orden. Coloca signos en los huecos antes del primer dígito, entre ellos y después del último, hasta que los dos lados del = sean iguales.\n\n• Toca un hueco para seleccionarlo (se ilumina) y luego toca un signo para ponerlo ahí. O arrastra un signo directamente a un hueco.\n• La expresión empieza vacía. El = no va en el medio: ponlo donde la igualdad tenga sentido.\n• Un hueco vacío une los dígitos. 3 y 4 juntos forman 34.\n• Para quitar un signo, arrástralo fuera de la expresión. Deshacer revierte tu último cambio.\n• Fácil añade raíz cuadrada, raíz cúbica, factorial, potencia, valor absoluto, suelo y techo. Solo este nivel permite una división no entera.\n• Intermedio quita suelo y techo. Avanzado mantiene raíz cuadrada, factorial y valor absoluto. Difícil mantiene +, −, ×, ÷, paréntesis y valor absoluto.\n• Saltar cambia el número. Los que ya resolviste no vuelven a aparecer.\n• Puedes jugar sin cuenta. Inicia sesión en la pestaña Cuenta para guardar tu progreso en la nube.';
+      'Recibes cuatro dígitos en este orden. Coloca signos en los huecos antes del primer dígito, entre ellos y después del último, hasta que los dos lados del = sean iguales.\n\n• Toca un hueco para seleccionarlo (se ilumina) y luego toca un signo para ponerlo ahí. O arrastra un signo directamente a un hueco.\n• La expresión empieza vacía. El = no va en el medio: ponlo donde la igualdad tenga sentido.\n• Un hueco vacío une los dígitos. 3 y 4 juntos forman 34.\n• Para quitar un signo, arrástralo fuera de la expresión. Deshacer revierte tu último cambio.\n• Fácil añade raíz cuadrada, raíz cúbica, factorial, potencia, valor absoluto, suelo y techo. Solo este nivel permite una división no entera.\n• Intermedio quita suelo y techo. Avanzado mantiene raíz cuadrada, factorial y valor absoluto. Difícil mantiene +, −, ×, ÷, paréntesis y valor absoluto.\n• Saltar cambia el número. Los que ya resolviste no vuelven a aparecer.\n• Puedes jugar sin cuenta. Inicia sesión en la pestaña Cuenta para guardar tu progreso en la nube.\n• ¿Atascado? La bombilla da hasta 3 pistas; cada una cuesta 1 punto en ese número.\n• En un ordenador puedes escribir los signos, usar ← → para elegir un hueco, Backspace para borrar, Ctrl+Z para deshacer y Enter para comprobar.';
 
   @override
   String get operatorsForLevel => 'Operadores de este nivel';
@@ -323,4 +323,104 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get loginOptional =>
       'Iniciar sesión es opcional. Crea una cuenta para guardar tu progreso en la nube.';
+
+  @override
+  String notEqualValues(String left, String right) {
+    return 'Aún no son iguales: el lado izquierdo da $left y el derecho $right.';
+  }
+
+  @override
+  String get errorDivByZero => 'No se puede dividir entre cero.';
+
+  @override
+  String get errorNegativeRoot =>
+      'Hay una raíz cuadrada de un número negativo.';
+
+  @override
+  String get errorFactorial =>
+      'El factorial (!) solo funciona con números enteros de 0 a 20.';
+
+  @override
+  String get errorUnbalanced =>
+      'Revisa los paréntesis y las barras |: cada una que se abre debe cerrarse.';
+
+  @override
+  String get errorMissingNumber => 'Falta un número junto a un signo.';
+
+  @override
+  String get hint => 'Pista';
+
+  @override
+  String hintTitle(int level, int total) {
+    return 'Pista $level de $total';
+  }
+
+  @override
+  String get moreHint => 'Otra pista';
+
+  @override
+  String get hintCostNote => 'Cada pista cuesta 1 punto en este número.';
+
+  @override
+  String get hintNoMore =>
+      'Esta es la solución completa. Constrúyela y toca Comprobar.';
+
+  @override
+  String get hintUnavailable => 'No hay pistas para este número.';
+
+  @override
+  String pointsGained(int points) {
+    return '+$points puntos';
+  }
+
+  @override
+  String get tutorialStep1Title => 'Tus cuatro dígitos';
+
+  @override
+  String get tutorialStep1Body =>
+      'Estos dígitos siempre quedan en este orden. Solo añades signos en los huecos entre ellos.';
+
+  @override
+  String get tutorialStep2Title => 'Elige un hueco y luego un signo';
+
+  @override
+  String get tutorialStep2Body =>
+      'Toca un hueco (se ilumina) y luego un signo abajo. También puedes arrastrar un signo directamente a un hueco.';
+
+  @override
+  String get tutorialStep3Title => 'Hazla verdadera';
+
+  @override
+  String get tutorialStep3Body =>
+      'Coloca un = para que ambos lados valgan lo mismo y toca Comprobar. ¿Atascado? Usa una pista o salta.';
+
+  @override
+  String get tutorialNext => 'Siguiente';
+
+  @override
+  String get tutorialDone => '¡A jugar!';
+
+  @override
+  String get tutorialSkip => 'Saltar tutorial';
+
+  @override
+  String get showTutorial => 'Ver tutorial';
+
+  @override
+  String get progressByLevel => 'Resueltos por nivel';
+
+  @override
+  String progressLevelCount(int solved, int total) {
+    return '$solved de $total';
+  }
+
+  @override
+  String get progressMapTitle => 'Mapa de números 1000–9999';
+
+  @override
+  String get progressMapHint =>
+      'Cada casilla es un número. Toca uno resuelto para ver tu solución.';
+
+  @override
+  String get legendNotYet => 'Aún no';
 }

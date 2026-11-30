@@ -231,7 +231,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'Vous recevez quatre chiffres dans cet ordre. Placez des signes dans les espaces avant le premier chiffre, entre eux et après le dernier, jusqu\'à ce que les deux côtés du = soient égaux.\n\n• Touchez un espace pour le sélectionner (il s\'illumine), puis touchez un signe pour l\'y placer. Ou faites glisser un signe directement dans un espace.\n• L\'expression commence vide. Le = n\'est pas placé au milieu : mettez-le là où l\'égalité a du sens.\n• Un espace vide accole les chiffres. 3 et 4 côte à côte donnent 34.\n• Pour retirer un signe, faites-le glisser hors de l\'expression. Annuler défait votre dernière modification.\n• Facile ajoute racine carrée, racine cubique, factorielle, puissance, valeur absolue, partie entière inférieure et supérieure. Seul ce niveau autorise une division non entière.\n• Intermédiaire retire les parties entières. Avancé garde racine carrée, factorielle et valeur absolue. Difficile garde +, −, ×, ÷, parenthèses et valeur absolue.\n• Passer change le nombre. Ceux déjà résolus ne reviennent pas.\n• Vous pouvez jouer sans compte. Connectez-vous dans l\'onglet Compte pour sauvegarder votre progression dans le cloud.';
+      'Vous recevez quatre chiffres dans cet ordre. Placez des signes dans les espaces avant le premier chiffre, entre eux et après le dernier, jusqu\'à ce que les deux côtés du = soient égaux.\n\n• Touchez un espace pour le sélectionner (il s\'illumine), puis touchez un signe pour l\'y placer. Ou faites glisser un signe directement dans un espace.\n• L\'expression commence vide. Le = n\'est pas placé au milieu : mettez-le là où l\'égalité a du sens.\n• Un espace vide accole les chiffres. 3 et 4 côte à côte donnent 34.\n• Pour retirer un signe, faites-le glisser hors de l\'expression. Annuler défait votre dernière modification.\n• Facile ajoute racine carrée, racine cubique, factorielle, puissance, valeur absolue, partie entière inférieure et supérieure. Seul ce niveau autorise une division non entière.\n• Intermédiaire retire les parties entières. Avancé garde racine carrée, factorielle et valeur absolue. Difficile garde +, −, ×, ÷, parenthèses et valeur absolue.\n• Passer change le nombre. Ceux déjà résolus ne reviennent pas.\n• Vous pouvez jouer sans compte. Connectez-vous dans l\'onglet Compte pour sauvegarder votre progression dans le cloud.\n• Bloqué ? L’ampoule donne jusqu’à 3 indices ; chacun coûte 1 point sur ce nombre.\n• Sur ordinateur, vous pouvez taper les signes, utiliser ← → pour choisir un espace, Backspace pour effacer, Ctrl+Z pour annuler et Enter pour vérifier.';
 
   @override
   String get operatorsForLevel => 'Opérateurs de ce niveau';
@@ -324,4 +324,104 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get loginOptional =>
       'La connexion est facultative. Créez un compte pour garder votre progression dans le cloud.';
+
+  @override
+  String notEqualValues(String left, String right) {
+    return 'Pas encore égal : le côté gauche vaut $left et le côté droit $right.';
+  }
+
+  @override
+  String get errorDivByZero => 'La division par zéro n’est pas autorisée.';
+
+  @override
+  String get errorNegativeRoot =>
+      'Il y a une racine carrée d’un nombre négatif.';
+
+  @override
+  String get errorFactorial =>
+      'La factorielle (!) ne s’applique qu’aux nombres entiers de 0 à 20.';
+
+  @override
+  String get errorUnbalanced =>
+      'Vérifiez les parenthèses et les barres | : chaque ouverture doit être fermée.';
+
+  @override
+  String get errorMissingNumber => 'Il manque un nombre à côté d’un signe.';
+
+  @override
+  String get hint => 'Indice';
+
+  @override
+  String hintTitle(int level, int total) {
+    return 'Indice $level sur $total';
+  }
+
+  @override
+  String get moreHint => 'Un autre indice';
+
+  @override
+  String get hintCostNote => 'Chaque indice coûte 1 point sur ce nombre.';
+
+  @override
+  String get hintNoMore =>
+      'Voici la solution complète. Reproduisez-la et touchez Vérifier.';
+
+  @override
+  String get hintUnavailable => 'Aucun indice disponible pour ce nombre.';
+
+  @override
+  String pointsGained(int points) {
+    return '+$points points';
+  }
+
+  @override
+  String get tutorialStep1Title => 'Vos quatre chiffres';
+
+  @override
+  String get tutorialStep1Body =>
+      'Ces chiffres restent toujours dans cet ordre. Vous ajoutez seulement des signes dans les espaces entre eux.';
+
+  @override
+  String get tutorialStep2Title => 'Un espace, puis un signe';
+
+  @override
+  String get tutorialStep2Body =>
+      'Touchez un espace (il s’allume), puis un signe en bas. Vous pouvez aussi glisser un signe directement dans un espace.';
+
+  @override
+  String get tutorialStep3Title => 'Rendez-la vraie';
+
+  @override
+  String get tutorialStep3Body =>
+      'Placez un = pour que les deux côtés aient la même valeur, puis touchez Vérifier. Bloqué ? Utilisez un indice ou passez.';
+
+  @override
+  String get tutorialNext => 'Suivant';
+
+  @override
+  String get tutorialDone => 'C’est parti !';
+
+  @override
+  String get tutorialSkip => 'Passer le tutoriel';
+
+  @override
+  String get showTutorial => 'Afficher le tutoriel';
+
+  @override
+  String get progressByLevel => 'Résolus par niveau';
+
+  @override
+  String progressLevelCount(int solved, int total) {
+    return '$solved sur $total';
+  }
+
+  @override
+  String get progressMapTitle => 'Carte des nombres 1000–9999';
+
+  @override
+  String get progressMapHint =>
+      'Chaque case est un nombre. Touchez-en un résolu pour voir votre solution.';
+
+  @override
+  String get legendNotYet => 'Pas encore';
 }

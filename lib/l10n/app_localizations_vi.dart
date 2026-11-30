@@ -230,7 +230,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'Bạn nhận bốn chữ số theo đúng thứ tự này. Đặt các dấu vào ô trống trước chữ số đầu, giữa các chữ số và sau chữ số cuối, sao cho hai vế của = bằng nhau.\n\n• Chạm vào một ô trống để chọn (ô sẽ sáng lên), rồi chạm vào một dấu để đặt vào đó. Hoặc kéo dấu thẳng vào ô trống.\n• Biểu thức lúc đầu để trống. Dấu = không nằm sẵn ở giữa: hãy đặt nó ở chỗ giúp đẳng thức có nghĩa.\n• Ô trống sẽ nối các chữ số lại. 3 và 4 đứng cạnh nhau thành 34.\n• Để xóa một dấu, kéo nó ra khỏi biểu thức. Hoàn tác sẽ hủy thay đổi gần nhất của bạn.\n• Mức Dễ có thêm căn bậc hai, căn bậc ba, giai thừa, lũy thừa, giá trị tuyệt đối, làm tròn xuống và làm tròn lên. Chỉ mức này cho phép phép chia không ra số nguyên.\n• Mức Trung bình bỏ làm tròn xuống và làm tròn lên. Nâng cao giữ căn bậc hai, giai thừa và giá trị tuyệt đối. Khó chỉ giữ +, −, ×, ÷, dấu ngoặc và giá trị tuyệt đối.\n• Bỏ qua sẽ đổi sang số khác. Những số đã giải sẽ không xuất hiện lại.\n• Bạn có thể chơi mà không cần tài khoản. Đăng nhập ở thẻ Tài khoản để lưu tiến độ lên đám mây.';
+      'Bạn nhận bốn chữ số theo đúng thứ tự này. Đặt các dấu vào ô trống trước chữ số đầu, giữa các chữ số và sau chữ số cuối, sao cho hai vế của = bằng nhau.\n\n• Chạm vào một ô trống để chọn (ô sẽ sáng lên), rồi chạm vào một dấu để đặt vào đó. Hoặc kéo dấu thẳng vào ô trống.\n• Biểu thức lúc đầu để trống. Dấu = không nằm sẵn ở giữa: hãy đặt nó ở chỗ giúp đẳng thức có nghĩa.\n• Ô trống sẽ nối các chữ số lại. 3 và 4 đứng cạnh nhau thành 34.\n• Để xóa một dấu, kéo nó ra khỏi biểu thức. Hoàn tác sẽ hủy thay đổi gần nhất của bạn.\n• Mức Dễ có thêm căn bậc hai, căn bậc ba, giai thừa, lũy thừa, giá trị tuyệt đối, làm tròn xuống và làm tròn lên. Chỉ mức này cho phép phép chia không ra số nguyên.\n• Mức Trung bình bỏ làm tròn xuống và làm tròn lên. Nâng cao giữ căn bậc hai, giai thừa và giá trị tuyệt đối. Khó chỉ giữ +, −, ×, ÷, dấu ngoặc và giá trị tuyệt đối.\n• Bỏ qua sẽ đổi sang số khác. Những số đã giải sẽ không xuất hiện lại.\n• Bạn có thể chơi mà không cần tài khoản. Đăng nhập ở thẻ Tài khoản để lưu tiến độ lên đám mây.\n• Bí rồi? Bóng đèn cho tối đa 3 gợi ý; mỗi gợi ý trừ 1 điểm ở số đó.\n• Trên máy tính, bạn có thể gõ các dấu, dùng ← → để chọn ô trống, Backspace để xóa, Ctrl+Z để hoàn tác và Enter để kiểm tra.';
 
   @override
   String get operatorsForLevel => 'Phép toán của mức này';
@@ -323,4 +323,103 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get loginOptional =>
       'Đăng nhập là không bắt buộc. Tạo tài khoản để lưu tiến độ của bạn trên đám mây.';
+
+  @override
+  String notEqualValues(String left, String right) {
+    return 'Chưa bằng nhau: vế trái là $left, vế phải là $right.';
+  }
+
+  @override
+  String get errorDivByZero => 'Không được chia cho 0.';
+
+  @override
+  String get errorNegativeRoot => 'Có căn bậc hai của một số âm.';
+
+  @override
+  String get errorFactorial =>
+      'Giai thừa (!) chỉ dùng được với số nguyên từ 0 đến 20.';
+
+  @override
+  String get errorUnbalanced =>
+      'Kiểm tra dấu ngoặc và dấu |: dấu nào mở thì phải đóng.';
+
+  @override
+  String get errorMissingNumber => 'Có một dấu đang thiếu số bên cạnh.';
+
+  @override
+  String get hint => 'Gợi ý';
+
+  @override
+  String hintTitle(int level, int total) {
+    return 'Gợi ý $level/$total';
+  }
+
+  @override
+  String get moreHint => 'Gợi ý tiếp';
+
+  @override
+  String get hintCostNote => 'Mỗi gợi ý trừ 1 điểm ở số này.';
+
+  @override
+  String get hintNoMore =>
+      'Đây là lời giải đầy đủ. Hãy xếp lại rồi chạm Kiểm tra.';
+
+  @override
+  String get hintUnavailable => 'Không có gợi ý cho số này.';
+
+  @override
+  String pointsGained(int points) {
+    return '+$points điểm';
+  }
+
+  @override
+  String get tutorialStep1Title => 'Bốn chữ số của bạn';
+
+  @override
+  String get tutorialStep1Body =>
+      'Các chữ số luôn giữ nguyên thứ tự này. Bạn chỉ đặt dấu vào các ô trống giữa chúng.';
+
+  @override
+  String get tutorialStep2Title => 'Chọn ô trống, rồi chọn dấu';
+
+  @override
+  String get tutorialStep2Body =>
+      'Chạm vào một ô trống (ô sẽ sáng lên) rồi chạm vào một dấu bên dưới. Bạn cũng có thể kéo dấu thẳng vào ô trống.';
+
+  @override
+  String get tutorialStep3Title => 'Làm cho đúng';
+
+  @override
+  String get tutorialStep3Body =>
+      'Đặt một dấu = để hai vế có cùng giá trị, rồi chạm Kiểm tra. Bí rồi? Dùng gợi ý hoặc bỏ qua.';
+
+  @override
+  String get tutorialNext => 'Tiếp';
+
+  @override
+  String get tutorialDone => 'Chơi thôi!';
+
+  @override
+  String get tutorialSkip => 'Bỏ qua hướng dẫn';
+
+  @override
+  String get showTutorial => 'Xem hướng dẫn';
+
+  @override
+  String get progressByLevel => 'Đã giải theo mức';
+
+  @override
+  String progressLevelCount(int solved, int total) {
+    return '$solved/$total';
+  }
+
+  @override
+  String get progressMapTitle => 'Bản đồ các số 1000–9999';
+
+  @override
+  String get progressMapHint =>
+      'Mỗi ô là một số. Chạm vào ô đã giải để xem lời giải của bạn.';
+
+  @override
+  String get legendNotYet => 'Chưa giải';
 }

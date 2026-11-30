@@ -227,7 +227,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get helpBody =>
-      '你会按顺序得到四个数字。在第一个数字之前、数字之间以及最后一个数字之后的空位放入符号，直到 = 两边相等。\n\n• 点击空位将其选中（会高亮显示），再点击符号放入。也可以直接把符号拖进空位。\n• 表达式一开始是空的。= 不会固定在中间：请把它放在能让等式成立的位置。\n• 空位会把数字连在一起。3 和 4 相邻就是 34。\n• 要移除符号，把它拖出表达式。撤销会取消你上一步的操作。\n• 简单难度加入平方根、立方根、阶乘、乘方、绝对值、向下取整和向上取整。只有这个难度允许非整数除法。\n• 中等难度去掉向下取整和向上取整。进阶保留平方根、阶乘和绝对值。困难保留 +、−、×、÷、括号和绝对值。\n• 跳过会换一个数字。已解出的数字不会再出现。\n• 无需账号即可游玩。在“账号”标签页登录，即可把进度保存到云端。';
+      '你会按顺序得到四个数字。在第一个数字之前、数字之间以及最后一个数字之后的空位放入符号，直到 = 两边相等。\n\n• 点击空位将其选中（会高亮显示），再点击符号放入。也可以直接把符号拖进空位。\n• 表达式一开始是空的。= 不会固定在中间：请把它放在能让等式成立的位置。\n• 空位会把数字连在一起。3 和 4 相邻就是 34。\n• 要移除符号，把它拖出表达式。撤销会取消你上一步的操作。\n• 简单难度加入平方根、立方根、阶乘、乘方、绝对值、向下取整和向上取整。只有这个难度允许非整数除法。\n• 中等难度去掉向下取整和向上取整。进阶保留平方根、阶乘和绝对值。困难保留 +、−、×、÷、括号和绝对值。\n• 跳过会换一个数字。已解出的数字不会再出现。\n• 无需账号即可游玩。在“账号”标签页登录，即可把进度保存到云端。\n• 卡住了？灯泡最多可提供 3 条提示；每条提示会让这个数字扣 1 分。\n• 在电脑上可以直接输入符号，用 ← → 选择空位，Backspace 删除，Ctrl+Z 撤销，Enter 检查。';
 
   @override
   String get operatorsForLevel => '本难度可用运算符';
@@ -315,4 +315,96 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get loginOptional => '登录是可选的。创建账号即可把进度保存在云端。';
+
+  @override
+  String notEqualValues(String left, String right) {
+    return '还不相等：左边是 $left，右边是 $right。';
+  }
+
+  @override
+  String get errorDivByZero => '不能除以零。';
+
+  @override
+  String get errorNegativeRoot => '出现了负数的平方根。';
+
+  @override
+  String get errorFactorial => '阶乘（!）只能用于 0 到 20 的整数。';
+
+  @override
+  String get errorUnbalanced => '检查括号和 | 竖线：每个打开的都必须关闭。';
+
+  @override
+  String get errorMissingNumber => '有个符号旁边缺少数字。';
+
+  @override
+  String get hint => '提示';
+
+  @override
+  String hintTitle(int level, int total) {
+    return '提示 $level/$total';
+  }
+
+  @override
+  String get moreHint => '再来一条提示';
+
+  @override
+  String get hintCostNote => '每条提示会让这个数字扣 1 分。';
+
+  @override
+  String get hintNoMore => '这就是完整答案。把它摆出来，然后点击检查。';
+
+  @override
+  String get hintUnavailable => '这个数字没有可用的提示。';
+
+  @override
+  String pointsGained(int points) {
+    return '+$points 分';
+  }
+
+  @override
+  String get tutorialStep1Title => '你的四个数字';
+
+  @override
+  String get tutorialStep1Body => '这些数字的顺序始终不变。你只需在它们之间的空位放入符号。';
+
+  @override
+  String get tutorialStep2Title => '先选空位，再选符号';
+
+  @override
+  String get tutorialStep2Body => '点击一个空位（会高亮显示），再点击下方的符号。也可以直接把符号拖进空位。';
+
+  @override
+  String get tutorialStep3Title => '让等式成立';
+
+  @override
+  String get tutorialStep3Body => '放一个 =，让两边的值相等，然后点击检查。卡住了？使用提示或跳过。';
+
+  @override
+  String get tutorialNext => '下一步';
+
+  @override
+  String get tutorialDone => '开始游戏！';
+
+  @override
+  String get tutorialSkip => '跳过教程';
+
+  @override
+  String get showTutorial => '显示教程';
+
+  @override
+  String get progressByLevel => '各难度已解出';
+
+  @override
+  String progressLevelCount(int solved, int total) {
+    return '$solved/$total';
+  }
+
+  @override
+  String get progressMapTitle => '数字 1000–9999 地图';
+
+  @override
+  String get progressMapHint => '每个方块代表一个数字。点击已解出的方块查看你的答案。';
+
+  @override
+  String get legendNotYet => '未解出';
 }

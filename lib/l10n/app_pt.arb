@@ -72,7 +72,7 @@
   "soundOff": "Desligado",
   "soundVolume": "Volume",
   "helpTitle": "Como jogar",
-  "helpBody": "Você recebe quatro dígitos nesta ordem. Coloque sinais nos espaços antes do primeiro, entre eles e depois do último, até os dois lados do = ficarem iguais.\n\n• Toque num espaço para selecioná-lo (ele fica destacado) e depois toque num sinal para colocá-lo ali. Ou arraste o sinal direto para o espaço.\n• A expressão começa sem sinais. O = não vem no meio: coloque-o onde a igualdade fizer sentido.\n• Um espaço vazio junta os dígitos. 3 e 4 lado a lado formam 34.\n• Para remover um sinal, arraste-o para fora da expressão. Desfazer volta a última alteração.\n• Fácil traz raiz quadrada, raiz cúbica, fatorial, potência, módulo, chão e teto. Só nesse nível a divisão pode não ser inteira.\n• Intermediário tira chão e teto. Avançado fica com raiz quadrada, fatorial e módulo. Difícil fica com +, −, ×, ÷, parênteses e módulo.\n• Pular troca o número. Os que você já resolveu não aparecem de novo.\n• Dá para jogar sem conta. Entre pela aba Conta para salvar o progresso na nuvem.",
+  "helpBody": "Você recebe quatro dígitos nesta ordem. Coloque sinais nos espaços antes do primeiro, entre eles e depois do último, até os dois lados do = ficarem iguais.\n\n• Toque num espaço para selecioná-lo (ele fica destacado) e depois toque num sinal para colocá-lo ali. Ou arraste o sinal direto para o espaço.\n• A expressão começa sem sinais. O = não vem no meio: coloque-o onde a igualdade fizer sentido.\n• Um espaço vazio junta os dígitos. 3 e 4 lado a lado formam 34.\n• Para remover um sinal, arraste-o para fora da expressão. Desfazer volta a última alteração.\n• Fácil traz raiz quadrada, raiz cúbica, fatorial, potência, módulo, chão e teto. Só nesse nível a divisão pode não ser inteira.\n• Intermediário tira chão e teto. Avançado fica com raiz quadrada, fatorial e módulo. Difícil fica com +, −, ×, ÷, parênteses e módulo.\n• Pular troca o número. Os que você já resolveu não aparecem de novo.\n• Dá para jogar sem conta. Entre pela aba Conta para salvar o progresso na nuvem.\n• Travou? A lâmpada dá até 3 dicas; cada uma custa 1 ponto naquele número.\n• No computador você pode digitar os sinais, usar ← → para escolher o espaço, Backspace para apagar, Ctrl+Z para desfazer e Enter para verificar.",
   "operatorsForLevel": "Operadores deste nível",
   "puzzleNumber": "Número",
   "guestBanner": "Jogando como convidado — o progresso fica neste dispositivo e passa para a sua conta quando você entrar.",
@@ -101,5 +101,70 @@
   "signInMethod": "Forma de login",
   "methodGoogle": "Google",
   "methodEmail": "E-mail e senha",
-  "loginOptional": "Entrar é opcional. Crie uma conta para guardar seu progresso na nuvem."
+  "loginOptional": "Entrar é opcional. Crie uma conta para guardar seu progresso na nuvem.",
+  "notEqualValues": "Ainda não é igual: o lado esquerdo dá {left} e o direito dá {right}.",
+  "errorDivByZero": "Não é permitido dividir por zero.",
+  "errorNegativeRoot": "Há uma raiz quadrada de número negativo.",
+  "errorFactorial": "O fatorial (!) só vale para números inteiros de 0 a 20.",
+  "errorUnbalanced": "Confira os parênteses e as barras |: todo que abre precisa fechar.",
+  "errorMissingNumber": "Falta um número ao lado de algum sinal.",
+  "hint": "Dica",
+  "hintTitle": "Dica {level} de {total}",
+  "moreHint": "Mais uma dica",
+  "hintCostNote": "Cada dica custa 1 ponto neste número.",
+  "hintNoMore": "Esta é a solução completa. Monte-a e toque em Verificar.",
+  "hintUnavailable": "Não há dica para este número.",
+  "pointsGained": "+{points} pontos",
+  "tutorialStep1Title": "Seus quatro dígitos",
+  "tutorialStep1Body": "Os dígitos ficam sempre nesta ordem. Você só coloca sinais nos espaços entre eles.",
+  "tutorialStep2Title": "Escolha um espaço e um sinal",
+  "tutorialStep2Body": "Toque num espaço (ele acende) e toque num sinal abaixo. Você também pode arrastar o sinal direto para o espaço.",
+  "tutorialStep3Title": "Deixe a equação verdadeira",
+  "tutorialStep3Body": "Coloque um = de modo que os dois lados tenham o mesmo valor e toque em Verificar. Travou? Peça uma dica ou pule.",
+  "tutorialNext": "Próximo",
+  "tutorialDone": "Vamos jogar!",
+  "tutorialSkip": "Pular tutorial",
+  "showTutorial": "Ver tutorial",
+  "progressByLevel": "Resolvidos por nível",
+  "progressLevelCount": "{solved} de {total}",
+  "progressMapTitle": "Mapa dos números 1000–9999",
+  "progressMapHint": "Cada quadrado é um número. Toque num que você resolveu para ver a sua solução.",
+  "legendNotYet": "Ainda não",
+  "@notEqualValues": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "right": {
+        "type": "String"
+      }
+    }
+  },
+  "@hintTitle": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@pointsGained": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "@progressLevelCount": {
+    "placeholders": {
+      "solved": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }

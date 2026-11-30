@@ -229,7 +229,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'You get four digits in this order. Put signs in the gaps before the first digit, between them, and after the last one, until both sides of = are equal.\n\n• Tap a gap to select it (it lights up), then tap a sign to put it there. Or drag a sign straight into a gap.\n• The expression starts empty. = is not placed in the middle: put it where the equality makes sense.\n• An empty gap joins digits. 3 and 4 side by side make 34.\n• To remove a sign, drag it off the expression. Undo takes back your last change.\n• Easy adds square root, cube root, factorial, power, absolute value, floor, and ceiling. Only this level allows a non-integer division.\n• Intermediate drops floor and ceiling. Advanced keeps square root, factorial, and absolute value. Hard keeps +, −, ×, ÷, parentheses, and absolute value.\n• Skip replaces the number. Solved ones do not appear again.\n• You can play without an account. Sign in on the Account tab to save your progress in the cloud.';
+      'You get four digits in this order. Put signs in the gaps before the first digit, between them, and after the last one, until both sides of = are equal.\n\n• Tap a gap to select it (it lights up), then tap a sign to put it there. Or drag a sign straight into a gap.\n• The expression starts empty. = is not placed in the middle: put it where the equality makes sense.\n• An empty gap joins digits. 3 and 4 side by side make 34.\n• To remove a sign, drag it off the expression. Undo takes back your last change.\n• Easy adds square root, cube root, factorial, power, absolute value, floor, and ceiling. Only this level allows a non-integer division.\n• Intermediate drops floor and ceiling. Advanced keeps square root, factorial, and absolute value. Hard keeps +, −, ×, ÷, parentheses, and absolute value.\n• Skip replaces the number. Solved ones do not appear again.\n• You can play without an account. Sign in on the Account tab to save your progress in the cloud.\n• Stuck? The lightbulb gives up to 3 hints; each one costs 1 point on that number.\n• On a computer you can type the signs, use ← → to choose a gap, Backspace to erase, Ctrl+Z to undo and Enter to verify.';
 
   @override
   String get operatorsForLevel => 'Operators for this level';
@@ -322,4 +322,104 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get loginOptional =>
       'Signing in is optional. Create an account to keep your progress in the cloud.';
+
+  @override
+  String notEqualValues(String left, String right) {
+    return 'Not equal yet: the left side is $left and the right side is $right.';
+  }
+
+  @override
+  String get errorDivByZero => 'Division by zero is not allowed.';
+
+  @override
+  String get errorNegativeRoot =>
+      'There is a square root of a negative number.';
+
+  @override
+  String get errorFactorial =>
+      'Factorial (!) only works on whole numbers from 0 to 20.';
+
+  @override
+  String get errorUnbalanced =>
+      'Check the parentheses and | bars: every one that opens must close.';
+
+  @override
+  String get errorMissingNumber => 'A sign is missing a number next to it.';
+
+  @override
+  String get hint => 'Hint';
+
+  @override
+  String hintTitle(int level, int total) {
+    return 'Hint $level of $total';
+  }
+
+  @override
+  String get moreHint => 'Another hint';
+
+  @override
+  String get hintCostNote => 'Each hint costs 1 point on this number.';
+
+  @override
+  String get hintNoMore =>
+      'This is the full solution. Build it and tap Verify.';
+
+  @override
+  String get hintUnavailable => 'No hint available for this number.';
+
+  @override
+  String pointsGained(int points) {
+    return '+$points points';
+  }
+
+  @override
+  String get tutorialStep1Title => 'Your four digits';
+
+  @override
+  String get tutorialStep1Body =>
+      'These digits always stay in this order. You only add signs in the gaps between them.';
+
+  @override
+  String get tutorialStep2Title => 'Pick a gap, then a sign';
+
+  @override
+  String get tutorialStep2Body =>
+      'Tap a gap (it lights up) and tap a sign below. You can also drag a sign straight into a gap.';
+
+  @override
+  String get tutorialStep3Title => 'Make it true';
+
+  @override
+  String get tutorialStep3Body =>
+      'Place one = so both sides have the same value, then tap Verify. Stuck? Use a hint or skip.';
+
+  @override
+  String get tutorialNext => 'Next';
+
+  @override
+  String get tutorialDone => 'Let’s play!';
+
+  @override
+  String get tutorialSkip => 'Skip tutorial';
+
+  @override
+  String get showTutorial => 'Show tutorial';
+
+  @override
+  String get progressByLevel => 'Solved by level';
+
+  @override
+  String progressLevelCount(int solved, int total) {
+    return '$solved of $total';
+  }
+
+  @override
+  String get progressMapTitle => 'Map of numbers 1000–9999';
+
+  @override
+  String get progressMapHint =>
+      'Each square is a number. Tap one you solved to see your solution.';
+
+  @override
+  String get legendNotYet => 'Not yet';
 }

@@ -232,7 +232,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'Makakakuha ka ng apat na digit sa ganitong pagkakasunod. Maglagay ng mga sign sa mga puwang bago ang unang digit, sa pagitan nila, at pagkatapos ng huli, hanggang magkapantay ang dalawang panig ng =.\n\n• I-tap ang isang puwang para piliin ito (iilaw ito), saka i-tap ang isang sign para ilagay doon. O i-drag nang diretso ang sign sa puwang.\n• Walang laman ang expression sa simula. Hindi nakalagay sa gitna ang =: ilagay ito kung saan magiging tama ang pagkakapantay.\n• Pinagdudugtong ng bakanteng puwang ang mga digit. Ang 3 at 4 na magkatabi ay nagiging 34.\n• Para mag-alis ng sign, i-drag ito palabas ng expression. Binabawi ng I-undo ang huli mong pagbabago.\n• Sa Madali, may square root, cube root, factorial, power, absolute value, floor, at ceiling. Sa level lang na ito puwede ang division na hindi buo ang sagot.\n• Wala nang floor at ceiling sa Katamtaman. Sa Abante, natitira ang square root, factorial, at absolute value. Sa Mahirap, natitira ang +, −, ×, ÷, panaklong, at absolute value.\n• Pinapalitan ng Laktawan ang numero. Hindi na lalabas ulit ang mga nalutas mo na.\n• Puwede kang maglaro nang walang account. Mag-sign in sa tab na Account para i-save ang progreso mo sa cloud.';
+      'Makakakuha ka ng apat na digit sa ganitong pagkakasunod. Maglagay ng mga sign sa mga puwang bago ang unang digit, sa pagitan nila, at pagkatapos ng huli, hanggang magkapantay ang dalawang panig ng =.\n\n• I-tap ang isang puwang para piliin ito (iilaw ito), saka i-tap ang isang sign para ilagay doon. O i-drag nang diretso ang sign sa puwang.\n• Walang laman ang expression sa simula. Hindi nakalagay sa gitna ang =: ilagay ito kung saan magiging tama ang pagkakapantay.\n• Pinagdudugtong ng bakanteng puwang ang mga digit. Ang 3 at 4 na magkatabi ay nagiging 34.\n• Para mag-alis ng sign, i-drag ito palabas ng expression. Binabawi ng I-undo ang huli mong pagbabago.\n• Sa Madali, may square root, cube root, factorial, power, absolute value, floor, at ceiling. Sa level lang na ito puwede ang division na hindi buo ang sagot.\n• Wala nang floor at ceiling sa Katamtaman. Sa Abante, natitira ang square root, factorial, at absolute value. Sa Mahirap, natitira ang +, −, ×, ÷, panaklong, at absolute value.\n• Pinapalitan ng Laktawan ang numero. Hindi na lalabas ulit ang mga nalutas mo na.\n• Puwede kang maglaro nang walang account. Mag-sign in sa tab na Account para i-save ang progreso mo sa cloud.\n• Na-stuck? Ang bumbilya ay nagbibigay ng hanggang 3 hint; bawat isa ay bawas na 1 puntos sa numerong iyon.\n• Sa computer, puwede mong i-type ang mga sign, gamitin ang ← → para pumili ng puwang, Backspace para magbura, Ctrl+Z para mag-undo, at Enter para suriin.';
 
   @override
   String get operatorsForLevel => 'Mga operator sa level na ito';
@@ -325,4 +325,103 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get loginOptional =>
       'Opsyonal ang pag-sign in. Gumawa ng account para maitago ang progreso mo sa cloud.';
+
+  @override
+  String notEqualValues(String left, String right) {
+    return 'Hindi pa pantay: $left ang kaliwang panig at $right ang kanang panig.';
+  }
+
+  @override
+  String get errorDivByZero => 'Bawal ang paghahati sa zero.';
+
+  @override
+  String get errorNegativeRoot => 'May square root ng negatibong numero.';
+
+  @override
+  String get errorFactorial =>
+      'Gumagana lang ang factorial (!) sa buong numero mula 0 hanggang 20.';
+
+  @override
+  String get errorUnbalanced =>
+      'Suriin ang mga panaklong at | bar: dapat isara ang bawat binuksan.';
+
+  @override
+  String get errorMissingNumber => 'May sign na walang katabing numero.';
+
+  @override
+  String get hint => 'Hint';
+
+  @override
+  String hintTitle(int level, int total) {
+    return 'Hint $level sa $total';
+  }
+
+  @override
+  String get moreHint => 'Isa pang hint';
+
+  @override
+  String get hintCostNote => 'Bawat hint ay bawas na 1 puntos sa numerong ito.';
+
+  @override
+  String get hintNoMore =>
+      'Ito na ang buong solusyon. Buuin ito at i-tap ang Suriin.';
+
+  @override
+  String get hintUnavailable => 'Walang hint para sa numerong ito.';
+
+  @override
+  String pointsGained(int points) {
+    return '+$points puntos';
+  }
+
+  @override
+  String get tutorialStep1Title => 'Ang apat mong digit';
+
+  @override
+  String get tutorialStep1Body =>
+      'Laging nasa ganitong pagkakasunod ang mga digit. Maglalagay ka lang ng mga sign sa mga puwang sa pagitan nila.';
+
+  @override
+  String get tutorialStep2Title => 'Pumili ng puwang, saka ng sign';
+
+  @override
+  String get tutorialStep2Body =>
+      'I-tap ang isang puwang (iilaw ito) at i-tap ang isang sign sa ibaba. Puwede mo ring i-drag nang diretso ang sign sa puwang.';
+
+  @override
+  String get tutorialStep3Title => 'Gawin itong tama';
+
+  @override
+  String get tutorialStep3Body =>
+      'Maglagay ng isang = para magkapareho ang halaga ng dalawang panig, saka i-tap ang Suriin. Na-stuck? Gumamit ng hint o laktawan.';
+
+  @override
+  String get tutorialNext => 'Susunod';
+
+  @override
+  String get tutorialDone => 'Tara, laro na!';
+
+  @override
+  String get tutorialSkip => 'Laktawan ang tutorial';
+
+  @override
+  String get showTutorial => 'Ipakita ang tutorial';
+
+  @override
+  String get progressByLevel => 'Nalutas bawat level';
+
+  @override
+  String progressLevelCount(int solved, int total) {
+    return '$solved sa $total';
+  }
+
+  @override
+  String get progressMapTitle => 'Mapa ng mga numerong 1000–9999';
+
+  @override
+  String get progressMapHint =>
+      'Bawat parisukat ay isang numero. I-tap ang nalutas mo para makita ang solusyon mo.';
+
+  @override
+  String get legendNotYet => 'Hindi pa';
 }

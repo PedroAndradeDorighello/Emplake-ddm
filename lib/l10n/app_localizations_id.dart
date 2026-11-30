@@ -230,7 +230,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'Kamu mendapat empat angka dengan urutan ini. Pasang tanda di celah sebelum angka pertama, di antara angka, dan setelah angka terakhir, sampai kedua sisi = sama.\n\n• Ketuk celah untuk memilihnya (celah akan menyala), lalu ketuk tanda untuk memasangnya di sana. Atau seret tanda langsung ke celah.\n• Ekspresi dimulai kosong. = tidak diletakkan di tengah: pasang di tempat yang membuat persamaannya masuk akal.\n• Celah kosong menggabungkan angka. 3 dan 4 berdampingan menjadi 34.\n• Untuk menghapus tanda, seret keluar dari ekspresi. Urungkan membatalkan perubahan terakhirmu.\n• Mudah menambahkan akar kuadrat, akar pangkat tiga, faktorial, pangkat, nilai mutlak, pembulatan ke bawah, dan pembulatan ke atas. Hanya level ini yang membolehkan pembagian tak bulat.\n• Menengah menghilangkan pembulatan ke bawah dan ke atas. Mahir menyisakan akar kuadrat, faktorial, dan nilai mutlak. Sulit menyisakan +, −, ×, ÷, tanda kurung, dan nilai mutlak.\n• Lewati mengganti angkanya. Angka yang sudah terpecahkan tidak muncul lagi.\n• Kamu bisa bermain tanpa akun. Masuk di tab Akun untuk menyimpan progres di cloud.';
+      'Kamu mendapat empat angka dengan urutan ini. Pasang tanda di celah sebelum angka pertama, di antara angka, dan setelah angka terakhir, sampai kedua sisi = sama.\n\n• Ketuk celah untuk memilihnya (celah akan menyala), lalu ketuk tanda untuk memasangnya di sana. Atau seret tanda langsung ke celah.\n• Ekspresi dimulai kosong. = tidak diletakkan di tengah: pasang di tempat yang membuat persamaannya masuk akal.\n• Celah kosong menggabungkan angka. 3 dan 4 berdampingan menjadi 34.\n• Untuk menghapus tanda, seret keluar dari ekspresi. Urungkan membatalkan perubahan terakhirmu.\n• Mudah menambahkan akar kuadrat, akar pangkat tiga, faktorial, pangkat, nilai mutlak, pembulatan ke bawah, dan pembulatan ke atas. Hanya level ini yang membolehkan pembagian tak bulat.\n• Menengah menghilangkan pembulatan ke bawah dan ke atas. Mahir menyisakan akar kuadrat, faktorial, dan nilai mutlak. Sulit menyisakan +, −, ×, ÷, tanda kurung, dan nilai mutlak.\n• Lewati mengganti angkanya. Angka yang sudah terpecahkan tidak muncul lagi.\n• Kamu bisa bermain tanpa akun. Masuk di tab Akun untuk menyimpan progres di cloud.\n• Buntu? Bola lampu memberi hingga 3 petunjuk; tiap petunjuk mengurangi 1 poin untuk angka itu.\n• Di komputer kamu bisa mengetik tanda, pakai ← → untuk memilih celah, Backspace untuk menghapus, Ctrl+Z untuk mengurungkan, dan Enter untuk memeriksa.';
 
   @override
   String get operatorsForLevel => 'Operator level ini';
@@ -323,4 +323,103 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get loginOptional =>
       'Masuk bersifat opsional. Buat akun untuk menyimpan progresmu di cloud.';
+
+  @override
+  String notEqualValues(String left, String right) {
+    return 'Belum sama: sisi kiri $left dan sisi kanan $right.';
+  }
+
+  @override
+  String get errorDivByZero => 'Pembagian dengan nol tidak diperbolehkan.';
+
+  @override
+  String get errorNegativeRoot => 'Ada akar kuadrat dari bilangan negatif.';
+
+  @override
+  String get errorFactorial =>
+      'Faktorial (!) hanya berlaku untuk bilangan bulat 0 sampai 20.';
+
+  @override
+  String get errorUnbalanced =>
+      'Periksa tanda kurung dan garis |: setiap yang dibuka harus ditutup.';
+
+  @override
+  String get errorMissingNumber =>
+      'Ada tanda yang tidak punya angka di sebelahnya.';
+
+  @override
+  String get hint => 'Petunjuk';
+
+  @override
+  String hintTitle(int level, int total) {
+    return 'Petunjuk $level dari $total';
+  }
+
+  @override
+  String get moreHint => 'Petunjuk lain';
+
+  @override
+  String get hintCostNote => 'Tiap petunjuk mengurangi 1 poin untuk angka ini.';
+
+  @override
+  String get hintNoMore => 'Ini solusi lengkapnya. Susun lalu ketuk Periksa.';
+
+  @override
+  String get hintUnavailable => 'Tidak ada petunjuk untuk angka ini.';
+
+  @override
+  String pointsGained(int points) {
+    return '+$points poin';
+  }
+
+  @override
+  String get tutorialStep1Title => 'Empat angkamu';
+
+  @override
+  String get tutorialStep1Body =>
+      'Angka-angka ini selalu tetap dalam urutan ini. Kamu hanya menambahkan tanda di celah di antaranya.';
+
+  @override
+  String get tutorialStep2Title => 'Pilih celah, lalu tanda';
+
+  @override
+  String get tutorialStep2Body =>
+      'Ketuk celah (celah akan menyala) lalu ketuk tanda di bawah. Kamu juga bisa menyeret tanda langsung ke celah.';
+
+  @override
+  String get tutorialStep3Title => 'Buat jadi benar';
+
+  @override
+  String get tutorialStep3Body =>
+      'Pasang satu = agar kedua sisi bernilai sama, lalu ketuk Periksa. Buntu? Pakai petunjuk atau lewati.';
+
+  @override
+  String get tutorialNext => 'Berikutnya';
+
+  @override
+  String get tutorialDone => 'Ayo main!';
+
+  @override
+  String get tutorialSkip => 'Lewati tutorial';
+
+  @override
+  String get showTutorial => 'Tampilkan tutorial';
+
+  @override
+  String get progressByLevel => 'Terpecahkan per level';
+
+  @override
+  String progressLevelCount(int solved, int total) {
+    return '$solved dari $total';
+  }
+
+  @override
+  String get progressMapTitle => 'Peta angka 1000–9999';
+
+  @override
+  String get progressMapHint =>
+      'Setiap kotak adalah satu angka. Ketuk yang sudah terpecahkan untuk melihat solusimu.';
+
+  @override
+  String get legendNotYet => 'Belum';
 }

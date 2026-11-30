@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
@@ -13,6 +15,8 @@ import '../services/solution_steps.dart';
 import '../theme/screen_scale.dart';
 import '../widgets/custom_loader.dart';
 import '../widgets/account_button.dart';
+import '../widgets/progress/level_rings.dart';
+import '../widgets/progress/number_map.dart';
 
 class ProgressScreen extends ConsumerWidget {
   const ProgressScreen({super.key});
@@ -26,8 +30,7 @@ class ProgressScreen extends ConsumerWidget {
     final scheme = Theme.of(context).colorScheme;
     final fontSize = ScreenScale.of(context).compact ? 18.0 : 24.0;
     final expr = saved?.expression;
-    final latex =
-        expr == null || expr.isEmpty ? null : expressionToLatex(expr);
+    final latex = expr == null || expr.isEmpty ? null : expressionToLatex(expr);
     final steps = latex == null || saved == null
         ? const <String>[]
         : solutionLatexSteps(expr!, saved.difficulty);
@@ -54,9 +57,8 @@ class ProgressScreen extends ConsumerWidget {
                           const SizedBox(height: 12),
                           Text(
                             l10n.showSolutionSteps,
-                            style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                                  color: scheme.primary,
-                                ),
+                            style: Theme.of(context).textTheme.labelMedium
+                                ?.copyWith(color: scheme.primary),
                           ),
                           const SizedBox(height: 8),
                           for (var i = 0; i < steps.length; i++) ...[
@@ -149,56 +151,117 @@ class ProgressScreen extends ConsumerWidget {
           final solved = progress.solved.reversed.toList();
           final skipped = progress.skipped.toList()..sort();
 
-          return ListView(
-            padding: const EdgeInsets.all(16),
-            children: [
-              _StatRow(label: l10n.score, value: '${progress.score}'),
-              _StatRow(label: l10n.solvedCount, value: '${solved.length}'),
-              _StatRow(label: l10n.skippedCount, value: '${skipped.length}'),
-              const SizedBox(height: 16),
-              Text(l10n.solvedCount, style: Theme.of(context).textTheme.titleMedium),
-              const SizedBox(height: 4),
-              Text(
-                l10n.tapSolvedHint,
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-              const SizedBox(height: 8),
-              if (solved.isEmpty)
-                Text(l10n.noSolvedYet)
-              else
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    for (final n in solved)
-                      ActionChip(
-                        label: Text('$n'),
-                        avatar: progress.solutions.containsKey(n)
-                            ? const Icon(Icons.functions, size: 16)
-                            : null,
-                        onPressed: () => _showSolution(
-                          context,
-                          n,
-                          progress.solutions[n],
-                        ),
-                      ),
-                  ],
-                ),
-              const SizedBox(height: 24),
-              Text(l10n.skippedCount, style: Theme.of(context).textTheme.titleMedium),
-              const SizedBox(height: 8),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
+          final solvedSet = progress.solved.toSet();
+          void openSolution(int n) =>
+              _showSolution(context, n, progress.solutions[n]);
+
+          return LayoutBuilder(
+            builder: (context, constraints) {
+              const maxContent = 1000.0;
+              final pad = ScreenScale.of(context).compact ? 12.0 : 16.0;
+              final side = math.max(
+                pad,
+                (constraints.maxWidth - maxContent) / 2,
+              );
+              final contentWidth = constraints.maxWidth - side * 2;
+              final sideBySide = contentWidth >= 760;
+              final textTheme = Theme.of(context).textTheme;
+
+              final rings = Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  for (final n in skipped)
-                    Chip(
-                      label: Text('$n'),
-                      avatar: const Icon(Icons.skip_next, size: 16),
-                    ),
+                  Text(l10n.progressByLevel, style: textTheme.titleMedium),
+                  const SizedBox(height: 12),
+                  LevelRings(
+                    progress: progress,
+                    columns: sideBySide || contentWidth < 340 ? 2 : 4,
+                  ),
                 ],
-              ),
-            ],
+              );
+              final map = NumberMap(
+                solved: solvedSet,
+                skipped: progress.skipped,
+                onSolvedTap: openSolution,
+              );
+
+              return ListView(
+                padding: EdgeInsetsDirectional.fromSTEB(
+                  side,
+                  pad,
+                  side,
+                  pad + 8,
+                ),
+                children: [
+                  _StatRow(label: l10n.score, value: '${progress.score}'),
+                  _StatRow(label: l10n.solvedCount, value: '${solved.length}'),
+                  _StatRow(
+                    label: l10n.skippedCount,
+                    value: '${skipped.length}',
+                  ),
+                  const SizedBox(height: 20),
+                  if (sideBySide)
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(width: 280, child: rings),
+                        const SizedBox(width: 32),
+                        Expanded(child: map),
+                      ],
+                    )
+                  else ...[
+                    rings,
+                    const SizedBox(height: 28),
+                    map,
+                  ],
+                  const SizedBox(height: 28),
+                  Text(
+                    l10n.solvedCount,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    l10n.tapSolvedHint,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  const SizedBox(height: 8),
+                  if (solved.isEmpty)
+                    Text(l10n.noSolvedYet)
+                  else
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final n in solved)
+                          ActionChip(
+                            label: Text('$n'),
+                            avatar: progress.solutions.containsKey(n)
+                                ? const Icon(Icons.functions, size: 16)
+                                : null,
+                            onPressed: () => openSolution(n),
+                          ),
+                      ],
+                    ),
+                  const SizedBox(height: 24),
+                  Text(
+                    l10n.skippedCount,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final n in skipped)
+                        Chip(
+                          label: Text('$n'),
+                          avatar: const Icon(Icons.skip_next, size: 16),
+                        ),
+                    ],
+                  ),
+                ],
+              );
+            },
           );
         },
       ),
@@ -227,7 +290,8 @@ class _MathLine extends StatelessWidget {
         textStyle: TextStyle(fontSize: fontSize, color: color),
         onErrorFallback: (_) => SelectableText(
           latex,
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(color: color),
+          style: Theme.of(context).textTheme.titleMedium
+              ?.copyWith(color: color),
         ),
       ),
     );

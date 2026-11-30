@@ -230,7 +230,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'Dostajesz cztery cyfry w tej kolejności. Wstawiaj znaki w luki przed pierwszą cyfrą, między nimi i po ostatniej, aż obie strony = będą równe.\n\n• Dotknij luki, aby ją zaznaczyć (podświetli się), a potem dotknij znaku, aby go tam wstawić. Możesz też przeciągnąć znak prosto do luki.\n• Wyrażenie jest na początku puste. = nie stoi w środku: wstaw je tam, gdzie równość ma sens.\n• Pusta luka łączy cyfry. 3 i 4 obok siebie dają 34.\n• Aby usunąć znak, przeciągnij go poza wyrażenie. Cofnij wycofuje ostatnią zmianę.\n• Łatwy dodaje pierwiastek kwadratowy, pierwiastek sześcienny, silnię, potęgę, wartość bezwzględną, podłogę i sufit. Tylko na tym poziomie dzielenie może być niecałkowite.\n• Średni usuwa podłogę i sufit. Zaawansowany zostawia pierwiastek kwadratowy, silnię i wartość bezwzględną. Trudny zostawia +, −, ×, ÷, nawiasy i wartość bezwzględną.\n• Pomiń zmienia liczbę. Rozwiązane liczby już się nie pojawią.\n• Możesz grać bez konta. Zaloguj się w karcie Konto, aby zapisać postępy w chmurze.';
+      'Dostajesz cztery cyfry w tej kolejności. Wstawiaj znaki w luki przed pierwszą cyfrą, między nimi i po ostatniej, aż obie strony = będą równe.\n\n• Dotknij luki, aby ją zaznaczyć (podświetli się), a potem dotknij znaku, aby go tam wstawić. Możesz też przeciągnąć znak prosto do luki.\n• Wyrażenie jest na początku puste. = nie stoi w środku: wstaw je tam, gdzie równość ma sens.\n• Pusta luka łączy cyfry. 3 i 4 obok siebie dają 34.\n• Aby usunąć znak, przeciągnij go poza wyrażenie. Cofnij wycofuje ostatnią zmianę.\n• Łatwy dodaje pierwiastek kwadratowy, pierwiastek sześcienny, silnię, potęgę, wartość bezwzględną, podłogę i sufit. Tylko na tym poziomie dzielenie może być niecałkowite.\n• Średni usuwa podłogę i sufit. Zaawansowany zostawia pierwiastek kwadratowy, silnię i wartość bezwzględną. Trudny zostawia +, −, ×, ÷, nawiasy i wartość bezwzględną.\n• Pomiń zmienia liczbę. Rozwiązane liczby już się nie pojawią.\n• Możesz grać bez konta. Zaloguj się w karcie Konto, aby zapisać postępy w chmurze.\n• Utknąłeś? Żarówka daje do 3 podpowiedzi; każda kosztuje 1 punkt za tę liczbę.\n• Na komputerze możesz wpisywać znaki, wybierać lukę strzałkami ← →, usuwać klawiszem Backspace, cofać przez Ctrl+Z i sprawdzać klawiszem Enter.';
 
   @override
   String get operatorsForLevel => 'Operatory na tym poziomie';
@@ -323,4 +323,103 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get loginOptional =>
       'Logowanie jest opcjonalne. Utwórz konto, aby zachować postępy w chmurze.';
+
+  @override
+  String notEqualValues(String left, String right) {
+    return 'Jeszcze nie równe: lewa strona to $left, a prawa $right.';
+  }
+
+  @override
+  String get errorDivByZero => 'Dzielenie przez zero jest niedozwolone.';
+
+  @override
+  String get errorNegativeRoot =>
+      'Jest tu pierwiastek kwadratowy z liczby ujemnej.';
+
+  @override
+  String get errorFactorial =>
+      'Silnia (!) działa tylko dla liczb całkowitych od 0 do 20.';
+
+  @override
+  String get errorUnbalanced =>
+      'Sprawdź nawiasy i kreski |: każdy otwarty musi zostać zamknięty.';
+
+  @override
+  String get errorMissingNumber => 'Przy jednym ze znaków brakuje liczby.';
+
+  @override
+  String get hint => 'Podpowiedź';
+
+  @override
+  String hintTitle(int level, int total) {
+    return 'Podpowiedź $level z $total';
+  }
+
+  @override
+  String get moreHint => 'Kolejna podpowiedź';
+
+  @override
+  String get hintCostNote => 'Każda podpowiedź kosztuje 1 punkt za tę liczbę.';
+
+  @override
+  String get hintNoMore => 'To pełne rozwiązanie. Ułóż je i dotknij Sprawdź.';
+
+  @override
+  String get hintUnavailable => 'Brak podpowiedzi dla tej liczby.';
+
+  @override
+  String pointsGained(int points) {
+    return '+$points pkt';
+  }
+
+  @override
+  String get tutorialStep1Title => 'Twoje cztery cyfry';
+
+  @override
+  String get tutorialStep1Body =>
+      'Te cyfry zawsze zostają w tej kolejności. Dodajesz tylko znaki w luki między nimi.';
+
+  @override
+  String get tutorialStep2Title => 'Wybierz lukę, potem znak';
+
+  @override
+  String get tutorialStep2Body =>
+      'Dotknij luki (podświetli się), a potem znaku poniżej. Możesz też przeciągnąć znak prosto do luki.';
+
+  @override
+  String get tutorialStep3Title => 'Spraw, by była prawdziwa';
+
+  @override
+  String get tutorialStep3Body =>
+      'Postaw jeden = tak, by obie strony miały tę samą wartość, i dotknij Sprawdź. Utknąłeś? Użyj podpowiedzi lub pomiń.';
+
+  @override
+  String get tutorialNext => 'Dalej';
+
+  @override
+  String get tutorialDone => 'Grajmy!';
+
+  @override
+  String get tutorialSkip => 'Pomiń samouczek';
+
+  @override
+  String get showTutorial => 'Pokaż samouczek';
+
+  @override
+  String get progressByLevel => 'Rozwiązane według poziomu';
+
+  @override
+  String progressLevelCount(int solved, int total) {
+    return '$solved z $total';
+  }
+
+  @override
+  String get progressMapTitle => 'Mapa liczb 1000–9999';
+
+  @override
+  String get progressMapHint =>
+      'Każdy kwadrat to liczba. Dotknij rozwiązanej, aby zobaczyć swoje rozwiązanie.';
+
+  @override
+  String get legendNotYet => 'Jeszcze nie';
 }

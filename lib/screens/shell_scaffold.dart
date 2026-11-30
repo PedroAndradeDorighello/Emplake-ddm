@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../l10n/app_localizations.dart';
 import '../providers/auth_provider.dart';
 import '../providers/settings_provider.dart';
+import '../providers/tutorial_provider.dart';
 import '../router/app_router.dart';
 import '../services/progress_repository.dart';
 import '../theme/screen_scale.dart';
@@ -82,9 +83,16 @@ class _ShellScaffoldState extends ConsumerState<ShellScaffold> {
             context.go(_routes[i]!);
             return;
           }
-          await showHelpDialog(context);
+          final wantsTutorial = await showHelpDialog(context);
           // Ajuda é um diálogo, não uma página: a bolha volta para a aba atual.
           if (!mounted) return;
+          if (wantsTutorial) {
+            // O tutorial aponta para peças da tela de jogo.
+            this.context.go('/play');
+            ref.read(tutorialRequestProvider.notifier).state++;
+            _navKey.currentState?.setPage(0);
+            return;
+          }
           final current = _indexFor(GoRouterState.of(this.context).uri.toString());
           _navKey.currentState?.setPage(current);
         },

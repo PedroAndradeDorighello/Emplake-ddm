@@ -6,10 +6,26 @@ import '../models/user_progress.dart';
 import '../services/expression_evaluator.dart';
 import '../services/progress_repository.dart';
 import '../services/puzzle_generator.dart';
+import '../services/solver.dart';
 import '../services/sound_service.dart';
 import 'auth_provider.dart';
 
-enum VerifyFeedback { none, correct, incorrect, invalid, missingEquals, nonIntegerDivision }
+enum VerifyFeedback {
+  none,
+  correct,
+  incorrect,
+  invalid,
+  missingEquals,
+  nonIntegerDivision,
+  divByZero,
+  negativeRoot,
+  badFactorial,
+  unbalanced,
+  missingNumber,
+}
+
+/// Quantas dicas existem por número: onde fica o =, mais um sinal, tudo.
+const kMaxHints = 3;
 
 class GameViewState {
   GameViewState({
@@ -19,6 +35,13 @@ class GameViewState {
     this.resetAnim = 0,
     this.loading = false,
     this.canUndo = false,
+    this.hintLevel = 0,
+    this.hintSolution,
+    this.hintMissing = false,
+    this.leftValue,
+    this.rightValue,
+    this.failCount = 0,
+    this.lastPoints = 0,
   });
 
   final PuzzleState puzzle;
@@ -27,6 +50,21 @@ class GameViewState {
   final int resetAnim;
   final bool loading;
   final bool canUndo;
+
+  /// 0 = nenhuma dica pedida neste número.
+  final int hintLevel;
+  final String? hintSolution;
+  final bool hintMissing;
+
+  /// Valores de cada lado na última verificação incorreta.
+  final double? leftValue;
+  final double? rightValue;
+
+  /// Incrementa a cada erro: dispara a animação de tremida.
+  final int failCount;
+
+  /// Pontos ganhos no último acerto.
+  final int lastPoints;
 
   /// Depois do acerto a equação fica travada até avançar.
   bool get locked => feedback == VerifyFeedback.correct;
@@ -38,6 +76,13 @@ class GameViewState {
     int? resetAnim,
     bool? loading,
     bool? canUndo,
+    int? hintLevel,
+    String? hintSolution,
+    bool? hintMissing,
+    double? leftValue,
+    double? rightValue,
+    int? failCount,
+    int? lastPoints,
   }) {
     return GameViewState(
       puzzle: puzzle ?? this.puzzle,
@@ -46,6 +91,13 @@ class GameViewState {
       resetAnim: resetAnim ?? this.resetAnim,
       loading: loading ?? this.loading,
       canUndo: canUndo ?? this.canUndo,
+      hintLevel: hintLevel ?? this.hintLevel,
+      hintSolution: hintSolution ?? this.hintSolution,
+      hintMissing: hintMissing ?? this.hintMissing,
+      leftValue: leftValue ?? this.leftValue,
+      rightValue: rightValue ?? this.rightValue,
+      failCount: failCount ?? this.failCount,
+      lastPoints: lastPoints ?? this.lastPoints,
     );
   }
 }
@@ -117,6 +169,7 @@ class GameNotifier extends StateNotifier<GameViewState> {
       puzzle: PuzzleState(digits: digitsOf(number), difficulty: d),
       progress: progress,
       resetAnim: state.resetAnim + 1,
+      failCount: state.failCount,
     );
   }
 
@@ -181,6 +234,32 @@ class GameNotifier extends StateNotifier<GameViewState> {
     _edit(state.puzzle.backspace(), sound: false);
   }
 
+  /// Revela a próxima dica (cada uma custa 1 ponto neste número).
+  void requestHint() {
+    if (state.locked || state.hintLevel >= kMaxHints) return;
+    final solution =
+        state.hintSolution ?? solveNumber(state.puzzle.number, state.puzzle.difficulty);
+    if (solution == null) {
+      state = state.copyWith(hintMissing: true);
+      return;
+    }
+    state = state.copyWith(
+      hintSolution: solution,
+      hintLevel: state.hintLevel + 1,
+    );
+  }
+
+  /// Muda o espaço selecionado com as setas do teclado.
+  void moveSelection(int delta) {
+    if (state.locked) return;
+    const order = SlotId.values;
+    final current = state.puzzle.selectedSlot;
+    final next = current == null
+        ? SlotId.mid0
+        : order[(order.indexOf(current) + delta).clamp(0, order.length - 1)];
+    selectSlot(next);
+  }
+
   void undo() {
     if (state.locked || _history.isEmpty) return;
     final prev = _history.removeLast();
@@ -210,10 +289,15 @@ class GameNotifier extends StateNotifier<GameViewState> {
       final fb = switch (result.error) {
         'missingEquals' => VerifyFeedback.missingEquals,
         'nonIntegerDivision' => VerifyFeedback.nonIntegerDivision,
+        'divByZero' => VerifyFeedback.divByZero,
+        'negativeRoot' => VerifyFeedback.negativeRoot,
+        'badFactorial' => VerifyFeedback.badFactorial,
+        'unbalanced' => VerifyFeedback.unbalanced,
+        'missingNumber' => VerifyFeedback.missingNumber,
         _ => VerifyFeedback.invalid,
       };
       // Feedback na hora; som não bloqueia a UI.
-      state = state.copyWith(feedback: fb);
+      state = state.copyWith(feedback: fb, failCount: state.failCount + 1);
       _sound.playFail();
       return;
     }
@@ -222,8 +306,9 @@ class GameNotifier extends StateNotifier<GameViewState> {
       final solvedNum = state.puzzle.number;
       final d = state.puzzle.difficulty;
       final expr = state.puzzle.displayExpression;
+      final points = (pointsFor(d) - state.hintLevel).clamp(0, pointsFor(d));
       final nextProgress = state.progress.copyWith(
-        score: state.progress.score + pointsFor(d),
+        score: state.progress.score + points,
         solved: state.progress.withSolved(solvedNum),
         solutions: {
           ...state.progress.solutions,
@@ -233,12 +318,18 @@ class GameNotifier extends StateNotifier<GameViewState> {
       state = state.copyWith(
         progress: nextProgress,
         feedback: VerifyFeedback.correct,
+        lastPoints: points,
       );
       _sound.playSuccess();
       // ignore: unawaited_futures
       _repo.save(_uid, nextProgress);
     } else {
-      state = state.copyWith(feedback: VerifyFeedback.incorrect);
+      state = state.copyWith(
+        feedback: VerifyFeedback.incorrect,
+        leftValue: result.left,
+        rightValue: result.right,
+        failCount: state.failCount + 1,
+      );
       _sound.playFail();
     }
   }

@@ -301,7 +301,8 @@ class _SlotChipState extends State<_SlotChip> {
 
   double _restGap(int count, bool compact) {
     if (count > 0) return 12;
-    return widget.hint ? (compact ? 36.0 : 48.0) : (compact ? 22.0 : 28.0);
+    // Vãos vazios largos o bastante para acertar com o dedo.
+    return widget.hint ? (compact ? 36.0 : 48.0) : (compact ? 30.0 : 40.0);
   }
 
   int _indexAt(Offset global, int count, bool compact) {
@@ -551,55 +552,98 @@ class OperatorStamps extends StatelessWidget {
   final ValueChanged<String> onStamp;
   final bool enabled;
 
+  /// Grupos com cor própria: o = em destaque, depois aritmética, agrupamento,
+  /// funções e arredondamento.
+  static const _groups = <List<String>>[
+    ['='],
+    ['+', '-', '×', '÷'],
+    ['(', ')', '|'],
+    ['√', '∛', '!', '**'],
+    ['⌊', '⌋', '⌈', '⌉'],
+  ];
+
+  static (Color, Color) _colors(ColorScheme s, int group) => switch (group) {
+        0 => (s.primary, s.onPrimary),
+        1 => (s.primaryContainer, s.onPrimaryContainer),
+        2 => (s.secondaryContainer, s.onSecondaryContainer),
+        3 => (s.tertiaryContainer, s.onTertiaryContainer),
+        _ => (s.surfaceContainerHighest, s.onSurface),
+      };
+
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final groups = <Widget>[];
+    for (var g = 0; g < _groups.length; g++) {
+      final ops = _groups[g].where(operators.contains).toList();
+      if (ops.isEmpty) continue;
+      final (bg, fg) = _colors(scheme, g);
+      groups.add(Wrap(
+        spacing: 6,
+        runSpacing: 6,
+        children: [
+          for (final op in ops)
+            Draggable<OpDrag>(
+              maxSimultaneousDrags: enabled ? 1 : 0,
+              data: OpDrag.palette(op),
+              dragAnchorStrategy: pointerDragAnchorStrategy,
+              feedback: _OpFeedback(op: op),
+              childWhenDragging: Opacity(
+                opacity: 0.35,
+                child: _OpFace(op: op, background: bg, foreground: fg),
+              ),
+              child: _OpFace(
+                op: op,
+                background: bg,
+                foreground: fg,
+                onTap: enabled ? () => onStamp(op) : null,
+              ),
+            ),
+        ],
+      ));
+    }
     return Wrap(
-      spacing: 8,
-      runSpacing: 8,
+      spacing: 16,
+      runSpacing: 10,
       alignment: WrapAlignment.center,
-      children: [
-        for (final op in operators)
-          Draggable<OpDrag>(
-            maxSimultaneousDrags: enabled ? 1 : 0,
-            data: OpDrag.palette(op),
-            dragAnchorStrategy: pointerDragAnchorStrategy,
-            feedback: _OpFeedback(op: op),
-            childWhenDragging: Opacity(
-              opacity: 0.35,
-              child: _OpFace(op: op, scheme: scheme),
-            ),
-            child: _OpFace(
-              op: op,
-              scheme: scheme,
-              onTap: enabled ? () => onStamp(op) : null,
-            ),
-          ),
-      ],
+      children: groups,
     );
   }
 }
 
 class _OpFace extends StatelessWidget {
-  const _OpFace({required this.op, required this.scheme, this.onTap});
+  const _OpFace({
+    required this.op,
+    required this.background,
+    required this.foreground,
+    this.onTap,
+  });
 
   final String op;
-  final ColorScheme scheme;
+  final Color background;
+  final Color foreground;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: scheme.surfaceContainerHighest,
-      shape: StadiumBorder(side: BorderSide(color: scheme.outlineVariant)),
+      color: background,
+      elevation: 1,
+      shape: const StadiumBorder(),
       child: InkWell(
         customBorder: const StadiumBorder(),
         onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          child: Text(
-            op,
-            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 22),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minWidth: 52, minHeight: 48),
+          child: Center(
+            widthFactor: 1,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+              child: Text(
+                op,
+                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 22, color: foreground),
+              ),
+            ),
           ),
         ),
       ),

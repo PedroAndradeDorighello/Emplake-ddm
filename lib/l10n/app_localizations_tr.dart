@@ -229,7 +229,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'Bu sırayla dört rakam alırsın. İlk rakamdan önceki, rakamlar arasındaki ve son rakamdan sonraki boşluklara işaretler koy; ta ki = işaretinin iki tarafı eşit olana kadar.\n\n• Seçmek için bir boşluğa dokun (vurgulanır), ardından oraya koymak için bir işarete dokun. Ya da bir işareti doğrudan boşluğa sürükle.\n• İfade boş başlar. = ortada durmaz: eşitliğin anlamlı olduğu yere koy.\n• Boş bir boşluk rakamları birleştirir. Yan yana 3 ve 4, 34 olur.\n• Bir işareti kaldırmak için ifadenin dışına sürükle. Geri al son değişikliğini geri alır.\n• Kolay seviyede karekök, küpkök, faktöriyel, üs, mutlak değer, taban ve tavan vardır. Tam sayı olmayan bölmeye yalnızca bu seviyede izin verilir.\n• Orta seviyede taban ve tavan yoktur. İleri seviyede karekök, faktöriyel ve mutlak değer kalır. Zor seviyede +, −, ×, ÷, parantez ve mutlak değer kalır.\n• Atla sayıyı değiştirir. Çözdüklerin tekrar çıkmaz.\n• Hesapsız oynayabilirsin. İlerlemeni bulutta saklamak için Hesap sekmesinden giriş yap.';
+      'Bu sırayla dört rakam alırsın. İlk rakamdan önceki, rakamlar arasındaki ve son rakamdan sonraki boşluklara işaretler koy; ta ki = işaretinin iki tarafı eşit olana kadar.\n\n• Seçmek için bir boşluğa dokun (vurgulanır), ardından oraya koymak için bir işarete dokun. Ya da bir işareti doğrudan boşluğa sürükle.\n• İfade boş başlar. = ortada durmaz: eşitliğin anlamlı olduğu yere koy.\n• Boş bir boşluk rakamları birleştirir. Yan yana 3 ve 4, 34 olur.\n• Bir işareti kaldırmak için ifadenin dışına sürükle. Geri al son değişikliğini geri alır.\n• Kolay seviyede karekök, küpkök, faktöriyel, üs, mutlak değer, taban ve tavan vardır. Tam sayı olmayan bölmeye yalnızca bu seviyede izin verilir.\n• Orta seviyede taban ve tavan yoktur. İleri seviyede karekök, faktöriyel ve mutlak değer kalır. Zor seviyede +, −, ×, ÷, parantez ve mutlak değer kalır.\n• Atla sayıyı değiştirir. Çözdüklerin tekrar çıkmaz.\n• Hesapsız oynayabilirsin. İlerlemeni bulutta saklamak için Hesap sekmesinden giriş yap.\n• Takıldın mı? Ampul en fazla 3 ipucu verir; her biri o sayıda 1 puana mal olur.\n• Bilgisayarda işaretleri yazabilir, ← → ile boşluk seçebilir, Backspace ile silebilir, Ctrl+Z ile geri alabilir ve Enter ile kontrol edebilirsin.';
 
   @override
   String get operatorsForLevel => 'Bu seviyenin işlemleri';
@@ -322,4 +322,102 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get loginOptional =>
       'Giriş yapmak isteğe bağlı. İlerlemeni bulutta saklamak için bir hesap oluştur.';
+
+  @override
+  String notEqualValues(String left, String right) {
+    return 'Henüz eşit değil: sol taraf $left, sağ taraf $right.';
+  }
+
+  @override
+  String get errorDivByZero => 'Sıfıra bölme yapılamaz.';
+
+  @override
+  String get errorNegativeRoot => 'Negatif bir sayının karekökü var.';
+
+  @override
+  String get errorFactorial =>
+      'Faktöriyel (!) yalnızca 0 ile 20 arasındaki tam sayılarda çalışır.';
+
+  @override
+  String get errorUnbalanced =>
+      'Parantezleri ve | çizgilerini kontrol et: açılan her biri kapanmalı.';
+
+  @override
+  String get errorMissingNumber => 'Bir işaretin yanında sayı eksik.';
+
+  @override
+  String get hint => 'İpucu';
+
+  @override
+  String hintTitle(int level, int total) {
+    return 'İpucu $level/$total';
+  }
+
+  @override
+  String get moreHint => 'Bir ipucu daha';
+
+  @override
+  String get hintCostNote => 'Her ipucu bu sayıda 1 puana mal olur.';
+
+  @override
+  String get hintNoMore => 'Bu tam çözüm. Kur ve Kontrol et\'e dokun.';
+
+  @override
+  String get hintUnavailable => 'Bu sayı için ipucu yok.';
+
+  @override
+  String pointsGained(int points) {
+    return '+$points puan';
+  }
+
+  @override
+  String get tutorialStep1Title => 'Dört rakamın';
+
+  @override
+  String get tutorialStep1Body =>
+      'Bu rakamlar hep bu sırada kalır. Sen yalnızca aralarındaki boşluklara işaret eklersin.';
+
+  @override
+  String get tutorialStep2Title => 'Bir boşluk, sonra bir işaret seç';
+
+  @override
+  String get tutorialStep2Body =>
+      'Bir boşluğa dokun (yanar) ve alttan bir işarete dokun. Bir işareti doğrudan bir boşluğa da sürükleyebilirsin.';
+
+  @override
+  String get tutorialStep3Title => 'Doğru yap';
+
+  @override
+  String get tutorialStep3Body =>
+      'İki taraf aynı değerde olsun diye bir = koy, sonra Kontrol et\'e dokun. Takıldın mı? İpucu kullan ya da atla.';
+
+  @override
+  String get tutorialNext => 'İleri';
+
+  @override
+  String get tutorialDone => 'Hadi oynayalım!';
+
+  @override
+  String get tutorialSkip => 'Öğreticiyi atla';
+
+  @override
+  String get showTutorial => 'Öğreticiyi göster';
+
+  @override
+  String get progressByLevel => 'Seviyeye göre çözülenler';
+
+  @override
+  String progressLevelCount(int solved, int total) {
+    return '$solved/$total';
+  }
+
+  @override
+  String get progressMapTitle => '1000–9999 sayı haritası';
+
+  @override
+  String get progressMapHint =>
+      'Her kare bir sayıdır. Çözümünü görmek için çözdüğün birine dokun.';
+
+  @override
+  String get legendNotYet => 'Henüz değil';
 }

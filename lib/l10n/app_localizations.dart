@@ -575,7 +575,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpBody.
   ///
   /// In en, this message translates to:
-  /// **'You get four digits in this order. Put signs in the gaps before the first digit, between them, and after the last one, until both sides of = are equal.\n\n• Tap a gap to select it (it lights up), then tap a sign to put it there. Or drag a sign straight into a gap.\n• The expression starts empty. = is not placed in the middle: put it where the equality makes sense.\n• An empty gap joins digits. 3 and 4 side by side make 34.\n• To remove a sign, drag it off the expression. Undo takes back your last change.\n• Easy adds square root, cube root, factorial, power, absolute value, floor, and ceiling. Only this level allows a non-integer division.\n• Intermediate drops floor and ceiling. Advanced keeps square root, factorial, and absolute value. Hard keeps +, −, ×, ÷, parentheses, and absolute value.\n• Skip replaces the number. Solved ones do not appear again.\n• You can play without an account. Sign in on the Account tab to save your progress in the cloud.'**
+  /// **'You get four digits in this order. Put signs in the gaps before the first digit, between them, and after the last one, until both sides of = are equal.\n\n• Tap a gap to select it (it lights up), then tap a sign to put it there. Or drag a sign straight into a gap.\n• The expression starts empty. = is not placed in the middle: put it where the equality makes sense.\n• An empty gap joins digits. 3 and 4 side by side make 34.\n• To remove a sign, drag it off the expression. Undo takes back your last change.\n• Easy adds square root, cube root, factorial, power, absolute value, floor, and ceiling. Only this level allows a non-integer division.\n• Intermediate drops floor and ceiling. Advanced keeps square root, factorial, and absolute value. Hard keeps +, −, ×, ÷, parentheses, and absolute value.\n• Skip replaces the number. Solved ones do not appear again.\n• You can play without an account. Sign in on the Account tab to save your progress in the cloud.\n• Stuck? The lightbulb gives up to 3 hints; each one costs 1 point on that number.\n• On a computer you can type the signs, use ← → to choose a gap, Backspace to erase, Ctrl+Z to undo and Enter to verify.'**
   String get helpBody;
 
   /// No description provided for @operatorsForLevel.
@@ -751,6 +751,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Signing in is optional. Create an account to keep your progress in the cloud.'**
   String get loginOptional;
+
+  /// No description provided for @notEqualValues.
+  ///
+  /// In en, this message translates to:
+  /// **'Not equal yet: the left side is {left} and the right side is {right}.'**
+  String notEqualValues(String left, String right);
+
+  /// No description provided for @errorDivByZero.
+  ///
+  /// In en, this message translates to:
+  /// **'Division by zero is not allowed.'**
+  String get errorDivByZero;
+
+  /// No description provided for @errorNegativeRoot.
+  ///
+  /// In en, this message translates to:
+  /// **'There is a square root of a negative number.'**
+  String get errorNegativeRoot;
+
+  /// No description provided for @errorFactorial.
+  ///
+  /// In en, this message translates to:
+  /// **'Factorial (!) only works on whole numbers from 0 to 20.'**
+  String get errorFactorial;
+
+  /// No description provided for @errorUnbalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the parentheses and | bars: every one that opens must close.'**
+  String get errorUnbalanced;
+
+  /// No description provided for @errorMissingNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'A sign is missing a number next to it.'**
+  String get errorMissingNumber;
+
+  /// No description provided for @hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hint'**
+  String get hint;
+
+  /// No description provided for @hintTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hint {level} of {total}'**
+  String hintTitle(int level, int total);
+
+  /// No description provided for @moreHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Another hint'**
+  String get moreHint;
+
+  /// No description provided for @hintCostNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Each hint costs 1 point on this number.'**
+  String get hintCostNote;
+
+  /// No description provided for @hintNoMore.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the full solution. Build it and tap Verify.'**
+  String get hintNoMore;
+
+  /// No description provided for @hintUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No hint available for this number.'**
+  String get hintUnavailable;
+
+  /// No description provided for @pointsGained.
+  ///
+  /// In en, this message translates to:
+  /// **'+{points} points'**
+  String pointsGained(int points);
+
+  /// No description provided for @tutorialStep1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your four digits'**
+  String get tutorialStep1Title;
+
+  /// No description provided for @tutorialStep1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'These digits always stay in this order. You only add signs in the gaps between them.'**
+  String get tutorialStep1Body;
+
+  /// No description provided for @tutorialStep2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a gap, then a sign'**
+  String get tutorialStep2Title;
+
+  /// No description provided for @tutorialStep2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a gap (it lights up) and tap a sign below. You can also drag a sign straight into a gap.'**
+  String get tutorialStep2Body;
+
+  /// No description provided for @tutorialStep3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it true'**
+  String get tutorialStep3Title;
+
+  /// No description provided for @tutorialStep3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Place one = so both sides have the same value, then tap Verify. Stuck? Use a hint or skip.'**
+  String get tutorialStep3Body;
+
+  /// No description provided for @tutorialNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get tutorialNext;
+
+  /// No description provided for @tutorialDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Let’s play!'**
+  String get tutorialDone;
+
+  /// No description provided for @tutorialSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip tutorial'**
+  String get tutorialSkip;
+
+  /// No description provided for @showTutorial.
+  ///
+  /// In en, this message translates to:
+  /// **'Show tutorial'**
+  String get showTutorial;
+
+  /// No description provided for @progressByLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Solved by level'**
+  String get progressByLevel;
+
+  /// No description provided for @progressLevelCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{solved} of {total}'**
+  String progressLevelCount(int solved, int total);
+
+  /// No description provided for @progressMapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Map of numbers 1000–9999'**
+  String get progressMapTitle;
+
+  /// No description provided for @progressMapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Each square is a number. Tap one you solved to see your solution.'**
+  String get progressMapHint;
+
+  /// No description provided for @legendNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get legendNotYet;
 }
 
 class _AppLocalizationsDelegate

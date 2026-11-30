@@ -27,7 +27,7 @@ EvalResult evaluateExpression(String raw, Difficulty difficulty) {
     return const EvalResult.err('missingEquals');
   }
   if (parts[0].isEmpty || parts[1].isEmpty) {
-    return const EvalResult.err('invalidExpression');
+    return const EvalResult.err('missingNumber');
   }
 
   try {
@@ -77,7 +77,13 @@ class _Parser {
 
   double parse() {
     final v = _expr();
-    if (_i != _tokens.length) throw _EvalException('invalidExpression');
+    if (_i != _tokens.length) {
+      // Sobrou um ")" ou "|" sem par, ou dois números/blocos sem sinal entre eles.
+      final kind = _tokens[_i].kind;
+      throw _EvalException(
+        kind == _Kind.rparen || kind == _Kind.absBar ? 'unbalanced' : 'invalidExpression',
+      );
+    }
     return v;
   }
 
@@ -99,7 +105,7 @@ class _Parser {
       if (op == _Kind.mul) {
         v *= r;
       } else {
-        if (r == 0) throw _EvalException('invalidExpression');
+        if (r == 0) throw _EvalException('divByZero');
         final q = v / r;
         if (!flags.allowNonIntDiv && (q - q.roundToDouble()).abs() > 1e-9) {
           throw _EvalException('nonIntegerDivision');
@@ -156,6 +162,11 @@ class _Parser {
       _expect(_Kind.rparen);
       return v;
     }
+    // Fim da expressão ou outro sinal onde deveria vir um número.
+    final next = _peek();
+    if (next == null || next.kind != _Kind.number) {
+      throw _EvalException('missingNumber');
+    }
     throw _EvalException('invalidExpression');
   }
 
@@ -171,12 +182,16 @@ class _Parser {
   _Tok? _peek() => _i < _tokens.length ? _tokens[_i] : null;
 
   void _expect(_Kind k) {
-    if (!_match([k])) throw _EvalException('invalidExpression');
+    if (!_match([k])) {
+      throw _EvalException(
+        k == _Kind.rparen || k == _Kind.absBar ? 'unbalanced' : 'invalidExpression',
+      );
+    }
   }
 }
 
 double _sqrt(double x) {
-  if (x < 0) throw _EvalException('invalidExpression');
+  if (x < 0) throw _EvalException('negativeRoot');
   return math.sqrt(x);
 }
 
@@ -202,10 +217,10 @@ double _pow(double base, double exp) {
 
 double _factorial(double x) {
   if (x < 0 || (x - x.roundToDouble()).abs() > 1e-9) {
-    throw _EvalException('invalidExpression');
+    throw _EvalException('badFactorial');
   }
   final n = x.round();
-  if (n > 20) throw _EvalException('invalidExpression');
+  if (n > 20) throw _EvalException('badFactorial');
   var r = 1.0;
   for (var i = 2; i <= n; i++) {
     r *= i;
