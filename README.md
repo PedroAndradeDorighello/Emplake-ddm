@@ -37,6 +37,24 @@ No computador há atalhos: digite os sinais, use `←` `→` para escolher o esp
 
 Só aparecem números que têm solução no nível escolhido e que você ainda não resolveu.
 
+### Dificuldade do número
+
+Além das ferramentas, dá para escolher a dificuldade **do número**, pela lista de complexidade do professor
+(`allSolutions-9676-rank.txt`, da pasta Emplake-data do AVA). Todo número mostra um selo com o nível e a
+complexidade, e números mais difíceis valem pontos extras.
+
+| Número | Complexidade | Bônus |
+|---|---|---|
+| Fácil | 1–6 | — |
+| Intermediário | 7–11 | +1 |
+| Difícil | 12–15 | +2 |
+| Muito difícil | 16–17 | +3 |
+| Dificílimo | fora da lista | +4 |
+
+Combinações sem nenhum número (por exemplo, ferramentas Difíceis com número Muito difícil) aparecem desabilitadas.
+A tabela usada pelo app é gerada por `dart run tool/gen_complexity.dart` a partir do arquivo do professor, que fica
+em `tool/data/` e não vai para o repositório, porque contém as respostas.
+
 ### Modos de jogo
 
 | Modo | Como funciona |

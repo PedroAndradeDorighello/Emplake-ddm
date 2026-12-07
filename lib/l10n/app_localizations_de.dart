@@ -231,7 +231,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'Du bekommst vier Ziffern in dieser Reihenfolge. Setze Zeichen in die Lücken vor der ersten Ziffer, dazwischen und nach der letzten, bis beide Seiten von = gleich sind.\n\n• Tippe auf eine Lücke, um sie auszuwählen (sie leuchtet auf), dann auf ein Zeichen, um es dort einzusetzen. Oder zieh ein Zeichen direkt in eine Lücke.\n• Der Ausdruck beginnt leer. = steht nicht automatisch in der Mitte: Setze es dort, wo die Gleichung Sinn ergibt.\n• Eine leere Lücke verbindet Ziffern. 3 und 4 nebeneinander ergeben 34.\n• Um ein Zeichen zu entfernen, zieh es aus dem Ausdruck. Rückgängig macht deine letzte Änderung rückgängig.\n• Leicht bietet zusätzlich Quadratwurzel, Kubikwurzel, Fakultät, Potenz, Betrag, Abrunden und Aufrunden. Nur auf dieser Stufe ist eine nicht ganzzahlige Division erlaubt.\n• Mittel lässt Abrunden und Aufrunden weg. Fortgeschritten behält Quadratwurzel, Fakultät und Betrag. Schwer behält +, −, ×, ÷, Klammern und Betrag.\n• Überspringen tauscht die Zahl aus. Gelöste Zahlen kommen nicht wieder.\n• Du kannst ohne Konto spielen. Melde dich im Tab Konto an, um deinen Fortschritt in der Cloud zu speichern.\n• Kommst du nicht weiter? Die Glühbirne gibt bis zu 3 Tipps; jeder kostet 1 Punkt bei dieser Zahl.\n• Am Computer kannst du die Zeichen tippen, mit ← → eine Lücke wählen, mit Backspace löschen, mit Ctrl+Z rückgängig machen und mit Enter prüfen.';
+      'Du bekommst vier Ziffern in dieser Reihenfolge. Setze Zeichen in die Lücken vor der ersten Ziffer, dazwischen und nach der letzten, bis beide Seiten von = gleich sind.\n\n• Tippe auf eine Lücke, um sie auszuwählen (sie leuchtet auf), dann auf ein Zeichen, um es dort einzusetzen. Oder zieh ein Zeichen direkt in eine Lücke.\n• Der Ausdruck beginnt leer. = steht nicht automatisch in der Mitte: Setze es dort, wo die Gleichung Sinn ergibt.\n• Eine leere Lücke verbindet Ziffern. 3 und 4 nebeneinander ergeben 34.\n• Um ein Zeichen zu entfernen, zieh es aus dem Ausdruck. Rückgängig macht deine letzte Änderung rückgängig.\n• Leicht bietet zusätzlich Quadratwurzel, Kubikwurzel, Fakultät, Potenz, Betrag, Abrunden und Aufrunden. Nur auf dieser Stufe ist eine nicht ganzzahlige Division erlaubt.\n• Mittel lässt Abrunden und Aufrunden weg. Fortgeschritten behält Quadratwurzel, Fakultät und Betrag. Schwer behält +, −, ×, ÷, Klammern und Betrag.\n• Überspringen tauscht die Zahl aus. Gelöste Zahlen kommen nicht wieder.\n• Du kannst ohne Konto spielen. Melde dich im Tab Konto an, um deinen Fortschritt in der Cloud zu speichern.\n• Kommst du nicht weiter? Die Glühbirne gibt bis zu 3 Tipps; jeder kostet 1 Punkt bei dieser Zahl.\n• Am Computer kannst du die Zeichen tippen, mit ← → eine Lücke wählen, mit Backspace löschen, mit Ctrl+Z rückgängig machen und mit Enter prüfen.\n• Es gibt zwei Stufen: Werkzeuge (welche Zeichen du nutzen kannst) und Zahl (wie schwer die Zahl ist, laut der Komplexitätsliste des Professors). Jede Zahl zeigt ein Abzeichen mit ihrer Schwierigkeit, und schwerere Zahlen bringen Bonuspunkte.';
 
   @override
   String get operatorsForLevel => 'Operatoren dieser Stufe';
@@ -608,4 +608,64 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get hintsOff => 'Keine Tipps in diesem Modus.';
+
+  @override
+  String get toolsLevel => 'Werkzeuge';
+
+  @override
+  String get numberLevelTitle => 'Zahl';
+
+  @override
+  String get toolsLevelHelp => 'Welche Zeichen du nutzen kannst.';
+
+  @override
+  String get numberLevelHelp =>
+      'Wie schwer die Zahl selbst ist, nach ihrer Komplexität.';
+
+  @override
+  String get numberAny => 'Beliebig';
+
+  @override
+  String get numberEasy => 'Leicht';
+
+  @override
+  String get numberIntermediate => 'Mittel';
+
+  @override
+  String get numberHard => 'Schwer';
+
+  @override
+  String get numberVeryHard => 'Sehr schwer';
+
+  @override
+  String get numberHardest => 'Am schwersten';
+
+  @override
+  String complexityRange(int from, int to) {
+    return 'Komplexität $from–$to';
+  }
+
+  @override
+  String complexityValue(int value) {
+    return 'Komplexität $value';
+  }
+
+  @override
+  String get hardestDesc => 'Nicht in der Liste bekannter einfacher Lösungen';
+
+  @override
+  String get anyDesc => 'Jede Zahl; das Abzeichen zeigt, wie schwer sie ist.';
+
+  @override
+  String numbersCount(int count) {
+    return '$count Zahlen';
+  }
+
+  @override
+  String get noneForTools => 'Keine mit diesen Werkzeugen';
+
+  @override
+  String numberBonus(int points) {
+    return 'Bonus: +$points Punkte';
+  }
 }

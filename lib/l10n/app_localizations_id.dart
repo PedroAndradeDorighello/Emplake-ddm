@@ -230,7 +230,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'Kamu mendapat empat angka dengan urutan ini. Pasang tanda di celah sebelum angka pertama, di antara angka, dan setelah angka terakhir, sampai kedua sisi = sama.\n\n• Ketuk celah untuk memilihnya (celah akan menyala), lalu ketuk tanda untuk memasangnya di sana. Atau seret tanda langsung ke celah.\n• Ekspresi dimulai kosong. = tidak diletakkan di tengah: pasang di tempat yang membuat persamaannya masuk akal.\n• Celah kosong menggabungkan angka. 3 dan 4 berdampingan menjadi 34.\n• Untuk menghapus tanda, seret keluar dari ekspresi. Urungkan membatalkan perubahan terakhirmu.\n• Mudah menambahkan akar kuadrat, akar pangkat tiga, faktorial, pangkat, nilai mutlak, pembulatan ke bawah, dan pembulatan ke atas. Hanya level ini yang membolehkan pembagian tak bulat.\n• Menengah menghilangkan pembulatan ke bawah dan ke atas. Mahir menyisakan akar kuadrat, faktorial, dan nilai mutlak. Sulit menyisakan +, −, ×, ÷, tanda kurung, dan nilai mutlak.\n• Lewati mengganti angkanya. Angka yang sudah terpecahkan tidak muncul lagi.\n• Kamu bisa bermain tanpa akun. Masuk di tab Akun untuk menyimpan progres di cloud.\n• Buntu? Bola lampu memberi hingga 3 petunjuk; tiap petunjuk mengurangi 1 poin untuk angka itu.\n• Di komputer kamu bisa mengetik tanda, pakai ← → untuk memilih celah, Backspace untuk menghapus, Ctrl+Z untuk mengurungkan, dan Enter untuk memeriksa.';
+      'Kamu mendapat empat angka dengan urutan ini. Pasang tanda di celah sebelum angka pertama, di antara angka, dan setelah angka terakhir, sampai kedua sisi = sama.\n\n• Ketuk celah untuk memilihnya (celah akan menyala), lalu ketuk tanda untuk memasangnya di sana. Atau seret tanda langsung ke celah.\n• Ekspresi dimulai kosong. = tidak diletakkan di tengah: pasang di tempat yang membuat persamaannya masuk akal.\n• Celah kosong menggabungkan angka. 3 dan 4 berdampingan menjadi 34.\n• Untuk menghapus tanda, seret keluar dari ekspresi. Urungkan membatalkan perubahan terakhirmu.\n• Mudah menambahkan akar kuadrat, akar pangkat tiga, faktorial, pangkat, nilai mutlak, pembulatan ke bawah, dan pembulatan ke atas. Hanya level ini yang membolehkan pembagian tak bulat.\n• Menengah menghilangkan pembulatan ke bawah dan ke atas. Mahir menyisakan akar kuadrat, faktorial, dan nilai mutlak. Sulit menyisakan +, −, ×, ÷, tanda kurung, dan nilai mutlak.\n• Lewati mengganti angkanya. Angka yang sudah terpecahkan tidak muncul lagi.\n• Kamu bisa bermain tanpa akun. Masuk di tab Akun untuk menyimpan progres di cloud.\n• Buntu? Bola lampu memberi hingga 3 petunjuk; tiap petunjuk mengurangi 1 poin untuk angka itu.\n• Di komputer kamu bisa mengetik tanda, pakai ← → untuk memilih celah, Backspace untuk menghapus, Ctrl+Z untuk mengurungkan, dan Enter untuk memeriksa.\n• Ada dua level: Alat (tanda apa saja yang boleh kamu pakai) dan Angka (seberapa sulit angkanya, menurut daftar kompleksitas dari profesor). Setiap angka menampilkan lencana tingkat kesulitannya, dan angka yang lebih sulit memberi poin bonus.';
 
   @override
   String get operatorsForLevel => 'Operator level ini';
@@ -605,4 +605,65 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get hintsOff => 'Tidak ada petunjuk di mode ini.';
+
+  @override
+  String get toolsLevel => 'Alat';
+
+  @override
+  String get numberLevelTitle => 'Angka';
+
+  @override
+  String get toolsLevelHelp => 'Tanda apa saja yang boleh kamu pakai.';
+
+  @override
+  String get numberLevelHelp =>
+      'Seberapa sulit angkanya sendiri, menurut kompleksitasnya.';
+
+  @override
+  String get numberAny => 'Apa saja';
+
+  @override
+  String get numberEasy => 'Mudah';
+
+  @override
+  String get numberIntermediate => 'Menengah';
+
+  @override
+  String get numberHard => 'Sulit';
+
+  @override
+  String get numberVeryHard => 'Sangat sulit';
+
+  @override
+  String get numberHardest => 'Tersulit';
+
+  @override
+  String complexityRange(int from, int to) {
+    return 'Kompleksitas $from–$to';
+  }
+
+  @override
+  String complexityValue(int value) {
+    return 'kompleksitas $value';
+  }
+
+  @override
+  String get hardestDesc => 'Tidak ada di daftar solusi sederhana yang dikenal';
+
+  @override
+  String get anyDesc =>
+      'Angka apa saja; lencananya menunjukkan tingkat kesulitannya.';
+
+  @override
+  String numbersCount(int count) {
+    return '$count angka';
+  }
+
+  @override
+  String get noneForTools => 'Tidak ada dengan alat ini';
+
+  @override
+  String numberBonus(int points) {
+    return 'Bonus: +$points poin';
+  }
 }

@@ -72,7 +72,7 @@
   "soundOff": "Desligado",
   "soundVolume": "Volume",
   "helpTitle": "Como jogar",
-  "helpBody": "Você recebe quatro dígitos nesta ordem. Coloque sinais nos espaços antes do primeiro, entre eles e depois do último, até os dois lados do = ficarem iguais.\n\n• Toque num espaço para selecioná-lo (ele fica destacado) e depois toque num sinal para colocá-lo ali. Ou arraste o sinal direto para o espaço.\n• A expressão começa sem sinais. O = não vem no meio: coloque-o onde a igualdade fizer sentido.\n• Um espaço vazio junta os dígitos. 3 e 4 lado a lado formam 34.\n• Para remover um sinal, arraste-o para fora da expressão. Desfazer volta a última alteração.\n• Fácil traz raiz quadrada, raiz cúbica, fatorial, potência, módulo, chão e teto. Só nesse nível a divisão pode não ser inteira.\n• Intermediário tira chão e teto. Avançado fica com raiz quadrada, fatorial e módulo. Difícil fica com +, −, ×, ÷, parênteses e módulo.\n• Pular troca o número. Os que você já resolveu não aparecem de novo.\n• Dá para jogar sem conta. Entre pela aba Conta para salvar o progresso na nuvem.\n• Travou? A lâmpada dá até 3 dicas; cada uma custa 1 ponto naquele número.\n• No computador você pode digitar os sinais, usar ← → para escolher o espaço, Backspace para apagar, Ctrl+Z para desfazer e Enter para verificar.",
+  "helpBody": "Você recebe quatro dígitos nesta ordem. Coloque sinais nos espaços antes do primeiro, entre eles e depois do último, até os dois lados do = ficarem iguais.\n\n• Toque num espaço para selecioná-lo (ele fica destacado) e depois toque num sinal para colocá-lo ali. Ou arraste o sinal direto para o espaço.\n• A expressão começa sem sinais. O = não vem no meio: coloque-o onde a igualdade fizer sentido.\n• Um espaço vazio junta os dígitos. 3 e 4 lado a lado formam 34.\n• Para remover um sinal, arraste-o para fora da expressão. Desfazer volta a última alteração.\n• Fácil traz raiz quadrada, raiz cúbica, fatorial, potência, módulo, chão e teto. Só nesse nível a divisão pode não ser inteira.\n• Intermediário tira chão e teto. Avançado fica com raiz quadrada, fatorial e módulo. Difícil fica com +, −, ×, ÷, parênteses e módulo.\n• Pular troca o número. Os que você já resolveu não aparecem de novo.\n• Dá para jogar sem conta. Entre pela aba Conta para salvar o progresso na nuvem.\n• Travou? A lâmpada dá até 3 dicas; cada uma custa 1 ponto naquele número.\n• No computador você pode digitar os sinais, usar ← → para escolher o espaço, Backspace para apagar, Ctrl+Z para desfazer e Enter para verificar.\n• Há dois níveis: Ferramentas (quais sinais você pode usar) e Número (o quanto o número é difícil, pela lista de complexidade do professor). Todo número mostra um selo com a dificuldade, e os mais difíceis dão pontos extras.",
   "operatorsForLevel": "Operadores deste nível",
   "puzzleNumber": "Número",
   "guestBanner": "Jogando como convidado — o progresso fica neste dispositivo e passa para a sua conta quando você entrar.",
@@ -284,6 +284,54 @@
         "type": "int"
       },
       "mult": {
+        "type": "int"
+      }
+    }
+  },
+  "toolsLevel": "Ferramentas",
+  "numberLevelTitle": "Número",
+  "toolsLevelHelp": "Quais sinais você pode usar.",
+  "numberLevelHelp": "O quanto o número em si é difícil, pela complexidade dele.",
+  "numberAny": "Qualquer",
+  "numberEasy": "Fácil",
+  "numberIntermediate": "Intermediário",
+  "numberHard": "Difícil",
+  "numberVeryHard": "Muito difícil",
+  "numberHardest": "Dificílimo",
+  "complexityRange": "Complexidade {from}–{to}",
+  "complexityValue": "complexidade {value}",
+  "hardestDesc": "Fora da lista de soluções simples conhecidas",
+  "anyDesc": "Qualquer número; o selo avisa a dificuldade.",
+  "numbersCount": "{count} números",
+  "noneForTools": "Nenhum com estas ferramentas",
+  "numberBonus": "Bônus: +{points} pontos",
+  "@complexityRange": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "@complexityValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "@numbersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@numberBonus": {
+    "placeholders": {
+      "points": {
         "type": "int"
       }
     }

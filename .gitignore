@@ -46,3 +46,6 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Arquivos do professor (Emplake-data, AVA): contêm as respostas; o app usa só a tabela gerada.
+tool/data/

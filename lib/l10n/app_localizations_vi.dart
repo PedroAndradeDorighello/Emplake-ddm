@@ -230,7 +230,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'Bạn nhận bốn chữ số theo đúng thứ tự này. Đặt các dấu vào ô trống trước chữ số đầu, giữa các chữ số và sau chữ số cuối, sao cho hai vế của = bằng nhau.\n\n• Chạm vào một ô trống để chọn (ô sẽ sáng lên), rồi chạm vào một dấu để đặt vào đó. Hoặc kéo dấu thẳng vào ô trống.\n• Biểu thức lúc đầu để trống. Dấu = không nằm sẵn ở giữa: hãy đặt nó ở chỗ giúp đẳng thức có nghĩa.\n• Ô trống sẽ nối các chữ số lại. 3 và 4 đứng cạnh nhau thành 34.\n• Để xóa một dấu, kéo nó ra khỏi biểu thức. Hoàn tác sẽ hủy thay đổi gần nhất của bạn.\n• Mức Dễ có thêm căn bậc hai, căn bậc ba, giai thừa, lũy thừa, giá trị tuyệt đối, làm tròn xuống và làm tròn lên. Chỉ mức này cho phép phép chia không ra số nguyên.\n• Mức Trung bình bỏ làm tròn xuống và làm tròn lên. Nâng cao giữ căn bậc hai, giai thừa và giá trị tuyệt đối. Khó chỉ giữ +, −, ×, ÷, dấu ngoặc và giá trị tuyệt đối.\n• Bỏ qua sẽ đổi sang số khác. Những số đã giải sẽ không xuất hiện lại.\n• Bạn có thể chơi mà không cần tài khoản. Đăng nhập ở thẻ Tài khoản để lưu tiến độ lên đám mây.\n• Bí rồi? Bóng đèn cho tối đa 3 gợi ý; mỗi gợi ý trừ 1 điểm ở số đó.\n• Trên máy tính, bạn có thể gõ các dấu, dùng ← → để chọn ô trống, Backspace để xóa, Ctrl+Z để hoàn tác và Enter để kiểm tra.';
+      'Bạn nhận bốn chữ số theo đúng thứ tự này. Đặt các dấu vào ô trống trước chữ số đầu, giữa các chữ số và sau chữ số cuối, sao cho hai vế của = bằng nhau.\n\n• Chạm vào một ô trống để chọn (ô sẽ sáng lên), rồi chạm vào một dấu để đặt vào đó. Hoặc kéo dấu thẳng vào ô trống.\n• Biểu thức lúc đầu để trống. Dấu = không nằm sẵn ở giữa: hãy đặt nó ở chỗ giúp đẳng thức có nghĩa.\n• Ô trống sẽ nối các chữ số lại. 3 và 4 đứng cạnh nhau thành 34.\n• Để xóa một dấu, kéo nó ra khỏi biểu thức. Hoàn tác sẽ hủy thay đổi gần nhất của bạn.\n• Mức Dễ có thêm căn bậc hai, căn bậc ba, giai thừa, lũy thừa, giá trị tuyệt đối, làm tròn xuống và làm tròn lên. Chỉ mức này cho phép phép chia không ra số nguyên.\n• Mức Trung bình bỏ làm tròn xuống và làm tròn lên. Nâng cao giữ căn bậc hai, giai thừa và giá trị tuyệt đối. Khó chỉ giữ +, −, ×, ÷, dấu ngoặc và giá trị tuyệt đối.\n• Bỏ qua sẽ đổi sang số khác. Những số đã giải sẽ không xuất hiện lại.\n• Bạn có thể chơi mà không cần tài khoản. Đăng nhập ở thẻ Tài khoản để lưu tiến độ lên đám mây.\n• Bí rồi? Bóng đèn cho tối đa 3 gợi ý; mỗi gợi ý trừ 1 điểm ở số đó.\n• Trên máy tính, bạn có thể gõ các dấu, dùng ← → để chọn ô trống, Backspace để xóa, Ctrl+Z để hoàn tác và Enter để kiểm tra.\n• Có hai cấp độ: Công cụ (những dấu bạn được dùng) và Số (độ khó của con số, theo danh sách độ phức tạp của giáo sư). Mỗi số đều có huy hiệu độ khó, và số càng khó càng được thêm điểm thưởng.';
 
   @override
   String get operatorsForLevel => 'Phép toán của mức này';
@@ -605,4 +605,64 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get hintsOff => 'Không có gợi ý ở chế độ này.';
+
+  @override
+  String get toolsLevel => 'Công cụ';
+
+  @override
+  String get numberLevelTitle => 'Số';
+
+  @override
+  String get toolsLevelHelp => 'Những dấu bạn được dùng.';
+
+  @override
+  String get numberLevelHelp => 'Độ khó của chính con số, theo độ phức tạp.';
+
+  @override
+  String get numberAny => 'Bất kỳ';
+
+  @override
+  String get numberEasy => 'Dễ';
+
+  @override
+  String get numberIntermediate => 'Trung bình';
+
+  @override
+  String get numberHard => 'Khó';
+
+  @override
+  String get numberVeryHard => 'Rất khó';
+
+  @override
+  String get numberHardest => 'Khó nhất';
+
+  @override
+  String complexityRange(int from, int to) {
+    return 'Độ phức tạp $from–$to';
+  }
+
+  @override
+  String complexityValue(int value) {
+    return 'độ phức tạp $value';
+  }
+
+  @override
+  String get hardestDesc =>
+      'Không có trong danh sách lời giải đơn giản đã biết';
+
+  @override
+  String get anyDesc => 'Số bất kỳ; huy hiệu cho biết độ khó của nó.';
+
+  @override
+  String numbersCount(int count) {
+    return '$count số';
+  }
+
+  @override
+  String get noneForTools => 'Không có với các công cụ này';
+
+  @override
+  String numberBonus(int points) {
+    return 'Thưởng: +$points điểm';
+  }
 }

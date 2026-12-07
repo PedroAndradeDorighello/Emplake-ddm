@@ -229,7 +229,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'Bu sırayla dört rakam alırsın. İlk rakamdan önceki, rakamlar arasındaki ve son rakamdan sonraki boşluklara işaretler koy; ta ki = işaretinin iki tarafı eşit olana kadar.\n\n• Seçmek için bir boşluğa dokun (vurgulanır), ardından oraya koymak için bir işarete dokun. Ya da bir işareti doğrudan boşluğa sürükle.\n• İfade boş başlar. = ortada durmaz: eşitliğin anlamlı olduğu yere koy.\n• Boş bir boşluk rakamları birleştirir. Yan yana 3 ve 4, 34 olur.\n• Bir işareti kaldırmak için ifadenin dışına sürükle. Geri al son değişikliğini geri alır.\n• Kolay seviyede karekök, küpkök, faktöriyel, üs, mutlak değer, taban ve tavan vardır. Tam sayı olmayan bölmeye yalnızca bu seviyede izin verilir.\n• Orta seviyede taban ve tavan yoktur. İleri seviyede karekök, faktöriyel ve mutlak değer kalır. Zor seviyede +, −, ×, ÷, parantez ve mutlak değer kalır.\n• Atla sayıyı değiştirir. Çözdüklerin tekrar çıkmaz.\n• Hesapsız oynayabilirsin. İlerlemeni bulutta saklamak için Hesap sekmesinden giriş yap.\n• Takıldın mı? Ampul en fazla 3 ipucu verir; her biri o sayıda 1 puana mal olur.\n• Bilgisayarda işaretleri yazabilir, ← → ile boşluk seçebilir, Backspace ile silebilir, Ctrl+Z ile geri alabilir ve Enter ile kontrol edebilirsin.';
+      'Bu sırayla dört rakam alırsın. İlk rakamdan önceki, rakamlar arasındaki ve son rakamdan sonraki boşluklara işaretler koy; ta ki = işaretinin iki tarafı eşit olana kadar.\n\n• Seçmek için bir boşluğa dokun (vurgulanır), ardından oraya koymak için bir işarete dokun. Ya da bir işareti doğrudan boşluğa sürükle.\n• İfade boş başlar. = ortada durmaz: eşitliğin anlamlı olduğu yere koy.\n• Boş bir boşluk rakamları birleştirir. Yan yana 3 ve 4, 34 olur.\n• Bir işareti kaldırmak için ifadenin dışına sürükle. Geri al son değişikliğini geri alır.\n• Kolay seviyede karekök, küpkök, faktöriyel, üs, mutlak değer, taban ve tavan vardır. Tam sayı olmayan bölmeye yalnızca bu seviyede izin verilir.\n• Orta seviyede taban ve tavan yoktur. İleri seviyede karekök, faktöriyel ve mutlak değer kalır. Zor seviyede +, −, ×, ÷, parantez ve mutlak değer kalır.\n• Atla sayıyı değiştirir. Çözdüklerin tekrar çıkmaz.\n• Hesapsız oynayabilirsin. İlerlemeni bulutta saklamak için Hesap sekmesinden giriş yap.\n• Takıldın mı? Ampul en fazla 3 ipucu verir; her biri o sayıda 1 puana mal olur.\n• Bilgisayarda işaretleri yazabilir, ← → ile boşluk seçebilir, Backspace ile silebilir, Ctrl+Z ile geri alabilir ve Enter ile kontrol edebilirsin.\n• İki seviye var: Araçlar (hangi işaretleri kullanabileceğin) ve Sayı (profesörün karmaşıklık listesine göre sayının ne kadar zor olduğu). Her sayıda zorluğunu gösteren bir rozet bulunur ve daha zor sayılar bonus puan kazandırır.';
 
   @override
   String get operatorsForLevel => 'Bu seviyenin işlemleri';
@@ -602,4 +602,65 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get hintsOff => 'Bu modda ipucu yok.';
+
+  @override
+  String get toolsLevel => 'Araçlar';
+
+  @override
+  String get numberLevelTitle => 'Sayı';
+
+  @override
+  String get toolsLevelHelp => 'Hangi işaretleri kullanabileceğin.';
+
+  @override
+  String get numberLevelHelp =>
+      'Sayının kendisinin karmaşıklığına göre ne kadar zor olduğu.';
+
+  @override
+  String get numberAny => 'Herhangi';
+
+  @override
+  String get numberEasy => 'Kolay';
+
+  @override
+  String get numberIntermediate => 'Orta';
+
+  @override
+  String get numberHard => 'Zor';
+
+  @override
+  String get numberVeryHard => 'Çok zor';
+
+  @override
+  String get numberHardest => 'En zor';
+
+  @override
+  String complexityRange(int from, int to) {
+    return 'Karmaşıklık $from–$to';
+  }
+
+  @override
+  String complexityValue(int value) {
+    return 'karmaşıklık $value';
+  }
+
+  @override
+  String get hardestDesc => 'Bilinen basit çözümler listesinde yok';
+
+  @override
+  String get anyDesc =>
+      'Herhangi bir sayı; rozet ne kadar zor olduğunu gösterir.';
+
+  @override
+  String numbersCount(int count) {
+    return '$count sayı';
+  }
+
+  @override
+  String get noneForTools => 'Bu araçlarla yok';
+
+  @override
+  String numberBonus(int points) {
+    return 'Bonus: +$points puan';
+  }
 }

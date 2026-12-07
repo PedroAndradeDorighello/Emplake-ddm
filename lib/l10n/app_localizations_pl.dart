@@ -230,7 +230,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'Dostajesz cztery cyfry w tej kolejności. Wstawiaj znaki w luki przed pierwszą cyfrą, między nimi i po ostatniej, aż obie strony = będą równe.\n\n• Dotknij luki, aby ją zaznaczyć (podświetli się), a potem dotknij znaku, aby go tam wstawić. Możesz też przeciągnąć znak prosto do luki.\n• Wyrażenie jest na początku puste. = nie stoi w środku: wstaw je tam, gdzie równość ma sens.\n• Pusta luka łączy cyfry. 3 i 4 obok siebie dają 34.\n• Aby usunąć znak, przeciągnij go poza wyrażenie. Cofnij wycofuje ostatnią zmianę.\n• Łatwy dodaje pierwiastek kwadratowy, pierwiastek sześcienny, silnię, potęgę, wartość bezwzględną, podłogę i sufit. Tylko na tym poziomie dzielenie może być niecałkowite.\n• Średni usuwa podłogę i sufit. Zaawansowany zostawia pierwiastek kwadratowy, silnię i wartość bezwzględną. Trudny zostawia +, −, ×, ÷, nawiasy i wartość bezwzględną.\n• Pomiń zmienia liczbę. Rozwiązane liczby już się nie pojawią.\n• Możesz grać bez konta. Zaloguj się w karcie Konto, aby zapisać postępy w chmurze.\n• Utknąłeś? Żarówka daje do 3 podpowiedzi; każda kosztuje 1 punkt za tę liczbę.\n• Na komputerze możesz wpisywać znaki, wybierać lukę strzałkami ← →, usuwać klawiszem Backspace, cofać przez Ctrl+Z i sprawdzać klawiszem Enter.';
+      'Dostajesz cztery cyfry w tej kolejności. Wstawiaj znaki w luki przed pierwszą cyfrą, między nimi i po ostatniej, aż obie strony = będą równe.\n\n• Dotknij luki, aby ją zaznaczyć (podświetli się), a potem dotknij znaku, aby go tam wstawić. Możesz też przeciągnąć znak prosto do luki.\n• Wyrażenie jest na początku puste. = nie stoi w środku: wstaw je tam, gdzie równość ma sens.\n• Pusta luka łączy cyfry. 3 i 4 obok siebie dają 34.\n• Aby usunąć znak, przeciągnij go poza wyrażenie. Cofnij wycofuje ostatnią zmianę.\n• Łatwy dodaje pierwiastek kwadratowy, pierwiastek sześcienny, silnię, potęgę, wartość bezwzględną, podłogę i sufit. Tylko na tym poziomie dzielenie może być niecałkowite.\n• Średni usuwa podłogę i sufit. Zaawansowany zostawia pierwiastek kwadratowy, silnię i wartość bezwzględną. Trudny zostawia +, −, ×, ÷, nawiasy i wartość bezwzględną.\n• Pomiń zmienia liczbę. Rozwiązane liczby już się nie pojawią.\n• Możesz grać bez konta. Zaloguj się w karcie Konto, aby zapisać postępy w chmurze.\n• Utknąłeś? Żarówka daje do 3 podpowiedzi; każda kosztuje 1 punkt za tę liczbę.\n• Na komputerze możesz wpisywać znaki, wybierać lukę strzałkami ← →, usuwać klawiszem Backspace, cofać przez Ctrl+Z i sprawdzać klawiszem Enter.\n• Są dwa poziomy: Narzędzia (jakich znaków możesz używać) i Liczba (jak trudna jest liczba, według listy złożoności profesora). Każda liczba ma odznakę z poziomem trudności, a trudniejsze liczby dają punkty bonusowe.';
 
   @override
   String get operatorsForLevel => 'Operatory na tym poziomie';
@@ -606,4 +606,64 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get hintsOff => 'Brak podpowiedzi w tym trybie.';
+
+  @override
+  String get toolsLevel => 'Narzędzia';
+
+  @override
+  String get numberLevelTitle => 'Liczba';
+
+  @override
+  String get toolsLevelHelp => 'Jakich znaków możesz używać.';
+
+  @override
+  String get numberLevelHelp =>
+      'Jak trudna jest sama liczba, według jej złożoności.';
+
+  @override
+  String get numberAny => 'Dowolna';
+
+  @override
+  String get numberEasy => 'Łatwa';
+
+  @override
+  String get numberIntermediate => 'Średnia';
+
+  @override
+  String get numberHard => 'Trudna';
+
+  @override
+  String get numberVeryHard => 'Bardzo trudna';
+
+  @override
+  String get numberHardest => 'Najtrudniejsza';
+
+  @override
+  String complexityRange(int from, int to) {
+    return 'Złożoność $from–$to';
+  }
+
+  @override
+  String complexityValue(int value) {
+    return 'złożoność $value';
+  }
+
+  @override
+  String get hardestDesc => 'Brak na liście znanych prostych rozwiązań';
+
+  @override
+  String get anyDesc => 'Dowolna liczba; odznaka pokazuje, jak jest trudna.';
+
+  @override
+  String numbersCount(int count) {
+    return 'Liczb: $count';
+  }
+
+  @override
+  String get noneForTools => 'Brak przy tych narzędziach';
+
+  @override
+  String numberBonus(int points) {
+    return 'Bonus: +$points pkt';
+  }
 }

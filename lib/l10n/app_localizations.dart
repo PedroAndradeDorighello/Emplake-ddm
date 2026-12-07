@@ -575,7 +575,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpBody.
   ///
   /// In en, this message translates to:
-  /// **'You get four digits in this order. Put signs in the gaps before the first digit, between them, and after the last one, until both sides of = are equal.\n\n• Tap a gap to select it (it lights up), then tap a sign to put it there. Or drag a sign straight into a gap.\n• The expression starts empty. = is not placed in the middle: put it where the equality makes sense.\n• An empty gap joins digits. 3 and 4 side by side make 34.\n• To remove a sign, drag it off the expression. Undo takes back your last change.\n• Easy adds square root, cube root, factorial, power, absolute value, floor, and ceiling. Only this level allows a non-integer division.\n• Intermediate drops floor and ceiling. Advanced keeps square root, factorial, and absolute value. Hard keeps +, −, ×, ÷, parentheses, and absolute value.\n• Skip replaces the number. Solved ones do not appear again.\n• You can play without an account. Sign in on the Account tab to save your progress in the cloud.\n• Stuck? The lightbulb gives up to 3 hints; each one costs 1 point on that number.\n• On a computer you can type the signs, use ← → to choose a gap, Backspace to erase, Ctrl+Z to undo and Enter to verify.'**
+  /// **'You get four digits in this order. Put signs in the gaps before the first digit, between them, and after the last one, until both sides of = are equal.\n\n• Tap a gap to select it (it lights up), then tap a sign to put it there. Or drag a sign straight into a gap.\n• The expression starts empty. = is not placed in the middle: put it where the equality makes sense.\n• An empty gap joins digits. 3 and 4 side by side make 34.\n• To remove a sign, drag it off the expression. Undo takes back your last change.\n• Easy adds square root, cube root, factorial, power, absolute value, floor, and ceiling. Only this level allows a non-integer division.\n• Intermediate drops floor and ceiling. Advanced keeps square root, factorial, and absolute value. Hard keeps +, −, ×, ÷, parentheses, and absolute value.\n• Skip replaces the number. Solved ones do not appear again.\n• You can play without an account. Sign in on the Account tab to save your progress in the cloud.\n• Stuck? The lightbulb gives up to 3 hints; each one costs 1 point on that number.\n• On a computer you can type the signs, use ← → to choose a gap, Backspace to erase, Ctrl+Z to undo and Enter to verify.\n• There are two levels: Tools (which signs you can use) and Number (how hard the number is, from the professor’s complexity list). Every number shows a badge with its difficulty, and harder numbers give bonus points.'**
   String get helpBody;
 
   /// No description provided for @operatorsForLevel.
@@ -1231,6 +1231,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No hints in this mode.'**
   String get hintsOff;
+
+  /// No description provided for @toolsLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get toolsLevel;
+
+  /// No description provided for @numberLevelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Number'**
+  String get numberLevelTitle;
+
+  /// No description provided for @toolsLevelHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Which signs you can use.'**
+  String get toolsLevelHelp;
+
+  /// No description provided for @numberLevelHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'How hard the number itself is, by its complexity.'**
+  String get numberLevelHelp;
+
+  /// No description provided for @numberAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Any'**
+  String get numberAny;
+
+  /// No description provided for @numberEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy'**
+  String get numberEasy;
+
+  /// No description provided for @numberIntermediate.
+  ///
+  /// In en, this message translates to:
+  /// **'Intermediate'**
+  String get numberIntermediate;
+
+  /// No description provided for @numberHard.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard'**
+  String get numberHard;
+
+  /// No description provided for @numberVeryHard.
+  ///
+  /// In en, this message translates to:
+  /// **'Very hard'**
+  String get numberVeryHard;
+
+  /// No description provided for @numberHardest.
+  ///
+  /// In en, this message translates to:
+  /// **'Hardest'**
+  String get numberHardest;
+
+  /// No description provided for @complexityRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Complexity {from}–{to}'**
+  String complexityRange(int from, int to);
+
+  /// No description provided for @complexityValue.
+  ///
+  /// In en, this message translates to:
+  /// **'complexity {value}'**
+  String complexityValue(int value);
+
+  /// No description provided for @hardestDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in the list of known simple solutions'**
+  String get hardestDesc;
+
+  /// No description provided for @anyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Any number; the badge tells you how hard it is.'**
+  String get anyDesc;
+
+  /// No description provided for @numbersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} numbers'**
+  String numbersCount(int count);
+
+  /// No description provided for @noneForTools.
+  ///
+  /// In en, this message translates to:
+  /// **'None with these tools'**
+  String get noneForTools;
+
+  /// No description provided for @numberBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonus: +{points} points'**
+  String numberBonus(int points);
 }
 
 class _AppLocalizationsDelegate

@@ -227,7 +227,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get helpBody =>
-      '你会按顺序得到四个数字。在第一个数字之前、数字之间以及最后一个数字之后的空位放入符号，直到 = 两边相等。\n\n• 点击空位将其选中（会高亮显示），再点击符号放入。也可以直接把符号拖进空位。\n• 表达式一开始是空的。= 不会固定在中间：请把它放在能让等式成立的位置。\n• 空位会把数字连在一起。3 和 4 相邻就是 34。\n• 要移除符号，把它拖出表达式。撤销会取消你上一步的操作。\n• 简单难度加入平方根、立方根、阶乘、乘方、绝对值、向下取整和向上取整。只有这个难度允许非整数除法。\n• 中等难度去掉向下取整和向上取整。进阶保留平方根、阶乘和绝对值。困难保留 +、−、×、÷、括号和绝对值。\n• 跳过会换一个数字。已解出的数字不会再出现。\n• 无需账号即可游玩。在“账号”标签页登录，即可把进度保存到云端。\n• 卡住了？灯泡最多可提供 3 条提示；每条提示会让这个数字扣 1 分。\n• 在电脑上可以直接输入符号，用 ← → 选择空位，Backspace 删除，Ctrl+Z 撤销，Enter 检查。';
+      '你会按顺序得到四个数字。在第一个数字之前、数字之间以及最后一个数字之后的空位放入符号，直到 = 两边相等。\n\n• 点击空位将其选中（会高亮显示），再点击符号放入。也可以直接把符号拖进空位。\n• 表达式一开始是空的。= 不会固定在中间：请把它放在能让等式成立的位置。\n• 空位会把数字连在一起。3 和 4 相邻就是 34。\n• 要移除符号，把它拖出表达式。撤销会取消你上一步的操作。\n• 简单难度加入平方根、立方根、阶乘、乘方、绝对值、向下取整和向上取整。只有这个难度允许非整数除法。\n• 中等难度去掉向下取整和向上取整。进阶保留平方根、阶乘和绝对值。困难保留 +、−、×、÷、括号和绝对值。\n• 跳过会换一个数字。已解出的数字不会再出现。\n• 无需账号即可游玩。在“账号”标签页登录，即可把进度保存到云端。\n• 卡住了？灯泡最多可提供 3 条提示；每条提示会让这个数字扣 1 分。\n• 在电脑上可以直接输入符号，用 ← → 选择空位，Backspace 删除，Ctrl+Z 撤销，Enter 检查。\n• 有两种等级：工具（可以使用哪些符号）和数字（数字有多难，依据教授的复杂度列表）。每个数字都会显示难度徽章，越难的数字奖励分越多。';
 
   @override
   String get operatorsForLevel => '本难度可用运算符';
@@ -581,4 +581,63 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get hintsOff => '此模式下没有提示。';
+
+  @override
+  String get toolsLevel => '工具';
+
+  @override
+  String get numberLevelTitle => '数字';
+
+  @override
+  String get toolsLevelHelp => '你可以使用哪些符号。';
+
+  @override
+  String get numberLevelHelp => '数字本身有多难，按复杂度划分。';
+
+  @override
+  String get numberAny => '任意';
+
+  @override
+  String get numberEasy => '简单';
+
+  @override
+  String get numberIntermediate => '中等';
+
+  @override
+  String get numberHard => '困难';
+
+  @override
+  String get numberVeryHard => '很难';
+
+  @override
+  String get numberHardest => '最难';
+
+  @override
+  String complexityRange(int from, int to) {
+    return '复杂度 $from–$to';
+  }
+
+  @override
+  String complexityValue(int value) {
+    return '复杂度 $value';
+  }
+
+  @override
+  String get hardestDesc => '不在已知简单解法列表中';
+
+  @override
+  String get anyDesc => '任意数字；徽章会显示它的难度。';
+
+  @override
+  String numbersCount(int count) {
+    return '$count 个数字';
+  }
+
+  @override
+  String get noneForTools => '这些工具下没有可用数字';
+
+  @override
+  String numberBonus(int points) {
+    return '奖励：+$points 分';
+  }
 }

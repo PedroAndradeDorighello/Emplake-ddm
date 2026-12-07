@@ -230,7 +230,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'Recibes cuatro dígitos en este orden. Coloca signos en los huecos antes del primer dígito, entre ellos y después del último, hasta que los dos lados del = sean iguales.\n\n• Toca un hueco para seleccionarlo (se ilumina) y luego toca un signo para ponerlo ahí. O arrastra un signo directamente a un hueco.\n• La expresión empieza vacía. El = no va en el medio: ponlo donde la igualdad tenga sentido.\n• Un hueco vacío une los dígitos. 3 y 4 juntos forman 34.\n• Para quitar un signo, arrástralo fuera de la expresión. Deshacer revierte tu último cambio.\n• Fácil añade raíz cuadrada, raíz cúbica, factorial, potencia, valor absoluto, suelo y techo. Solo este nivel permite una división no entera.\n• Intermedio quita suelo y techo. Avanzado mantiene raíz cuadrada, factorial y valor absoluto. Difícil mantiene +, −, ×, ÷, paréntesis y valor absoluto.\n• Saltar cambia el número. Los que ya resolviste no vuelven a aparecer.\n• Puedes jugar sin cuenta. Inicia sesión en la pestaña Cuenta para guardar tu progreso en la nube.\n• ¿Atascado? La bombilla da hasta 3 pistas; cada una cuesta 1 punto en ese número.\n• En un ordenador puedes escribir los signos, usar ← → para elegir un hueco, Backspace para borrar, Ctrl+Z para deshacer y Enter para comprobar.';
+      'Recibes cuatro dígitos en este orden. Coloca signos en los huecos antes del primer dígito, entre ellos y después del último, hasta que los dos lados del = sean iguales.\n\n• Toca un hueco para seleccionarlo (se ilumina) y luego toca un signo para ponerlo ahí. O arrastra un signo directamente a un hueco.\n• La expresión empieza vacía. El = no va en el medio: ponlo donde la igualdad tenga sentido.\n• Un hueco vacío une los dígitos. 3 y 4 juntos forman 34.\n• Para quitar un signo, arrástralo fuera de la expresión. Deshacer revierte tu último cambio.\n• Fácil añade raíz cuadrada, raíz cúbica, factorial, potencia, valor absoluto, suelo y techo. Solo este nivel permite una división no entera.\n• Intermedio quita suelo y techo. Avanzado mantiene raíz cuadrada, factorial y valor absoluto. Difícil mantiene +, −, ×, ÷, paréntesis y valor absoluto.\n• Saltar cambia el número. Los que ya resolviste no vuelven a aparecer.\n• Puedes jugar sin cuenta. Inicia sesión en la pestaña Cuenta para guardar tu progreso en la nube.\n• ¿Atascado? La bombilla da hasta 3 pistas; cada una cuesta 1 punto en ese número.\n• En un ordenador puedes escribir los signos, usar ← → para elegir un hueco, Backspace para borrar, Ctrl+Z para deshacer y Enter para comprobar.\n• Hay dos niveles: Herramientas (qué signos puedes usar) y Número (qué tan difícil es el número, según la lista de complejidad del profesor). Cada número muestra una insignia con su dificultad, y los más difíciles dan puntos extra.';
 
   @override
   String get operatorsForLevel => 'Operadores de este nivel';
@@ -607,4 +607,65 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get hintsOff => 'Sin pistas en este modo.';
+
+  @override
+  String get toolsLevel => 'Herramientas';
+
+  @override
+  String get numberLevelTitle => 'Número';
+
+  @override
+  String get toolsLevelHelp => 'Qué signos puedes usar.';
+
+  @override
+  String get numberLevelHelp =>
+      'Qué tan difícil es el número en sí, según su complejidad.';
+
+  @override
+  String get numberAny => 'Cualquiera';
+
+  @override
+  String get numberEasy => 'Fácil';
+
+  @override
+  String get numberIntermediate => 'Intermedio';
+
+  @override
+  String get numberHard => 'Difícil';
+
+  @override
+  String get numberVeryHard => 'Muy difícil';
+
+  @override
+  String get numberHardest => 'Dificilísimo';
+
+  @override
+  String complexityRange(int from, int to) {
+    return 'Complejidad $from–$to';
+  }
+
+  @override
+  String complexityValue(int value) {
+    return 'complejidad $value';
+  }
+
+  @override
+  String get hardestDesc =>
+      'Fuera de la lista de soluciones sencillas conocidas';
+
+  @override
+  String get anyDesc => 'Cualquier número; la insignia indica su dificultad.';
+
+  @override
+  String numbersCount(int count) {
+    return '$count números';
+  }
+
+  @override
+  String get noneForTools => 'Ninguno con estas herramientas';
+
+  @override
+  String numberBonus(int points) {
+    return 'Bonificación: +$points puntos';
+  }
 }

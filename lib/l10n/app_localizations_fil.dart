@@ -232,7 +232,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'Makakakuha ka ng apat na digit sa ganitong pagkakasunod. Maglagay ng mga sign sa mga puwang bago ang unang digit, sa pagitan nila, at pagkatapos ng huli, hanggang magkapantay ang dalawang panig ng =.\n\n• I-tap ang isang puwang para piliin ito (iilaw ito), saka i-tap ang isang sign para ilagay doon. O i-drag nang diretso ang sign sa puwang.\n• Walang laman ang expression sa simula. Hindi nakalagay sa gitna ang =: ilagay ito kung saan magiging tama ang pagkakapantay.\n• Pinagdudugtong ng bakanteng puwang ang mga digit. Ang 3 at 4 na magkatabi ay nagiging 34.\n• Para mag-alis ng sign, i-drag ito palabas ng expression. Binabawi ng I-undo ang huli mong pagbabago.\n• Sa Madali, may square root, cube root, factorial, power, absolute value, floor, at ceiling. Sa level lang na ito puwede ang division na hindi buo ang sagot.\n• Wala nang floor at ceiling sa Katamtaman. Sa Abante, natitira ang square root, factorial, at absolute value. Sa Mahirap, natitira ang +, −, ×, ÷, panaklong, at absolute value.\n• Pinapalitan ng Laktawan ang numero. Hindi na lalabas ulit ang mga nalutas mo na.\n• Puwede kang maglaro nang walang account. Mag-sign in sa tab na Account para i-save ang progreso mo sa cloud.\n• Na-stuck? Ang bumbilya ay nagbibigay ng hanggang 3 hint; bawat isa ay bawas na 1 puntos sa numerong iyon.\n• Sa computer, puwede mong i-type ang mga sign, gamitin ang ← → para pumili ng puwang, Backspace para magbura, Ctrl+Z para mag-undo, at Enter para suriin.';
+      'Makakakuha ka ng apat na digit sa ganitong pagkakasunod. Maglagay ng mga sign sa mga puwang bago ang unang digit, sa pagitan nila, at pagkatapos ng huli, hanggang magkapantay ang dalawang panig ng =.\n\n• I-tap ang isang puwang para piliin ito (iilaw ito), saka i-tap ang isang sign para ilagay doon. O i-drag nang diretso ang sign sa puwang.\n• Walang laman ang expression sa simula. Hindi nakalagay sa gitna ang =: ilagay ito kung saan magiging tama ang pagkakapantay.\n• Pinagdudugtong ng bakanteng puwang ang mga digit. Ang 3 at 4 na magkatabi ay nagiging 34.\n• Para mag-alis ng sign, i-drag ito palabas ng expression. Binabawi ng I-undo ang huli mong pagbabago.\n• Sa Madali, may square root, cube root, factorial, power, absolute value, floor, at ceiling. Sa level lang na ito puwede ang division na hindi buo ang sagot.\n• Wala nang floor at ceiling sa Katamtaman. Sa Abante, natitira ang square root, factorial, at absolute value. Sa Mahirap, natitira ang +, −, ×, ÷, panaklong, at absolute value.\n• Pinapalitan ng Laktawan ang numero. Hindi na lalabas ulit ang mga nalutas mo na.\n• Puwede kang maglaro nang walang account. Mag-sign in sa tab na Account para i-save ang progreso mo sa cloud.\n• Na-stuck? Ang bumbilya ay nagbibigay ng hanggang 3 hint; bawat isa ay bawas na 1 puntos sa numerong iyon.\n• Sa computer, puwede mong i-type ang mga sign, gamitin ang ← → para pumili ng puwang, Backspace para magbura, Ctrl+Z para mag-undo, at Enter para suriin.\n• May dalawang level: Mga tool (kung aling mga sign ang puwede mong gamitin) at Numero (gaano kahirap ang numero, ayon sa complexity list ng propesor). Bawat numero ay may badge ng hirap nito, at may bonus na puntos ang mas mahihirap na numero.';
 
   @override
   String get operatorsForLevel => 'Mga operator sa level na ito';
@@ -609,4 +609,65 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get hintsOff => 'Walang hint sa mode na ito.';
+
+  @override
+  String get toolsLevel => 'Mga tool';
+
+  @override
+  String get numberLevelTitle => 'Numero';
+
+  @override
+  String get toolsLevelHelp => 'Kung aling mga sign ang puwede mong gamitin.';
+
+  @override
+  String get numberLevelHelp =>
+      'Gaano kahirap ang numero mismo, batay sa complexity nito.';
+
+  @override
+  String get numberAny => 'Kahit ano';
+
+  @override
+  String get numberEasy => 'Madali';
+
+  @override
+  String get numberIntermediate => 'Katamtaman';
+
+  @override
+  String get numberHard => 'Mahirap';
+
+  @override
+  String get numberVeryHard => 'Napakahirap';
+
+  @override
+  String get numberHardest => 'Pinakamahirap';
+
+  @override
+  String complexityRange(int from, int to) {
+    return 'Complexity $from–$to';
+  }
+
+  @override
+  String complexityValue(int value) {
+    return 'complexity $value';
+  }
+
+  @override
+  String get hardestDesc => 'Wala sa listahan ng kilalang simpleng solusyon';
+
+  @override
+  String get anyDesc =>
+      'Kahit anong numero; sinasabi ng badge kung gaano ito kahirap.';
+
+  @override
+  String numbersCount(int count) {
+    return '$count numero';
+  }
+
+  @override
+  String get noneForTools => 'Wala sa mga tool na ito';
+
+  @override
+  String numberBonus(int points) {
+    return 'Bonus: +$points puntos';
+  }
 }

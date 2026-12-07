@@ -230,7 +230,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'Você recebe quatro dígitos nesta ordem. Coloque sinais nos espaços antes do primeiro, entre eles e depois do último, até os dois lados do = ficarem iguais.\n\n• Toque num espaço para selecioná-lo (ele fica destacado) e depois toque num sinal para colocá-lo ali. Ou arraste o sinal direto para o espaço.\n• A expressão começa sem sinais. O = não vem no meio: coloque-o onde a igualdade fizer sentido.\n• Um espaço vazio junta os dígitos. 3 e 4 lado a lado formam 34.\n• Para remover um sinal, arraste-o para fora da expressão. Desfazer volta a última alteração.\n• Fácil traz raiz quadrada, raiz cúbica, fatorial, potência, módulo, chão e teto. Só nesse nível a divisão pode não ser inteira.\n• Intermediário tira chão e teto. Avançado fica com raiz quadrada, fatorial e módulo. Difícil fica com +, −, ×, ÷, parênteses e módulo.\n• Pular troca o número. Os que você já resolveu não aparecem de novo.\n• Dá para jogar sem conta. Entre pela aba Conta para salvar o progresso na nuvem.\n• Travou? A lâmpada dá até 3 dicas; cada uma custa 1 ponto naquele número.\n• No computador você pode digitar os sinais, usar ← → para escolher o espaço, Backspace para apagar, Ctrl+Z para desfazer e Enter para verificar.';
+      'Você recebe quatro dígitos nesta ordem. Coloque sinais nos espaços antes do primeiro, entre eles e depois do último, até os dois lados do = ficarem iguais.\n\n• Toque num espaço para selecioná-lo (ele fica destacado) e depois toque num sinal para colocá-lo ali. Ou arraste o sinal direto para o espaço.\n• A expressão começa sem sinais. O = não vem no meio: coloque-o onde a igualdade fizer sentido.\n• Um espaço vazio junta os dígitos. 3 e 4 lado a lado formam 34.\n• Para remover um sinal, arraste-o para fora da expressão. Desfazer volta a última alteração.\n• Fácil traz raiz quadrada, raiz cúbica, fatorial, potência, módulo, chão e teto. Só nesse nível a divisão pode não ser inteira.\n• Intermediário tira chão e teto. Avançado fica com raiz quadrada, fatorial e módulo. Difícil fica com +, −, ×, ÷, parênteses e módulo.\n• Pular troca o número. Os que você já resolveu não aparecem de novo.\n• Dá para jogar sem conta. Entre pela aba Conta para salvar o progresso na nuvem.\n• Travou? A lâmpada dá até 3 dicas; cada uma custa 1 ponto naquele número.\n• No computador você pode digitar os sinais, usar ← → para escolher o espaço, Backspace para apagar, Ctrl+Z para desfazer e Enter para verificar.\n• Há dois níveis: Ferramentas (quais sinais você pode usar) e Número (o quanto o número é difícil, pela lista de complexidade do professor). Todo número mostra um selo com a dificuldade, e os mais difíceis dão pontos extras.';
 
   @override
   String get operatorsForLevel => 'Operadores deste nível';
@@ -606,4 +606,64 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get hintsOff => 'Sem dicas neste modo.';
+
+  @override
+  String get toolsLevel => 'Ferramentas';
+
+  @override
+  String get numberLevelTitle => 'Número';
+
+  @override
+  String get toolsLevelHelp => 'Quais sinais você pode usar.';
+
+  @override
+  String get numberLevelHelp =>
+      'O quanto o número em si é difícil, pela complexidade dele.';
+
+  @override
+  String get numberAny => 'Qualquer';
+
+  @override
+  String get numberEasy => 'Fácil';
+
+  @override
+  String get numberIntermediate => 'Intermediário';
+
+  @override
+  String get numberHard => 'Difícil';
+
+  @override
+  String get numberVeryHard => 'Muito difícil';
+
+  @override
+  String get numberHardest => 'Dificílimo';
+
+  @override
+  String complexityRange(int from, int to) {
+    return 'Complexidade $from–$to';
+  }
+
+  @override
+  String complexityValue(int value) {
+    return 'complexidade $value';
+  }
+
+  @override
+  String get hardestDesc => 'Fora da lista de soluções simples conhecidas';
+
+  @override
+  String get anyDesc => 'Qualquer número; o selo avisa a dificuldade.';
+
+  @override
+  String numbersCount(int count) {
+    return '$count números';
+  }
+
+  @override
+  String get noneForTools => 'Nenhum com estas ferramentas';
+
+  @override
+  String numberBonus(int points) {
+    return 'Bônus: +$points pontos';
+  }
 }

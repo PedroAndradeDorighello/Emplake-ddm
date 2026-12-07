@@ -229,7 +229,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'You get four digits in this order. Put signs in the gaps before the first digit, between them, and after the last one, until both sides of = are equal.\n\n• Tap a gap to select it (it lights up), then tap a sign to put it there. Or drag a sign straight into a gap.\n• The expression starts empty. = is not placed in the middle: put it where the equality makes sense.\n• An empty gap joins digits. 3 and 4 side by side make 34.\n• To remove a sign, drag it off the expression. Undo takes back your last change.\n• Easy adds square root, cube root, factorial, power, absolute value, floor, and ceiling. Only this level allows a non-integer division.\n• Intermediate drops floor and ceiling. Advanced keeps square root, factorial, and absolute value. Hard keeps +, −, ×, ÷, parentheses, and absolute value.\n• Skip replaces the number. Solved ones do not appear again.\n• You can play without an account. Sign in on the Account tab to save your progress in the cloud.\n• Stuck? The lightbulb gives up to 3 hints; each one costs 1 point on that number.\n• On a computer you can type the signs, use ← → to choose a gap, Backspace to erase, Ctrl+Z to undo and Enter to verify.';
+      'You get four digits in this order. Put signs in the gaps before the first digit, between them, and after the last one, until both sides of = are equal.\n\n• Tap a gap to select it (it lights up), then tap a sign to put it there. Or drag a sign straight into a gap.\n• The expression starts empty. = is not placed in the middle: put it where the equality makes sense.\n• An empty gap joins digits. 3 and 4 side by side make 34.\n• To remove a sign, drag it off the expression. Undo takes back your last change.\n• Easy adds square root, cube root, factorial, power, absolute value, floor, and ceiling. Only this level allows a non-integer division.\n• Intermediate drops floor and ceiling. Advanced keeps square root, factorial, and absolute value. Hard keeps +, −, ×, ÷, parentheses, and absolute value.\n• Skip replaces the number. Solved ones do not appear again.\n• You can play without an account. Sign in on the Account tab to save your progress in the cloud.\n• Stuck? The lightbulb gives up to 3 hints; each one costs 1 point on that number.\n• On a computer you can type the signs, use ← → to choose a gap, Backspace to erase, Ctrl+Z to undo and Enter to verify.\n• There are two levels: Tools (which signs you can use) and Number (how hard the number is, from the professor’s complexity list). Every number shows a badge with its difficulty, and harder numbers give bonus points.';
 
   @override
   String get operatorsForLevel => 'Operators for this level';
@@ -606,4 +606,64 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hintsOff => 'No hints in this mode.';
+
+  @override
+  String get toolsLevel => 'Tools';
+
+  @override
+  String get numberLevelTitle => 'Number';
+
+  @override
+  String get toolsLevelHelp => 'Which signs you can use.';
+
+  @override
+  String get numberLevelHelp =>
+      'How hard the number itself is, by its complexity.';
+
+  @override
+  String get numberAny => 'Any';
+
+  @override
+  String get numberEasy => 'Easy';
+
+  @override
+  String get numberIntermediate => 'Intermediate';
+
+  @override
+  String get numberHard => 'Hard';
+
+  @override
+  String get numberVeryHard => 'Very hard';
+
+  @override
+  String get numberHardest => 'Hardest';
+
+  @override
+  String complexityRange(int from, int to) {
+    return 'Complexity $from–$to';
+  }
+
+  @override
+  String complexityValue(int value) {
+    return 'complexity $value';
+  }
+
+  @override
+  String get hardestDesc => 'Not in the list of known simple solutions';
+
+  @override
+  String get anyDesc => 'Any number; the badge tells you how hard it is.';
+
+  @override
+  String numbersCount(int count) {
+    return '$count numbers';
+  }
+
+  @override
+  String get noneForTools => 'None with these tools';
+
+  @override
+  String numberBonus(int points) {
+    return 'Bonus: +$points points';
+  }
 }

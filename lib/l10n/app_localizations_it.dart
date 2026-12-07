@@ -230,7 +230,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'Ricevi quattro cifre in quest\'ordine. Metti dei segni negli spazi prima della prima cifra, tra le cifre e dopo l\'ultima, finché i due lati di = non sono uguali.\n\n• Tocca uno spazio per selezionarlo (si illumina), poi tocca un segno per inserirlo lì. Oppure trascina un segno direttamente in uno spazio.\n• L\'espressione parte vuota. L\'= non è al centro: mettilo dove l\'uguaglianza ha senso.\n• Uno spazio vuoto unisce le cifre. 3 e 4 affiancati formano 34.\n• Per rimuovere un segno, trascinalo fuori dall\'espressione. Annulla toglie l\'ultima modifica.\n• Facile aggiunge radice quadrata, radice cubica, fattoriale, potenza, valore assoluto, parte intera inferiore e superiore. Solo questo livello consente una divisione non intera.\n• Intermedio toglie le parti intere. Avanzato tiene radice quadrata, fattoriale e valore assoluto. Difficile tiene +, −, ×, ÷, parentesi e valore assoluto.\n• Salta cambia il numero. Quelli già risolti non ricompaiono.\n• Puoi giocare senza account. Accedi dalla scheda Account per salvare i progressi nel cloud.\n• Bloccato? La lampadina offre fino a 3 suggerimenti; ognuno costa 1 punto su quel numero.\n• Al computer puoi digitare i segni, usare ← → per scegliere uno spazio, Backspace per cancellare, Ctrl+Z per annullare e Enter per verificare.';
+      'Ricevi quattro cifre in quest\'ordine. Metti dei segni negli spazi prima della prima cifra, tra le cifre e dopo l\'ultima, finché i due lati di = non sono uguali.\n\n• Tocca uno spazio per selezionarlo (si illumina), poi tocca un segno per inserirlo lì. Oppure trascina un segno direttamente in uno spazio.\n• L\'espressione parte vuota. L\'= non è al centro: mettilo dove l\'uguaglianza ha senso.\n• Uno spazio vuoto unisce le cifre. 3 e 4 affiancati formano 34.\n• Per rimuovere un segno, trascinalo fuori dall\'espressione. Annulla toglie l\'ultima modifica.\n• Facile aggiunge radice quadrata, radice cubica, fattoriale, potenza, valore assoluto, parte intera inferiore e superiore. Solo questo livello consente una divisione non intera.\n• Intermedio toglie le parti intere. Avanzato tiene radice quadrata, fattoriale e valore assoluto. Difficile tiene +, −, ×, ÷, parentesi e valore assoluto.\n• Salta cambia il numero. Quelli già risolti non ricompaiono.\n• Puoi giocare senza account. Accedi dalla scheda Account per salvare i progressi nel cloud.\n• Bloccato? La lampadina offre fino a 3 suggerimenti; ognuno costa 1 punto su quel numero.\n• Al computer puoi digitare i segni, usare ← → per scegliere uno spazio, Backspace per cancellare, Ctrl+Z per annullare e Enter per verificare.\n• Ci sono due livelli: Strumenti (quali segni puoi usare) e Numero (quanto è difficile il numero, secondo l’elenco di complessità del professore). Ogni numero mostra un badge con la sua difficoltà, e i numeri più difficili danno punti bonus.';
 
   @override
   String get operatorsForLevel => 'Operatori di questo livello';
@@ -609,4 +609,66 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get hintsOff => 'Niente suggerimenti in questa modalità.';
+
+  @override
+  String get toolsLevel => 'Strumenti';
+
+  @override
+  String get numberLevelTitle => 'Numero';
+
+  @override
+  String get toolsLevelHelp => 'Quali segni puoi usare.';
+
+  @override
+  String get numberLevelHelp =>
+      'Quanto è difficile il numero in sé, in base alla sua complessità.';
+
+  @override
+  String get numberAny => 'Qualsiasi';
+
+  @override
+  String get numberEasy => 'Facile';
+
+  @override
+  String get numberIntermediate => 'Intermedio';
+
+  @override
+  String get numberHard => 'Difficile';
+
+  @override
+  String get numberVeryHard => 'Molto difficile';
+
+  @override
+  String get numberHardest => 'Il più difficile';
+
+  @override
+  String complexityRange(int from, int to) {
+    return 'Complessità $from–$to';
+  }
+
+  @override
+  String complexityValue(int value) {
+    return 'complessità $value';
+  }
+
+  @override
+  String get hardestDesc =>
+      'Non presente nell’elenco delle soluzioni semplici note';
+
+  @override
+  String get anyDesc =>
+      'Qualsiasi numero; il badge ti dice quanto è difficile.';
+
+  @override
+  String numbersCount(int count) {
+    return '$count numeri';
+  }
+
+  @override
+  String get noneForTools => 'Nessuno con questi strumenti';
+
+  @override
+  String numberBonus(int points) {
+    return 'Bonus: +$points punti';
+  }
 }

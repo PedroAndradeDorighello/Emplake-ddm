@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/difficulty.dart';
 import '../models/game_mode.dart';
+import '../models/number_level.dart';
 import '../models/puzzle_state.dart';
 import '../models/user_progress.dart';
 import '../services/daily_service.dart';
@@ -107,6 +108,7 @@ class GameViewState {
     required this.puzzle,
     required this.progress,
     this.mode = const ModeInfo(),
+    this.numberLevel = NumberLevel.any,
     this.feedback = VerifyFeedback.none,
     this.resetAnim = 0,
     this.loading = false,
@@ -125,6 +127,9 @@ class GameViewState {
   final PuzzleState puzzle;
   final UserProgress progress;
   final ModeInfo mode;
+
+  /// Filtro de dificuldade do número (independente das ferramentas).
+  final NumberLevel numberLevel;
   final VerifyFeedback feedback;
   final int resetAnim;
   final bool loading;
@@ -159,6 +164,7 @@ class GameViewState {
     PuzzleState? puzzle,
     UserProgress? progress,
     ModeInfo? mode,
+    NumberLevel? numberLevel,
     VerifyFeedback? feedback,
     int? resetAnim,
     bool? loading,
@@ -177,6 +183,7 @@ class GameViewState {
       puzzle: puzzle ?? this.puzzle,
       progress: progress ?? this.progress,
       mode: mode ?? this.mode,
+      numberLevel: numberLevel ?? this.numberLevel,
       feedback: feedback ?? this.feedback,
       resetAnim: resetAnim ?? this.resetAnim,
       loading: loading ?? this.loading,
@@ -226,14 +233,18 @@ class GameNotifier extends StateNotifier<GameViewState> {
     final progress = await _loadWithGuestMerge();
     if (!mounted) return;
     const d = Difficulty.easy;
+    final level = NumberLevel.values.where((l) => l.name == _prefs.getString('number_level')).firstOrNull ??
+        NumberLevel.any;
     final n = nextPuzzleNumber(
       solved: progress.solved,
       skipped: progress.skipped,
       difficulty: d,
+      numberLevel: level,
     );
     state = GameViewState(
       puzzle: PuzzleState(digits: digitsOf(n), difficulty: d),
       progress: progress,
+      numberLevel: level,
     );
     // Volta ao último modo "tranquilo" (clássico, zen ou sequência).
     final saved = GameMode.values.where((m) => m.name == _prefs.getString('game_mode')).firstOrNull;
@@ -273,13 +284,35 @@ class GameNotifier extends StateNotifier<GameViewState> {
       puzzle: PuzzleState(digits: digitsOf(number), difficulty: d),
       progress: progress,
       mode: mode ?? state.mode,
+      numberLevel: state.numberLevel,
       resetAnim: state.resetAnim + 1,
       failCount: state.failCount,
     );
   }
 
-  int _randomNumber(Difficulty d, UserProgress p) =>
-      nextPuzzleNumber(solved: p.solved, skipped: p.skipped, difficulty: d);
+  int _randomNumber(Difficulty d, UserProgress p) => nextPuzzleNumber(
+        solved: p.solved,
+        skipped: p.skipped,
+        difficulty: d,
+        numberLevel: state.numberLevel,
+      );
+
+  /// Dificuldade do número desejada (as ferramentas continuam as mesmas).
+  void setNumberLevel(NumberLevel level) {
+    if (level == state.numberLevel) return;
+    if (poolSize(state.puzzle.difficulty, level) == 0) return;
+    _prefs.setString('number_level', level.name);
+    state = state.copyWith(numberLevel: level);
+    _sound.playClick();
+    final m = state.mode.mode;
+    if (m == GameMode.daily || m == GameMode.chosen) return;
+    if (m == GameMode.timeAttack) {
+      setMode(GameMode.timeAttack, sound: false);
+      return;
+    }
+    final d = state.puzzle.difficulty;
+    _newPuzzle(_randomNumber(d, state.progress), d, state.progress);
+  }
 
   // ---------------------------------------------------------------------------
   // Modos
@@ -380,6 +413,7 @@ class GameNotifier extends StateNotifier<GameViewState> {
       puzzle: PuzzleState(digits: digitsOf(_randomNumber(d, progress)), difficulty: d),
       progress: progress,
       mode: state.mode,
+      numberLevel: state.numberLevel,
     );
   }
 
@@ -394,6 +428,11 @@ class GameNotifier extends StateNotifier<GameViewState> {
       );
       _sound.playClick();
       return;
+    }
+    // Ferramentas mais fracas podem não ter números nesse nível: volta a "qualquer".
+    if (poolSize(d, state.numberLevel) == 0) {
+      state = state.copyWith(numberLevel: NumberLevel.any);
+      _prefs.setString('number_level', NumberLevel.any.name);
     }
     _newPuzzle(_randomNumber(d, state.progress), d, state.progress);
     _sound.playClick();
@@ -524,7 +563,8 @@ class GameNotifier extends StateNotifier<GameViewState> {
 
     final solvedNum = state.puzzle.number;
     final d = state.puzzle.difficulty;
-    final base = pointsFor(d);
+    // Pontos das ferramentas + bônus pela dificuldade do número.
+    final base = pointsFor(d) + NumberLevel.of(solvedNum).bonus;
     final withHints = (base - state.hintLevel).clamp(0, base);
     var mode = state.mode;
     var points = withHints;

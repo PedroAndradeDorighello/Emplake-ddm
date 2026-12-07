@@ -228,7 +228,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get helpBody =>
-      '네 개의 숫자가 이 순서대로 주어집니다. 첫 숫자 앞, 숫자 사이, 마지막 숫자 뒤의 빈칸에 기호를 넣어 = 양쪽이 같아지게 만드세요.\n\n• 빈칸을 탭해 선택하고(강조 표시됨) 기호를 탭하면 그 자리에 들어갑니다. 기호를 빈칸으로 바로 드래그해도 됩니다.\n• 식은 빈 상태로 시작합니다. =는 가운데에 고정되어 있지 않으니 등식이 성립하는 자리에 넣으세요.\n• 빈칸은 숫자를 이어 붙입니다. 3과 4가 나란히 있으면 34가 됩니다.\n• 기호를 지우려면 식 밖으로 드래그하세요. 실행 취소는 마지막 변경을 되돌립니다.\n• 초급에서는 제곱근, 세제곱근, 팩토리얼, 거듭제곱, 절댓값, 내림, 올림을 쓸 수 있습니다. 나누어떨어지지 않는 나눗셈도 이 난이도에서만 가능합니다.\n• 중급에서는 내림과 올림이 빠집니다. 고급에서는 제곱근, 팩토리얼, 절댓값이 남습니다. 최상급에서는 +, −, ×, ÷, 괄호, 절댓값만 쓸 수 있습니다.\n• 건너뛰기를 누르면 숫자가 바뀝니다. 이미 푼 숫자는 다시 나오지 않습니다.\n• 계정 없이도 플레이할 수 있습니다. 계정 탭에서 로그인하면 진행 상황을 클라우드에 저장합니다.\n• 막혔나요? 전구를 누르면 힌트를 최대 3개까지 볼 수 있습니다. 힌트 하나마다 그 숫자에서 1점이 차감됩니다.\n• 컴퓨터에서는 기호를 직접 입력하고, ← →로 빈칸을 고르고, Backspace로 지우고, Ctrl+Z로 실행 취소하고, Enter로 확인할 수 있습니다.';
+      '네 개의 숫자가 이 순서대로 주어집니다. 첫 숫자 앞, 숫자 사이, 마지막 숫자 뒤의 빈칸에 기호를 넣어 = 양쪽이 같아지게 만드세요.\n\n• 빈칸을 탭해 선택하고(강조 표시됨) 기호를 탭하면 그 자리에 들어갑니다. 기호를 빈칸으로 바로 드래그해도 됩니다.\n• 식은 빈 상태로 시작합니다. =는 가운데에 고정되어 있지 않으니 등식이 성립하는 자리에 넣으세요.\n• 빈칸은 숫자를 이어 붙입니다. 3과 4가 나란히 있으면 34가 됩니다.\n• 기호를 지우려면 식 밖으로 드래그하세요. 실행 취소는 마지막 변경을 되돌립니다.\n• 초급에서는 제곱근, 세제곱근, 팩토리얼, 거듭제곱, 절댓값, 내림, 올림을 쓸 수 있습니다. 나누어떨어지지 않는 나눗셈도 이 난이도에서만 가능합니다.\n• 중급에서는 내림과 올림이 빠집니다. 고급에서는 제곱근, 팩토리얼, 절댓값이 남습니다. 최상급에서는 +, −, ×, ÷, 괄호, 절댓값만 쓸 수 있습니다.\n• 건너뛰기를 누르면 숫자가 바뀝니다. 이미 푼 숫자는 다시 나오지 않습니다.\n• 계정 없이도 플레이할 수 있습니다. 계정 탭에서 로그인하면 진행 상황을 클라우드에 저장합니다.\n• 막혔나요? 전구를 누르면 힌트를 최대 3개까지 볼 수 있습니다. 힌트 하나마다 그 숫자에서 1점이 차감됩니다.\n• 컴퓨터에서는 기호를 직접 입력하고, ← →로 빈칸을 고르고, Backspace로 지우고, Ctrl+Z로 실행 취소하고, Enter로 확인할 수 있습니다.\n• 레벨은 두 가지입니다: 도구(사용할 수 있는 기호)와 숫자(교수님의 복잡도 목록에 따른 숫자의 난이도). 모든 숫자에 난이도 배지가 표시되며, 어려운 숫자일수록 보너스 점수를 줍니다.';
 
   @override
   String get operatorsForLevel => '이 난이도의 연산자';
@@ -586,4 +586,63 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get hintsOff => '이 모드에서는 힌트를 쓸 수 없습니다.';
+
+  @override
+  String get toolsLevel => '도구';
+
+  @override
+  String get numberLevelTitle => '숫자';
+
+  @override
+  String get toolsLevelHelp => '사용할 수 있는 기호.';
+
+  @override
+  String get numberLevelHelp => '복잡도로 본 숫자 자체의 난이도.';
+
+  @override
+  String get numberAny => '전체';
+
+  @override
+  String get numberEasy => '쉬움';
+
+  @override
+  String get numberIntermediate => '보통';
+
+  @override
+  String get numberHard => '어려움';
+
+  @override
+  String get numberVeryHard => '매우 어려움';
+
+  @override
+  String get numberHardest => '최고 난도';
+
+  @override
+  String complexityRange(int from, int to) {
+    return '복잡도 $from–$to';
+  }
+
+  @override
+  String complexityValue(int value) {
+    return '복잡도 $value';
+  }
+
+  @override
+  String get hardestDesc => '알려진 간단한 풀이 목록에 없음';
+
+  @override
+  String get anyDesc => '아무 숫자나 나옵니다. 배지로 난이도를 알 수 있어요.';
+
+  @override
+  String numbersCount(int count) {
+    return '숫자 $count개';
+  }
+
+  @override
+  String get noneForTools => '이 도구로는 없음';
+
+  @override
+  String numberBonus(int points) {
+    return '보너스: +$points점';
+  }
 }

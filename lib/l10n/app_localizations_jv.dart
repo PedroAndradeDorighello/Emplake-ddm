@@ -231,7 +231,7 @@ class AppLocalizationsJv extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'Sampeyan entuk papat angka kanthi urutan iki. Pasang tandha ing celah sadurunge angka kapisan, ing antarane, lan sawise angka pungkasan, nganti loro sisih = padha.\n\n• Tutul celah kanggo milih (celah bakal murub), banjur tutul tandha kanggo masang ing kono. Utawa seret tandha langsung menyang celah.\n• Ekspresi diwiwiti kosong. = ora dipasang ing tengah: pasang ing panggonan sing ndadekake persamaane cocog.\n• Celah kosong nggabungake angka. 3 lan 4 jejer dadi 34.\n• Kanggo mbusak tandha, seret metu saka ekspresi. Wurungake mbalekake owahan pungkasan.\n• Gampang nambahi oyot kuadrat, oyot kubik, faktorial, pangkat, nilai mutlak, bunderan mudhun, lan bunderan munggah. Mung tingkat iki sing ngidini pambagian ora bunder.\n• Madya ngilangi bunderan mudhun lan munggah. Lanjut nyisakake oyot kuadrat, faktorial, lan nilai mutlak. Angel nyisakake +, −, ×, ÷, kurung, lan nilai mutlak.\n• Liwati ngganti angkane. Angka sing wis rampung ora metu maneh.\n• Sampeyan bisa dolanan tanpa akun. Mlebu ing tab Akun kanggo nyimpen kemajuan ing cloud.\n• Mentok? Bohlam menehi nganti 3 pitunjuk; saben pitunjuk nyuda 1 poin kanggo angka kuwi.\n• Ing komputer sampeyan bisa ngetik tandha, nganggo ← → kanggo milih celah, Backspace kanggo mbusak, Ctrl+Z kanggo wurungake, lan Enter kanggo priksa.';
+      'Sampeyan entuk papat angka kanthi urutan iki. Pasang tandha ing celah sadurunge angka kapisan, ing antarane, lan sawise angka pungkasan, nganti loro sisih = padha.\n\n• Tutul celah kanggo milih (celah bakal murub), banjur tutul tandha kanggo masang ing kono. Utawa seret tandha langsung menyang celah.\n• Ekspresi diwiwiti kosong. = ora dipasang ing tengah: pasang ing panggonan sing ndadekake persamaane cocog.\n• Celah kosong nggabungake angka. 3 lan 4 jejer dadi 34.\n• Kanggo mbusak tandha, seret metu saka ekspresi. Wurungake mbalekake owahan pungkasan.\n• Gampang nambahi oyot kuadrat, oyot kubik, faktorial, pangkat, nilai mutlak, bunderan mudhun, lan bunderan munggah. Mung tingkat iki sing ngidini pambagian ora bunder.\n• Madya ngilangi bunderan mudhun lan munggah. Lanjut nyisakake oyot kuadrat, faktorial, lan nilai mutlak. Angel nyisakake +, −, ×, ÷, kurung, lan nilai mutlak.\n• Liwati ngganti angkane. Angka sing wis rampung ora metu maneh.\n• Sampeyan bisa dolanan tanpa akun. Mlebu ing tab Akun kanggo nyimpen kemajuan ing cloud.\n• Mentok? Bohlam menehi nganti 3 pitunjuk; saben pitunjuk nyuda 1 poin kanggo angka kuwi.\n• Ing komputer sampeyan bisa ngetik tandha, nganggo ← → kanggo milih celah, Backspace kanggo mbusak, Ctrl+Z kanggo wurungake, lan Enter kanggo priksa.\n• Ana rong level: Piranti (tandha apa wae sing bisa sampeyan gunakake) lan Angka (sepira angele angka, miturut dhaptar kompleksitas saka profesor). Saben angka nuduhake lencana tingkat angele, lan angka sing luwih angel menehi poin bonus.';
 
   @override
   String get operatorsForLevel => 'Operator tingkat iki';
@@ -605,4 +605,64 @@ class AppLocalizationsJv extends AppLocalizations {
 
   @override
   String get hintsOff => 'Ora ana pitunjuk ing mode iki.';
+
+  @override
+  String get toolsLevel => 'Piranti';
+
+  @override
+  String get numberLevelTitle => 'Angka';
+
+  @override
+  String get toolsLevelHelp => 'Tandha apa wae sing bisa sampeyan gunakake.';
+
+  @override
+  String get numberLevelHelp =>
+      'Sepira angele angka kuwi dhewe, miturut kompleksitase.';
+
+  @override
+  String get numberAny => 'Apa wae';
+
+  @override
+  String get numberEasy => 'Gampang';
+
+  @override
+  String get numberIntermediate => 'Madya';
+
+  @override
+  String get numberHard => 'Angel';
+
+  @override
+  String get numberVeryHard => 'Angel banget';
+
+  @override
+  String get numberHardest => 'Paling angel';
+
+  @override
+  String complexityRange(int from, int to) {
+    return 'Kompleksitas $from–$to';
+  }
+
+  @override
+  String complexityValue(int value) {
+    return 'kompleksitas $value';
+  }
+
+  @override
+  String get hardestDesc => 'Ora ana ing dhaptar solusi prasaja sing dikenal';
+
+  @override
+  String get anyDesc => 'Angka apa wae; lencana nuduhake sepira angele.';
+
+  @override
+  String numbersCount(int count) {
+    return '$count angka';
+  }
+
+  @override
+  String get noneForTools => 'Ora ana nganggo piranti iki';
+
+  @override
+  String numberBonus(int points) {
+    return 'Bonus: +$points poin';
+  }
 }

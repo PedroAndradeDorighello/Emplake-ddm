@@ -17,6 +17,7 @@ import '../widgets/custom_loader.dart';
 import '../widgets/forge_board.dart';
 import '../widgets/game_modes.dart';
 import '../widgets/hint_card.dart';
+import '../widgets/level_pickers.dart';
 import '../widgets/latex_preview.dart';
 
 /// Número legível: inteiro sem casas, senão até 4 casas sem zeros à direita.
@@ -236,37 +237,18 @@ class _GameScreenState extends ConsumerState<GameScreen> {
             ],
           ),
         ),
-        // Wrap em vez de rolagem horizontal: os 4 níveis ficam sempre visíveis.
-        // No desafio diário o nível é fixo para todos.
-        if (mode.mode.choosesDifficulty)
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              alignment: WrapAlignment.center,
-              children: [
-                for (final d in Difficulty.values)
-                  ChoiceChip(
-                    label: Text(switch (d) {
-                      Difficulty.easy => l10n.easy,
-                      Difficulty.intermediate => l10n.intermediate,
-                      Difficulty.advanced => l10n.advanced,
-                      Difficulty.hard => l10n.hard,
-                    }),
-                    selected: game.puzzle.difficulty == d,
-                    onSelected: (_) => notifier.setDifficulty(d),
-                  ),
-              ],
-            ),
-          ),
+        // Dois níveis independentes: Ferramentas (sinais) e Número (dificuldade).
+        const LevelPickers(),
         ModeBanner(game: game),
       ],
     );
 
     final feedbackText = _feedback(l10n, game);
     final boardArea = <Widget>[
-      const SizedBox(height: 16),
+      const SizedBox(height: 12),
+      // Selo com a dificuldade do número em jogo.
+      Center(child: NumberDifficultyBadge(number: game.puzzle.number)),
+      const SizedBox(height: 8),
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
         child: Text(
