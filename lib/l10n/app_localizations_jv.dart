@@ -117,7 +117,7 @@ class AppLocalizationsJv extends AppLocalizations {
 
   @override
   String get selectSlot =>
-      'Tutul celah kanggo milih, banjur tutul tandha. Sampeyan uga bisa nyeret tandha menyang celah. Seret tandha metu saka papan kanggo mbusak.';
+      'Tutul celah kanggo milih, banjur tutul tandha. Sampeyan uga bisa nyeret tandha menyang celah. Kanggo mbusak tandha, tutul kaping pindho utawa seret metu saka papan.';
 
   @override
   String get latexPreview => 'Pratinjau LaTeX';
@@ -231,7 +231,7 @@ class AppLocalizationsJv extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'Sampeyan entuk papat angka kanthi urutan iki. Pasang tandha ing celah sadurunge angka kapisan, ing antarane, lan sawise angka pungkasan, nganti loro sisih = padha.\n\n• Tutul celah kanggo milih (celah bakal murub), banjur tutul tandha kanggo masang ing kono. Utawa seret tandha langsung menyang celah.\n• Ekspresi diwiwiti kosong. = ora dipasang ing tengah: pasang ing panggonan sing ndadekake persamaane cocog.\n• Celah kosong nggabungake angka. 3 lan 4 jejer dadi 34.\n• Kanggo mbusak tandha, seret metu saka ekspresi. Wurungake mbalekake owahan pungkasan.\n• Gampang nambahi oyot kuadrat, oyot kubik, faktorial, pangkat, nilai mutlak, bunderan mudhun, lan bunderan munggah. Mung tingkat iki sing ngidini pambagian ora bunder.\n• Madya ngilangi bunderan mudhun lan munggah. Lanjut nyisakake oyot kuadrat, faktorial, lan nilai mutlak. Angel nyisakake +, −, ×, ÷, kurung, lan nilai mutlak.\n• Liwati ngganti angkane. Angka sing wis rampung ora metu maneh.\n• Sampeyan bisa dolanan tanpa akun. Mlebu ing tab Akun kanggo nyimpen kemajuan ing cloud.\n• Mentok? Bohlam menehi nganti 3 pitunjuk; saben pitunjuk nyuda 1 poin kanggo angka kuwi.\n• Ing komputer sampeyan bisa ngetik tandha, nganggo ← → kanggo milih celah, Backspace kanggo mbusak, Ctrl+Z kanggo wurungake, lan Enter kanggo priksa.\n• Ana rong level: Piranti (tandha apa wae sing bisa sampeyan gunakake) lan Angka (sepira angele angka, miturut dhaptar kompleksitas saka profesor). Saben angka nuduhake lencana tingkat angele, lan angka sing luwih angel menehi poin bonus.';
+      'Sampeyan entuk papat angka kanthi urutan iki. Pasang tandha ing celah sadurunge angka kapisan, ing antarane, lan sawise angka pungkasan, nganti loro sisih = padha.\n\n• Tutul celah kanggo milih (celah bakal murub), banjur tutul tandha kanggo masang ing kono. Utawa seret tandha langsung menyang celah.\n• Ekspresi diwiwiti kosong. = ora dipasang ing tengah: pasang ing panggonan sing ndadekake persamaane cocog.\n• Celah kosong nggabungake angka. 3 lan 4 jejer dadi 34.\n• Kanggo mbusak tandha, seret metu saka ekspresi. Wurungake mbalekake owahan pungkasan.\n• Gampang nambahi oyot kuadrat, oyot kubik, faktorial, pangkat, nilai mutlak, bunderan mudhun, lan bunderan munggah. Mung tingkat iki sing ngidini pambagian ora bunder.\n• Madya ngilangi bunderan mudhun lan munggah. Lanjut nyisakake oyot kuadrat, faktorial, lan nilai mutlak. Angel nyisakake +, −, ×, ÷, kurung, lan nilai mutlak.\n• Liwati ngganti angkane. Angka sing wis rampung ora metu maneh.\n• Sampeyan bisa dolanan tanpa akun. Mlebu ing tab Akun kanggo nyimpen kemajuan ing cloud.\n• Mentok? Bohlam menehi nganti 3 pitunjuk; saben pitunjuk nyuda 1 poin kanggo angka kuwi.\n• Ing komputer sampeyan bisa ngetik tandha, nganggo ← → kanggo milih celah, Backspace kanggo mbusak, Ctrl+Z kanggo wurungake, lan Enter kanggo priksa.\n• Ana rong level: Piranti (tandha apa wae sing bisa sampeyan gunakake) lan Angka (sepira angele angka, miturut dhaptar kompleksitas saka profesor). Saben angka nuduhake lencana tingkat angele, lan angka sing luwih angel menehi poin bonus.\n• Tutul kaping pindho tandha ing persamaan kanggo mbusak.\n• Mode Solusi paling apik: saben tandha duwe biaya (+ − 1; × ÷ 2; ** ! √ ∛ lan kurung 3). Saya cilik totale, saya cedhak sampeyan karo solusi sing paling prasaja lan saya akeh poin sing sampeyan entuk.';
 
   @override
   String get operatorsForLevel => 'Operator tingkat iki';
@@ -665,4 +665,35 @@ class AppLocalizationsJv extends AppLocalizations {
   String numberBonus(int points) {
     return 'Bonus: +$points poin';
   }
+
+  @override
+  String get modeBest => 'Solusi paling apik';
+
+  @override
+  String get modeBestDesc =>
+      'Rampungna nganggo tandha sing paling murah. Saya cedhak karo solusi sing paling prasaja, saya akeh poin (nganti 10).';
+
+  @override
+  String bestTarget(int target) {
+    return 'Target: kompleksitas $target';
+  }
+
+  @override
+  String bestCurrent(int value) {
+    return 'Duweke sampeyan: $value';
+  }
+
+  @override
+  String get costLabel => 'Biaya saben tandha';
+
+  @override
+  String get bestOptimal => 'Solusi optimal!';
+
+  @override
+  String bestResult(int value, int target) {
+    return 'Kompleksitas sampeyan $value; sing paling apik $target.';
+  }
+
+  @override
+  String get tryImprove => 'Coba apikake';
 }

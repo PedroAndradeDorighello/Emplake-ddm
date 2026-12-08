@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../l10n/app_localizations.dart';
@@ -34,6 +36,26 @@ class _CoachOverlay extends StatefulWidget {
 
 class _CoachOverlayState extends State<_CoachOverlay> {
   int _index = 0;
+  Timer? _follow;
+  Rect? _lastHole;
+
+  @override
+  void initState() {
+    super.initState();
+    // A tela de jogo ainda pode estar se ajeitando (fontes, selo, animação de
+    // entrada): o recorte acompanha o elemento enquanto o tutorial está aberto.
+    _follow = Timer.periodic(const Duration(milliseconds: 250), (_) {
+      if (!mounted) return;
+      final hole = _rectOf(widget.steps[_index].target, MediaQuery.sizeOf(context));
+      if (hole != _lastHole) setState(() {});
+    });
+  }
+
+  @override
+  void dispose() {
+    _follow?.cancel();
+    super.dispose();
+  }
 
   Rect _rectOf(GlobalKey key, Size screen) {
     final box = key.currentContext?.findRenderObject() as RenderBox?;
@@ -59,6 +81,7 @@ class _CoachOverlayState extends State<_CoachOverlay> {
     final screen = MediaQuery.sizeOf(context);
     final step = widget.steps[_index];
     final hole = _rectOf(step.target, screen);
+    _lastHole = hole;
     final last = _index == widget.steps.length - 1;
     // Cartão vai embaixo do alvo se houver espaço; senão, em cima.
     final below = hole.bottom + 220 < screen.height;

@@ -35,7 +35,7 @@
   "nonIntegerDivision": "Pambagian sing ora bunder mung oleh ing tingkat Gampang.",
   "invalidExpression": "Ekspresi ora sah.",
   "missingEquals": "Pasang persis siji tandha padha karo (=).",
-  "selectSlot": "Tutul celah kanggo milih, banjur tutul tandha. Sampeyan uga bisa nyeret tandha menyang celah. Seret tandha metu saka papan kanggo mbusak.",
+  "selectSlot": "Tutul celah kanggo milih, banjur tutul tandha. Sampeyan uga bisa nyeret tandha menyang celah. Kanggo mbusak tandha, tutul kaping pindho utawa seret metu saka papan.",
   "latexPreview": "Pratinjau LaTeX",
   "copyLatex": "Salin LaTeX",
   "latexCopied": "LaTeX wis disalin",
@@ -72,7 +72,7 @@
   "soundOff": "Mati",
   "soundVolume": "Volume",
   "helpTitle": "Cara dolanan",
-  "helpBody": "Sampeyan entuk papat angka kanthi urutan iki. Pasang tandha ing celah sadurunge angka kapisan, ing antarane, lan sawise angka pungkasan, nganti loro sisih = padha.\n\n• Tutul celah kanggo milih (celah bakal murub), banjur tutul tandha kanggo masang ing kono. Utawa seret tandha langsung menyang celah.\n• Ekspresi diwiwiti kosong. = ora dipasang ing tengah: pasang ing panggonan sing ndadekake persamaane cocog.\n• Celah kosong nggabungake angka. 3 lan 4 jejer dadi 34.\n• Kanggo mbusak tandha, seret metu saka ekspresi. Wurungake mbalekake owahan pungkasan.\n• Gampang nambahi oyot kuadrat, oyot kubik, faktorial, pangkat, nilai mutlak, bunderan mudhun, lan bunderan munggah. Mung tingkat iki sing ngidini pambagian ora bunder.\n• Madya ngilangi bunderan mudhun lan munggah. Lanjut nyisakake oyot kuadrat, faktorial, lan nilai mutlak. Angel nyisakake +, −, ×, ÷, kurung, lan nilai mutlak.\n• Liwati ngganti angkane. Angka sing wis rampung ora metu maneh.\n• Sampeyan bisa dolanan tanpa akun. Mlebu ing tab Akun kanggo nyimpen kemajuan ing cloud.\n• Mentok? Bohlam menehi nganti 3 pitunjuk; saben pitunjuk nyuda 1 poin kanggo angka kuwi.\n• Ing komputer sampeyan bisa ngetik tandha, nganggo ← → kanggo milih celah, Backspace kanggo mbusak, Ctrl+Z kanggo wurungake, lan Enter kanggo priksa.\n• Ana rong level: Piranti (tandha apa wae sing bisa sampeyan gunakake) lan Angka (sepira angele angka, miturut dhaptar kompleksitas saka profesor). Saben angka nuduhake lencana tingkat angele, lan angka sing luwih angel menehi poin bonus.",
+  "helpBody": "Sampeyan entuk papat angka kanthi urutan iki. Pasang tandha ing celah sadurunge angka kapisan, ing antarane, lan sawise angka pungkasan, nganti loro sisih = padha.\n\n• Tutul celah kanggo milih (celah bakal murub), banjur tutul tandha kanggo masang ing kono. Utawa seret tandha langsung menyang celah.\n• Ekspresi diwiwiti kosong. = ora dipasang ing tengah: pasang ing panggonan sing ndadekake persamaane cocog.\n• Celah kosong nggabungake angka. 3 lan 4 jejer dadi 34.\n• Kanggo mbusak tandha, seret metu saka ekspresi. Wurungake mbalekake owahan pungkasan.\n• Gampang nambahi oyot kuadrat, oyot kubik, faktorial, pangkat, nilai mutlak, bunderan mudhun, lan bunderan munggah. Mung tingkat iki sing ngidini pambagian ora bunder.\n• Madya ngilangi bunderan mudhun lan munggah. Lanjut nyisakake oyot kuadrat, faktorial, lan nilai mutlak. Angel nyisakake +, −, ×, ÷, kurung, lan nilai mutlak.\n• Liwati ngganti angkane. Angka sing wis rampung ora metu maneh.\n• Sampeyan bisa dolanan tanpa akun. Mlebu ing tab Akun kanggo nyimpen kemajuan ing cloud.\n• Mentok? Bohlam menehi nganti 3 pitunjuk; saben pitunjuk nyuda 1 poin kanggo angka kuwi.\n• Ing komputer sampeyan bisa ngetik tandha, nganggo ← → kanggo milih celah, Backspace kanggo mbusak, Ctrl+Z kanggo wurungake, lan Enter kanggo priksa.\n• Ana rong level: Piranti (tandha apa wae sing bisa sampeyan gunakake) lan Angka (sepira angele angka, miturut dhaptar kompleksitas saka profesor). Saben angka nuduhake lencana tingkat angele, lan angka sing luwih angel menehi poin bonus.\n• Tutul kaping pindho tandha ing persamaan kanggo mbusak.\n• Mode Solusi paling apik: saben tandha duwe biaya (+ − 1; × ÷ 2; ** ! √ ∛ lan kurung 3). Saya cilik totale, saya cedhak sampeyan karo solusi sing paling prasaja lan saya akeh poin sing sampeyan entuk.",
   "operatorsForLevel": "Operator tingkat iki",
   "puzzleNumber": "Angka",
   "guestBanner": "Dolanan minangka tamu — kemajuan disimpen ing piranti iki lan pindhah menyang akunmu yen sampeyan mlebu.",
@@ -198,5 +198,13 @@
   "anyDesc": "Angka apa wae; lencana nuduhake sepira angele.",
   "numbersCount": "{count} angka",
   "noneForTools": "Ora ana nganggo piranti iki",
-  "numberBonus": "Bonus: +{points} poin"
+  "numberBonus": "Bonus: +{points} poin",
+  "modeBest": "Solusi paling apik",
+  "modeBestDesc": "Rampungna nganggo tandha sing paling murah. Saya cedhak karo solusi sing paling prasaja, saya akeh poin (nganti 10).",
+  "bestTarget": "Target: kompleksitas {target}",
+  "bestCurrent": "Duweke sampeyan: {value}",
+  "costLabel": "Biaya saben tandha",
+  "bestOptimal": "Solusi optimal!",
+  "bestResult": "Kompleksitas sampeyan {value}; sing paling apik {target}.",
+  "tryImprove": "Coba apikake"
 }

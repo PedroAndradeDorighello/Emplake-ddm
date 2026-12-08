@@ -118,7 +118,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get selectSlot =>
-      'Tippe auf eine Lücke, um sie auszuwählen, dann auf ein Zeichen. Du kannst Zeichen auch in die Lücken ziehen. Zieh ein Zeichen vom Feld, um es zu entfernen.';
+      'Tippe auf eine Lücke, um sie auszuwählen, dann auf ein Zeichen. Du kannst Zeichen auch in die Lücken ziehen. Um ein Zeichen zu entfernen, tippe doppelt darauf oder zieh es vom Feld.';
 
   @override
   String get latexPreview => 'LaTeX-Vorschau';
@@ -231,7 +231,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'Du bekommst vier Ziffern in dieser Reihenfolge. Setze Zeichen in die Lücken vor der ersten Ziffer, dazwischen und nach der letzten, bis beide Seiten von = gleich sind.\n\n• Tippe auf eine Lücke, um sie auszuwählen (sie leuchtet auf), dann auf ein Zeichen, um es dort einzusetzen. Oder zieh ein Zeichen direkt in eine Lücke.\n• Der Ausdruck beginnt leer. = steht nicht automatisch in der Mitte: Setze es dort, wo die Gleichung Sinn ergibt.\n• Eine leere Lücke verbindet Ziffern. 3 und 4 nebeneinander ergeben 34.\n• Um ein Zeichen zu entfernen, zieh es aus dem Ausdruck. Rückgängig macht deine letzte Änderung rückgängig.\n• Leicht bietet zusätzlich Quadratwurzel, Kubikwurzel, Fakultät, Potenz, Betrag, Abrunden und Aufrunden. Nur auf dieser Stufe ist eine nicht ganzzahlige Division erlaubt.\n• Mittel lässt Abrunden und Aufrunden weg. Fortgeschritten behält Quadratwurzel, Fakultät und Betrag. Schwer behält +, −, ×, ÷, Klammern und Betrag.\n• Überspringen tauscht die Zahl aus. Gelöste Zahlen kommen nicht wieder.\n• Du kannst ohne Konto spielen. Melde dich im Tab Konto an, um deinen Fortschritt in der Cloud zu speichern.\n• Kommst du nicht weiter? Die Glühbirne gibt bis zu 3 Tipps; jeder kostet 1 Punkt bei dieser Zahl.\n• Am Computer kannst du die Zeichen tippen, mit ← → eine Lücke wählen, mit Backspace löschen, mit Ctrl+Z rückgängig machen und mit Enter prüfen.\n• Es gibt zwei Stufen: Werkzeuge (welche Zeichen du nutzen kannst) und Zahl (wie schwer die Zahl ist, laut der Komplexitätsliste des Professors). Jede Zahl zeigt ein Abzeichen mit ihrer Schwierigkeit, und schwerere Zahlen bringen Bonuspunkte.';
+      'Du bekommst vier Ziffern in dieser Reihenfolge. Setze Zeichen in die Lücken vor der ersten Ziffer, dazwischen und nach der letzten, bis beide Seiten von = gleich sind.\n\n• Tippe auf eine Lücke, um sie auszuwählen (sie leuchtet auf), dann auf ein Zeichen, um es dort einzusetzen. Oder zieh ein Zeichen direkt in eine Lücke.\n• Der Ausdruck beginnt leer. = steht nicht automatisch in der Mitte: Setze es dort, wo die Gleichung Sinn ergibt.\n• Eine leere Lücke verbindet Ziffern. 3 und 4 nebeneinander ergeben 34.\n• Um ein Zeichen zu entfernen, zieh es aus dem Ausdruck. Rückgängig macht deine letzte Änderung rückgängig.\n• Leicht bietet zusätzlich Quadratwurzel, Kubikwurzel, Fakultät, Potenz, Betrag, Abrunden und Aufrunden. Nur auf dieser Stufe ist eine nicht ganzzahlige Division erlaubt.\n• Mittel lässt Abrunden und Aufrunden weg. Fortgeschritten behält Quadratwurzel, Fakultät und Betrag. Schwer behält +, −, ×, ÷, Klammern und Betrag.\n• Überspringen tauscht die Zahl aus. Gelöste Zahlen kommen nicht wieder.\n• Du kannst ohne Konto spielen. Melde dich im Tab Konto an, um deinen Fortschritt in der Cloud zu speichern.\n• Kommst du nicht weiter? Die Glühbirne gibt bis zu 3 Tipps; jeder kostet 1 Punkt bei dieser Zahl.\n• Am Computer kannst du die Zeichen tippen, mit ← → eine Lücke wählen, mit Backspace löschen, mit Ctrl+Z rückgängig machen und mit Enter prüfen.\n• Es gibt zwei Stufen: Werkzeuge (welche Zeichen du nutzen kannst) und Zahl (wie schwer die Zahl ist, laut der Komplexitätsliste des Professors). Jede Zahl zeigt ein Abzeichen mit ihrer Schwierigkeit, und schwerere Zahlen bringen Bonuspunkte.\n• Tippe doppelt auf ein Zeichen in der Gleichung, um es zu entfernen.\n• Modus Beste Lösung: Jedes Zeichen hat Kosten (+ − 1; × ÷ 2; ** ! √ ∛ und Klammern 3). Je niedriger die Summe, desto näher bist du an der einfachsten Lösung und desto mehr Punkte bekommst du.';
 
   @override
   String get operatorsForLevel => 'Operatoren dieser Stufe';
@@ -668,4 +668,35 @@ class AppLocalizationsDe extends AppLocalizations {
   String numberBonus(int points) {
     return 'Bonus: +$points Punkte';
   }
+
+  @override
+  String get modeBest => 'Beste Lösung';
+
+  @override
+  String get modeBestDesc =>
+      'Löse mit den günstigsten Zeichen. Je näher du der einfachsten Lösung kommst, desto mehr Punkte (bis zu 10).';
+
+  @override
+  String bestTarget(int target) {
+    return 'Ziel: Komplexität $target';
+  }
+
+  @override
+  String bestCurrent(int value) {
+    return 'Deine: $value';
+  }
+
+  @override
+  String get costLabel => 'Kosten je Zeichen';
+
+  @override
+  String get bestOptimal => 'Optimale Lösung!';
+
+  @override
+  String bestResult(int value, int target) {
+    return 'Deine Komplexität ist $value; bestmöglich ist $target.';
+  }
+
+  @override
+  String get tryImprove => 'Verbessern versuchen';
 }

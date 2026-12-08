@@ -118,7 +118,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get selectSlot =>
-      'Toca un hueco para seleccionarlo y luego toca un signo. También puedes arrastrar los signos a los huecos. Arrastra un signo fuera del tablero para quitarlo.';
+      'Toca un hueco para seleccionarlo y luego toca un signo. También puedes arrastrar los signos a los huecos. Para quitar un signo, tócalo dos veces o arrástralo fuera del tablero.';
 
   @override
   String get latexPreview => 'Vista previa LaTeX';
@@ -230,7 +230,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'Recibes cuatro dígitos en este orden. Coloca signos en los huecos antes del primer dígito, entre ellos y después del último, hasta que los dos lados del = sean iguales.\n\n• Toca un hueco para seleccionarlo (se ilumina) y luego toca un signo para ponerlo ahí. O arrastra un signo directamente a un hueco.\n• La expresión empieza vacía. El = no va en el medio: ponlo donde la igualdad tenga sentido.\n• Un hueco vacío une los dígitos. 3 y 4 juntos forman 34.\n• Para quitar un signo, arrástralo fuera de la expresión. Deshacer revierte tu último cambio.\n• Fácil añade raíz cuadrada, raíz cúbica, factorial, potencia, valor absoluto, suelo y techo. Solo este nivel permite una división no entera.\n• Intermedio quita suelo y techo. Avanzado mantiene raíz cuadrada, factorial y valor absoluto. Difícil mantiene +, −, ×, ÷, paréntesis y valor absoluto.\n• Saltar cambia el número. Los que ya resolviste no vuelven a aparecer.\n• Puedes jugar sin cuenta. Inicia sesión en la pestaña Cuenta para guardar tu progreso en la nube.\n• ¿Atascado? La bombilla da hasta 3 pistas; cada una cuesta 1 punto en ese número.\n• En un ordenador puedes escribir los signos, usar ← → para elegir un hueco, Backspace para borrar, Ctrl+Z para deshacer y Enter para comprobar.\n• Hay dos niveles: Herramientas (qué signos puedes usar) y Número (qué tan difícil es el número, según la lista de complejidad del profesor). Cada número muestra una insignia con su dificultad, y los más difíciles dan puntos extra.';
+      'Recibes cuatro dígitos en este orden. Coloca signos en los huecos antes del primer dígito, entre ellos y después del último, hasta que los dos lados del = sean iguales.\n\n• Toca un hueco para seleccionarlo (se ilumina) y luego toca un signo para ponerlo ahí. O arrastra un signo directamente a un hueco.\n• La expresión empieza vacía. El = no va en el medio: ponlo donde la igualdad tenga sentido.\n• Un hueco vacío une los dígitos. 3 y 4 juntos forman 34.\n• Para quitar un signo, arrástralo fuera de la expresión. Deshacer revierte tu último cambio.\n• Fácil añade raíz cuadrada, raíz cúbica, factorial, potencia, valor absoluto, suelo y techo. Solo este nivel permite una división no entera.\n• Intermedio quita suelo y techo. Avanzado mantiene raíz cuadrada, factorial y valor absoluto. Difícil mantiene +, −, ×, ÷, paréntesis y valor absoluto.\n• Saltar cambia el número. Los que ya resolviste no vuelven a aparecer.\n• Puedes jugar sin cuenta. Inicia sesión en la pestaña Cuenta para guardar tu progreso en la nube.\n• ¿Atascado? La bombilla da hasta 3 pistas; cada una cuesta 1 punto en ese número.\n• En un ordenador puedes escribir los signos, usar ← → para elegir un hueco, Backspace para borrar, Ctrl+Z para deshacer y Enter para comprobar.\n• Hay dos niveles: Herramientas (qué signos puedes usar) y Número (qué tan difícil es el número, según la lista de complejidad del profesor). Cada número muestra una insignia con su dificultad, y los más difíciles dan puntos extra.\n• Toca dos veces un signo de la ecuación para quitarlo.\n• Modo Mejor solución: cada signo tiene un coste (+ − 1; × ÷ 2; ** ! √ ∛ y paréntesis 3). Cuanto menor sea el total, más cerca estás de la solución más simple y más puntos obtienes.';
 
   @override
   String get operatorsForLevel => 'Operadores de este nivel';
@@ -668,4 +668,35 @@ class AppLocalizationsEs extends AppLocalizations {
   String numberBonus(int points) {
     return 'Bonificación: +$points puntos';
   }
+
+  @override
+  String get modeBest => 'Mejor solución';
+
+  @override
+  String get modeBestDesc =>
+      'Resuelve con los signos más baratos. Cuanto más te acerques a la solución más simple, más puntos (hasta 10).';
+
+  @override
+  String bestTarget(int target) {
+    return 'Meta: complejidad $target';
+  }
+
+  @override
+  String bestCurrent(int value) {
+    return 'La tuya: $value';
+  }
+
+  @override
+  String get costLabel => 'Coste de cada signo';
+
+  @override
+  String get bestOptimal => '¡Solución óptima!';
+
+  @override
+  String bestResult(int value, int target) {
+    return 'Tu complejidad es $value; la mejor posible es $target.';
+  }
+
+  @override
+  String get tryImprove => 'Intenta mejorar';
 }

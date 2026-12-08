@@ -117,7 +117,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get selectSlot =>
-      'Tap a gap to select it, then tap a sign. You can also drag signs into the gaps. Drag a sign off the board to remove it.';
+      'Tap a gap to select it, then tap a sign. You can also drag signs into the gaps. To remove a sign, double-tap it or drag it off the board.';
 
   @override
   String get latexPreview => 'LaTeX preview';
@@ -229,7 +229,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'You get four digits in this order. Put signs in the gaps before the first digit, between them, and after the last one, until both sides of = are equal.\n\n• Tap a gap to select it (it lights up), then tap a sign to put it there. Or drag a sign straight into a gap.\n• The expression starts empty. = is not placed in the middle: put it where the equality makes sense.\n• An empty gap joins digits. 3 and 4 side by side make 34.\n• To remove a sign, drag it off the expression. Undo takes back your last change.\n• Easy adds square root, cube root, factorial, power, absolute value, floor, and ceiling. Only this level allows a non-integer division.\n• Intermediate drops floor and ceiling. Advanced keeps square root, factorial, and absolute value. Hard keeps +, −, ×, ÷, parentheses, and absolute value.\n• Skip replaces the number. Solved ones do not appear again.\n• You can play without an account. Sign in on the Account tab to save your progress in the cloud.\n• Stuck? The lightbulb gives up to 3 hints; each one costs 1 point on that number.\n• On a computer you can type the signs, use ← → to choose a gap, Backspace to erase, Ctrl+Z to undo and Enter to verify.\n• There are two levels: Tools (which signs you can use) and Number (how hard the number is, from the professor’s complexity list). Every number shows a badge with its difficulty, and harder numbers give bonus points.';
+      'You get four digits in this order. Put signs in the gaps before the first digit, between them, and after the last one, until both sides of = are equal.\n\n• Tap a gap to select it (it lights up), then tap a sign to put it there. Or drag a sign straight into a gap.\n• The expression starts empty. = is not placed in the middle: put it where the equality makes sense.\n• An empty gap joins digits. 3 and 4 side by side make 34.\n• To remove a sign, drag it off the expression. Undo takes back your last change.\n• Easy adds square root, cube root, factorial, power, absolute value, floor, and ceiling. Only this level allows a non-integer division.\n• Intermediate drops floor and ceiling. Advanced keeps square root, factorial, and absolute value. Hard keeps +, −, ×, ÷, parentheses, and absolute value.\n• Skip replaces the number. Solved ones do not appear again.\n• You can play without an account. Sign in on the Account tab to save your progress in the cloud.\n• Stuck? The lightbulb gives up to 3 hints; each one costs 1 point on that number.\n• On a computer you can type the signs, use ← → to choose a gap, Backspace to erase, Ctrl+Z to undo and Enter to verify.\n• There are two levels: Tools (which signs you can use) and Number (how hard the number is, from the professor’s complexity list). Every number shows a badge with its difficulty, and harder numbers give bonus points.\n• Double-tap a sign in the equation to remove it.\n• Best solution mode: every sign has a cost (+ − 1; × ÷ 2; ** ! √ ∛ and parentheses 3). The lower the total, the closer you are to the simplest solution and the more points you get.';
 
   @override
   String get operatorsForLevel => 'Operators for this level';
@@ -666,4 +666,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String numberBonus(int points) {
     return 'Bonus: +$points points';
   }
+
+  @override
+  String get modeBest => 'Best solution';
+
+  @override
+  String get modeBestDesc =>
+      'Solve with the cheapest signs. The closer you get to the simplest solution, the more points (up to 10).';
+
+  @override
+  String bestTarget(int target) {
+    return 'Goal: complexity $target';
+  }
+
+  @override
+  String bestCurrent(int value) {
+    return 'Yours: $value';
+  }
+
+  @override
+  String get costLabel => 'Cost of each sign';
+
+  @override
+  String get bestOptimal => 'Optimal solution!';
+
+  @override
+  String bestResult(int value, int target) {
+    return 'Your complexity is $value; the best possible is $target.';
+  }
+
+  @override
+  String get tryImprove => 'Try to improve';
 }

@@ -117,7 +117,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get selectSlot =>
-      'Toque num espaço para selecioná-lo e depois toque num sinal. Você também pode arrastar os sinais até os espaços. Arraste um sinal para fora para removê-lo.';
+      'Toque num espaço para selecioná-lo e depois toque num sinal. Você também pode arrastar os sinais até os espaços. Para remover um sinal, toque duas vezes nele ou arraste-o para fora.';
 
   @override
   String get latexPreview => 'Prévia LaTeX';
@@ -230,7 +230,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'Você recebe quatro dígitos nesta ordem. Coloque sinais nos espaços antes do primeiro, entre eles e depois do último, até os dois lados do = ficarem iguais.\n\n• Toque num espaço para selecioná-lo (ele fica destacado) e depois toque num sinal para colocá-lo ali. Ou arraste o sinal direto para o espaço.\n• A expressão começa sem sinais. O = não vem no meio: coloque-o onde a igualdade fizer sentido.\n• Um espaço vazio junta os dígitos. 3 e 4 lado a lado formam 34.\n• Para remover um sinal, arraste-o para fora da expressão. Desfazer volta a última alteração.\n• Fácil traz raiz quadrada, raiz cúbica, fatorial, potência, módulo, chão e teto. Só nesse nível a divisão pode não ser inteira.\n• Intermediário tira chão e teto. Avançado fica com raiz quadrada, fatorial e módulo. Difícil fica com +, −, ×, ÷, parênteses e módulo.\n• Pular troca o número. Os que você já resolveu não aparecem de novo.\n• Dá para jogar sem conta. Entre pela aba Conta para salvar o progresso na nuvem.\n• Travou? A lâmpada dá até 3 dicas; cada uma custa 1 ponto naquele número.\n• No computador você pode digitar os sinais, usar ← → para escolher o espaço, Backspace para apagar, Ctrl+Z para desfazer e Enter para verificar.\n• Há dois níveis: Ferramentas (quais sinais você pode usar) e Número (o quanto o número é difícil, pela lista de complexidade do professor). Todo número mostra um selo com a dificuldade, e os mais difíceis dão pontos extras.';
+      'Você recebe quatro dígitos nesta ordem. Coloque sinais nos espaços antes do primeiro, entre eles e depois do último, até os dois lados do = ficarem iguais.\n\n• Toque num espaço para selecioná-lo (ele fica destacado) e depois toque num sinal para colocá-lo ali. Ou arraste o sinal direto para o espaço.\n• A expressão começa sem sinais. O = não vem no meio: coloque-o onde a igualdade fizer sentido.\n• Um espaço vazio junta os dígitos. 3 e 4 lado a lado formam 34.\n• Para remover um sinal, arraste-o para fora da expressão. Desfazer volta a última alteração.\n• Fácil traz raiz quadrada, raiz cúbica, fatorial, potência, módulo, chão e teto. Só nesse nível a divisão pode não ser inteira.\n• Intermediário tira chão e teto. Avançado fica com raiz quadrada, fatorial e módulo. Difícil fica com +, −, ×, ÷, parênteses e módulo.\n• Pular troca o número. Os que você já resolveu não aparecem de novo.\n• Dá para jogar sem conta. Entre pela aba Conta para salvar o progresso na nuvem.\n• Travou? A lâmpada dá até 3 dicas; cada uma custa 1 ponto naquele número.\n• No computador você pode digitar os sinais, usar ← → para escolher o espaço, Backspace para apagar, Ctrl+Z para desfazer e Enter para verificar.\n• Há dois níveis: Ferramentas (quais sinais você pode usar) e Número (o quanto o número é difícil, pela lista de complexidade do professor). Todo número mostra um selo com a dificuldade, e os mais difíceis dão pontos extras.\n• Toque duas vezes num sinal da equação para removê-lo.\n• Modo Melhor solução: cada sinal tem um custo (+ − 1; × ÷ 2; ** ! √ ∛ e parênteses 3). Quanto menor o total, mais perto da solução mais simples e mais pontos você ganha.';
 
   @override
   String get operatorsForLevel => 'Operadores deste nível';
@@ -666,4 +666,35 @@ class AppLocalizationsPt extends AppLocalizations {
   String numberBonus(int points) {
     return 'Bônus: +$points pontos';
   }
+
+  @override
+  String get modeBest => 'Melhor solução';
+
+  @override
+  String get modeBestDesc =>
+      'Resolva gastando os sinais mais baratos. Quanto mais perto da solução mais simples, mais pontos (até 10).';
+
+  @override
+  String bestTarget(int target) {
+    return 'Meta: complexidade $target';
+  }
+
+  @override
+  String bestCurrent(int value) {
+    return 'A sua: $value';
+  }
+
+  @override
+  String get costLabel => 'Custo de cada sinal';
+
+  @override
+  String get bestOptimal => 'Solução ótima!';
+
+  @override
+  String bestResult(int value, int target) {
+    return 'Sua complexidade é $value; a melhor possível é $target.';
+  }
+
+  @override
+  String get tryImprove => 'Tentar melhorar';
 }

@@ -115,7 +115,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get missingEquals => '请恰好放置一个等号（=）。';
 
   @override
-  String get selectSlot => '点击一个空位将其选中，再点击一个符号。也可以把符号拖到空位中。把符号拖出面板即可移除。';
+  String get selectSlot => '点击一个空位将其选中，再点击一个符号。也可以把符号拖到空位中。要移除符号，双击它或把它拖出面板。';
 
   @override
   String get latexPreview => 'LaTeX 预览';
@@ -227,7 +227,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get helpBody =>
-      '你会按顺序得到四个数字。在第一个数字之前、数字之间以及最后一个数字之后的空位放入符号，直到 = 两边相等。\n\n• 点击空位将其选中（会高亮显示），再点击符号放入。也可以直接把符号拖进空位。\n• 表达式一开始是空的。= 不会固定在中间：请把它放在能让等式成立的位置。\n• 空位会把数字连在一起。3 和 4 相邻就是 34。\n• 要移除符号，把它拖出表达式。撤销会取消你上一步的操作。\n• 简单难度加入平方根、立方根、阶乘、乘方、绝对值、向下取整和向上取整。只有这个难度允许非整数除法。\n• 中等难度去掉向下取整和向上取整。进阶保留平方根、阶乘和绝对值。困难保留 +、−、×、÷、括号和绝对值。\n• 跳过会换一个数字。已解出的数字不会再出现。\n• 无需账号即可游玩。在“账号”标签页登录，即可把进度保存到云端。\n• 卡住了？灯泡最多可提供 3 条提示；每条提示会让这个数字扣 1 分。\n• 在电脑上可以直接输入符号，用 ← → 选择空位，Backspace 删除，Ctrl+Z 撤销，Enter 检查。\n• 有两种等级：工具（可以使用哪些符号）和数字（数字有多难，依据教授的复杂度列表）。每个数字都会显示难度徽章，越难的数字奖励分越多。';
+      '你会按顺序得到四个数字。在第一个数字之前、数字之间以及最后一个数字之后的空位放入符号，直到 = 两边相等。\n\n• 点击空位将其选中（会高亮显示），再点击符号放入。也可以直接把符号拖进空位。\n• 表达式一开始是空的。= 不会固定在中间：请把它放在能让等式成立的位置。\n• 空位会把数字连在一起。3 和 4 相邻就是 34。\n• 要移除符号，把它拖出表达式。撤销会取消你上一步的操作。\n• 简单难度加入平方根、立方根、阶乘、乘方、绝对值、向下取整和向上取整。只有这个难度允许非整数除法。\n• 中等难度去掉向下取整和向上取整。进阶保留平方根、阶乘和绝对值。困难保留 +、−、×、÷、括号和绝对值。\n• 跳过会换一个数字。已解出的数字不会再出现。\n• 无需账号即可游玩。在“账号”标签页登录，即可把进度保存到云端。\n• 卡住了？灯泡最多可提供 3 条提示；每条提示会让这个数字扣 1 分。\n• 在电脑上可以直接输入符号，用 ← → 选择空位，Backspace 删除，Ctrl+Z 撤销，Enter 检查。\n• 有两种等级：工具（可以使用哪些符号）和数字（数字有多难，依据教授的复杂度列表）。每个数字都会显示难度徽章，越难的数字奖励分越多。\n• 双击算式中的符号即可移除。\n• 最佳解模式：每个符号都有代价（+ − 1；× ÷ 2；** ! √ ∛ 和括号 3）。总和越低，就越接近最简解，得分也越多。';
 
   @override
   String get operatorsForLevel => '本难度可用运算符';
@@ -640,4 +640,34 @@ class AppLocalizationsZh extends AppLocalizations {
   String numberBonus(int points) {
     return '奖励：+$points 分';
   }
+
+  @override
+  String get modeBest => '最佳解';
+
+  @override
+  String get modeBestDesc => '用代价最低的符号解题。越接近最简解，得分越多（最多 10 分）。';
+
+  @override
+  String bestTarget(int target) {
+    return '目标：复杂度 $target';
+  }
+
+  @override
+  String bestCurrent(int value) {
+    return '你的：$value';
+  }
+
+  @override
+  String get costLabel => '每个符号的代价';
+
+  @override
+  String get bestOptimal => '最优解！';
+
+  @override
+  String bestResult(int value, int target) {
+    return '你的复杂度为 $value；最佳可能为 $target。';
+  }
+
+  @override
+  String get tryImprove => '尝试改进';
 }

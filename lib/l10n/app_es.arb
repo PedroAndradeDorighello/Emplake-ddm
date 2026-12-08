@@ -35,7 +35,7 @@
   "nonIntegerDivision": "La división no entera solo se permite en Fácil.",
   "invalidExpression": "Expresión no válida.",
   "missingEquals": "Coloca exactamente un signo igual (=).",
-  "selectSlot": "Toca un hueco para seleccionarlo y luego toca un signo. También puedes arrastrar los signos a los huecos. Arrastra un signo fuera del tablero para quitarlo.",
+  "selectSlot": "Toca un hueco para seleccionarlo y luego toca un signo. También puedes arrastrar los signos a los huecos. Para quitar un signo, tócalo dos veces o arrástralo fuera del tablero.",
   "latexPreview": "Vista previa LaTeX",
   "copyLatex": "Copiar LaTeX",
   "latexCopied": "LaTeX copiado",
@@ -72,7 +72,7 @@
   "soundOff": "Desactivado",
   "soundVolume": "Volumen",
   "helpTitle": "Cómo jugar",
-  "helpBody": "Recibes cuatro dígitos en este orden. Coloca signos en los huecos antes del primer dígito, entre ellos y después del último, hasta que los dos lados del = sean iguales.\n\n• Toca un hueco para seleccionarlo (se ilumina) y luego toca un signo para ponerlo ahí. O arrastra un signo directamente a un hueco.\n• La expresión empieza vacía. El = no va en el medio: ponlo donde la igualdad tenga sentido.\n• Un hueco vacío une los dígitos. 3 y 4 juntos forman 34.\n• Para quitar un signo, arrástralo fuera de la expresión. Deshacer revierte tu último cambio.\n• Fácil añade raíz cuadrada, raíz cúbica, factorial, potencia, valor absoluto, suelo y techo. Solo este nivel permite una división no entera.\n• Intermedio quita suelo y techo. Avanzado mantiene raíz cuadrada, factorial y valor absoluto. Difícil mantiene +, −, ×, ÷, paréntesis y valor absoluto.\n• Saltar cambia el número. Los que ya resolviste no vuelven a aparecer.\n• Puedes jugar sin cuenta. Inicia sesión en la pestaña Cuenta para guardar tu progreso en la nube.\n• ¿Atascado? La bombilla da hasta 3 pistas; cada una cuesta 1 punto en ese número.\n• En un ordenador puedes escribir los signos, usar ← → para elegir un hueco, Backspace para borrar, Ctrl+Z para deshacer y Enter para comprobar.\n• Hay dos niveles: Herramientas (qué signos puedes usar) y Número (qué tan difícil es el número, según la lista de complejidad del profesor). Cada número muestra una insignia con su dificultad, y los más difíciles dan puntos extra.",
+  "helpBody": "Recibes cuatro dígitos en este orden. Coloca signos en los huecos antes del primer dígito, entre ellos y después del último, hasta que los dos lados del = sean iguales.\n\n• Toca un hueco para seleccionarlo (se ilumina) y luego toca un signo para ponerlo ahí. O arrastra un signo directamente a un hueco.\n• La expresión empieza vacía. El = no va en el medio: ponlo donde la igualdad tenga sentido.\n• Un hueco vacío une los dígitos. 3 y 4 juntos forman 34.\n• Para quitar un signo, arrástralo fuera de la expresión. Deshacer revierte tu último cambio.\n• Fácil añade raíz cuadrada, raíz cúbica, factorial, potencia, valor absoluto, suelo y techo. Solo este nivel permite una división no entera.\n• Intermedio quita suelo y techo. Avanzado mantiene raíz cuadrada, factorial y valor absoluto. Difícil mantiene +, −, ×, ÷, paréntesis y valor absoluto.\n• Saltar cambia el número. Los que ya resolviste no vuelven a aparecer.\n• Puedes jugar sin cuenta. Inicia sesión en la pestaña Cuenta para guardar tu progreso en la nube.\n• ¿Atascado? La bombilla da hasta 3 pistas; cada una cuesta 1 punto en ese número.\n• En un ordenador puedes escribir los signos, usar ← → para elegir un hueco, Backspace para borrar, Ctrl+Z para deshacer y Enter para comprobar.\n• Hay dos niveles: Herramientas (qué signos puedes usar) y Número (qué tan difícil es el número, según la lista de complejidad del profesor). Cada número muestra una insignia con su dificultad, y los más difíciles dan puntos extra.\n• Toca dos veces un signo de la ecuación para quitarlo.\n• Modo Mejor solución: cada signo tiene un coste (+ − 1; × ÷ 2; ** ! √ ∛ y paréntesis 3). Cuanto menor sea el total, más cerca estás de la solución más simple y más puntos obtienes.",
   "operatorsForLevel": "Operadores de este nivel",
   "puzzleNumber": "Número",
   "guestBanner": "Juegas como invitado — el progreso se guarda en este dispositivo y pasa a tu cuenta al iniciar sesión.",
@@ -198,5 +198,13 @@
   "anyDesc": "Cualquier número; la insignia indica su dificultad.",
   "numbersCount": "{count} números",
   "noneForTools": "Ninguno con estas herramientas",
-  "numberBonus": "Bonificación: +{points} puntos"
+  "numberBonus": "Bonificación: +{points} puntos",
+  "modeBest": "Mejor solución",
+  "modeBestDesc": "Resuelve con los signos más baratos. Cuanto más te acerques a la solución más simple, más puntos (hasta 10).",
+  "bestTarget": "Meta: complejidad {target}",
+  "bestCurrent": "La tuya: {value}",
+  "costLabel": "Coste de cada signo",
+  "bestOptimal": "¡Solución óptima!",
+  "bestResult": "Tu complejidad es {value}; la mejor posible es {target}.",
+  "tryImprove": "Intenta mejorar"
 }

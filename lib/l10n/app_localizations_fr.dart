@@ -118,7 +118,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get selectSlot =>
-      'Touchez un espace pour le sélectionner, puis touchez un signe. Vous pouvez aussi faire glisser les signes dans les espaces. Faites glisser un signe hors du plateau pour le retirer.';
+      'Touchez un espace pour le sélectionner, puis touchez un signe. Vous pouvez aussi faire glisser les signes dans les espaces. Pour retirer un signe, touchez-le deux fois ou faites-le glisser hors du plateau.';
 
   @override
   String get latexPreview => 'Aperçu LaTeX';
@@ -231,7 +231,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'Vous recevez quatre chiffres dans cet ordre. Placez des signes dans les espaces avant le premier chiffre, entre eux et après le dernier, jusqu\'à ce que les deux côtés du = soient égaux.\n\n• Touchez un espace pour le sélectionner (il s\'illumine), puis touchez un signe pour l\'y placer. Ou faites glisser un signe directement dans un espace.\n• L\'expression commence vide. Le = n\'est pas placé au milieu : mettez-le là où l\'égalité a du sens.\n• Un espace vide accole les chiffres. 3 et 4 côte à côte donnent 34.\n• Pour retirer un signe, faites-le glisser hors de l\'expression. Annuler défait votre dernière modification.\n• Facile ajoute racine carrée, racine cubique, factorielle, puissance, valeur absolue, partie entière inférieure et supérieure. Seul ce niveau autorise une division non entière.\n• Intermédiaire retire les parties entières. Avancé garde racine carrée, factorielle et valeur absolue. Difficile garde +, −, ×, ÷, parenthèses et valeur absolue.\n• Passer change le nombre. Ceux déjà résolus ne reviennent pas.\n• Vous pouvez jouer sans compte. Connectez-vous dans l\'onglet Compte pour sauvegarder votre progression dans le cloud.\n• Bloqué ? L’ampoule donne jusqu’à 3 indices ; chacun coûte 1 point sur ce nombre.\n• Sur ordinateur, vous pouvez taper les signes, utiliser ← → pour choisir un espace, Backspace pour effacer, Ctrl+Z pour annuler et Enter pour vérifier.\n• Il y a deux niveaux : Outils (les signes que vous pouvez utiliser) et Nombre (la difficulté du nombre, d’après la liste de complexité du professeur). Chaque nombre affiche un badge avec sa difficulté, et les nombres plus difficiles rapportent des points bonus.';
+      'Vous recevez quatre chiffres dans cet ordre. Placez des signes dans les espaces avant le premier chiffre, entre eux et après le dernier, jusqu\'à ce que les deux côtés du = soient égaux.\n\n• Touchez un espace pour le sélectionner (il s\'illumine), puis touchez un signe pour l\'y placer. Ou faites glisser un signe directement dans un espace.\n• L\'expression commence vide. Le = n\'est pas placé au milieu : mettez-le là où l\'égalité a du sens.\n• Un espace vide accole les chiffres. 3 et 4 côte à côte donnent 34.\n• Pour retirer un signe, faites-le glisser hors de l\'expression. Annuler défait votre dernière modification.\n• Facile ajoute racine carrée, racine cubique, factorielle, puissance, valeur absolue, partie entière inférieure et supérieure. Seul ce niveau autorise une division non entière.\n• Intermédiaire retire les parties entières. Avancé garde racine carrée, factorielle et valeur absolue. Difficile garde +, −, ×, ÷, parenthèses et valeur absolue.\n• Passer change le nombre. Ceux déjà résolus ne reviennent pas.\n• Vous pouvez jouer sans compte. Connectez-vous dans l\'onglet Compte pour sauvegarder votre progression dans le cloud.\n• Bloqué ? L’ampoule donne jusqu’à 3 indices ; chacun coûte 1 point sur ce nombre.\n• Sur ordinateur, vous pouvez taper les signes, utiliser ← → pour choisir un espace, Backspace pour effacer, Ctrl+Z pour annuler et Enter pour vérifier.\n• Il y a deux niveaux : Outils (les signes que vous pouvez utiliser) et Nombre (la difficulté du nombre, d’après la liste de complexité du professeur). Chaque nombre affiche un badge avec sa difficulté, et les nombres plus difficiles rapportent des points bonus.\n• Touchez deux fois un signe dans l’équation pour le retirer.\n• Mode Meilleure solution : chaque signe a un coût (+ − 1 ; × ÷ 2 ; ** ! √ ∛ et parenthèses 3). Plus le total est bas, plus vous êtes proche de la solution la plus simple et plus vous gagnez de points.';
 
   @override
   String get operatorsForLevel => 'Opérateurs de ce niveau';
@@ -669,4 +669,35 @@ class AppLocalizationsFr extends AppLocalizations {
   String numberBonus(int points) {
     return 'Bonus : +$points points';
   }
+
+  @override
+  String get modeBest => 'Meilleure solution';
+
+  @override
+  String get modeBestDesc =>
+      'Résolvez avec les signes les moins chers. Plus vous approchez de la solution la plus simple, plus vous gagnez de points (jusqu’à 10).';
+
+  @override
+  String bestTarget(int target) {
+    return 'Objectif : complexité $target';
+  }
+
+  @override
+  String bestCurrent(int value) {
+    return 'La vôtre : $value';
+  }
+
+  @override
+  String get costLabel => 'Coût de chaque signe';
+
+  @override
+  String get bestOptimal => 'Solution optimale !';
+
+  @override
+  String bestResult(int value, int target) {
+    return 'Votre complexité est de $value ; la meilleure possible est $target.';
+  }
+
+  @override
+  String get tryImprove => 'Essayer d’améliorer';
 }

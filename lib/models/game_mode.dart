@@ -9,7 +9,8 @@ enum GameMode {
   timeAttack,
   zen,
   chosen,
-  streak;
+  streak,
+  best;
 
   IconData get icon => switch (this) {
         GameMode.classic => Icons.grid_view_rounded,
@@ -18,17 +19,20 @@ enum GameMode {
         GameMode.zen => Icons.spa_rounded,
         GameMode.chosen => Icons.pin_rounded,
         GameMode.streak => Icons.local_fire_department_rounded,
+        GameMode.best => Icons.workspace_premium_rounded,
       };
 
   /// Modos que podem ser retomados ao reabrir o app.
-  bool get resumable => this == GameMode.classic || this == GameMode.zen || this == GameMode.streak;
+  bool get resumable =>
+      this == GameMode.classic || this == GameMode.zen || this == GameMode.streak || this == GameMode.best;
 
   /// Dicas permitidas e se custam ponto.
   bool get allowsHints => this != GameMode.timeAttack;
   bool get hintsAreFree => this == GameMode.zen;
 
-  /// O nível é escolhido pelo jogador (no diário é fixo).
-  bool get choosesDifficulty => this != GameMode.daily;
+  /// O nível de ferramentas é escolhido pelo jogador (fixo no diário e na
+  /// melhor solução, que usam as ferramentas da lista do professor).
+  bool get choosesDifficulty => this != GameMode.daily && this != GameMode.best;
 }
 
 /// Duração do modo contra o relógio.

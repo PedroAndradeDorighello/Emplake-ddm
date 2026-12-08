@@ -118,12 +118,14 @@ class _Parser {
 
   double _power() {
     var v = _unary();
-    if (_match(const [_Kind.pow])) {
-      final exp = _power();
-      v = _pow(v, exp);
-    }
+    // Fatorial liga mais forte que potência: 0!**2 = (0!)**2.
     while (_match(const [_Kind.fact])) {
       v = _factorial(v);
+    }
+    if (_match(const [_Kind.pow])) {
+      // Expoente à direita (associativo à direita); já inclui o próprio "!".
+      final exp = _power();
+      v = _pow(v, exp);
     }
     return v;
   }

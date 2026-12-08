@@ -117,7 +117,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get selectSlot =>
-      'Ketuk celah untuk memilihnya, lalu ketuk tanda. Kamu juga bisa menyeret tanda ke celah. Seret tanda keluar papan untuk menghapusnya.';
+      'Ketuk celah untuk memilihnya, lalu ketuk tanda. Kamu juga bisa menyeret tanda ke celah. Untuk menghapus tanda, ketuk dua kali atau seret keluar papan.';
 
   @override
   String get latexPreview => 'Pratinjau LaTeX';
@@ -230,7 +230,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'Kamu mendapat empat angka dengan urutan ini. Pasang tanda di celah sebelum angka pertama, di antara angka, dan setelah angka terakhir, sampai kedua sisi = sama.\n\n• Ketuk celah untuk memilihnya (celah akan menyala), lalu ketuk tanda untuk memasangnya di sana. Atau seret tanda langsung ke celah.\n• Ekspresi dimulai kosong. = tidak diletakkan di tengah: pasang di tempat yang membuat persamaannya masuk akal.\n• Celah kosong menggabungkan angka. 3 dan 4 berdampingan menjadi 34.\n• Untuk menghapus tanda, seret keluar dari ekspresi. Urungkan membatalkan perubahan terakhirmu.\n• Mudah menambahkan akar kuadrat, akar pangkat tiga, faktorial, pangkat, nilai mutlak, pembulatan ke bawah, dan pembulatan ke atas. Hanya level ini yang membolehkan pembagian tak bulat.\n• Menengah menghilangkan pembulatan ke bawah dan ke atas. Mahir menyisakan akar kuadrat, faktorial, dan nilai mutlak. Sulit menyisakan +, −, ×, ÷, tanda kurung, dan nilai mutlak.\n• Lewati mengganti angkanya. Angka yang sudah terpecahkan tidak muncul lagi.\n• Kamu bisa bermain tanpa akun. Masuk di tab Akun untuk menyimpan progres di cloud.\n• Buntu? Bola lampu memberi hingga 3 petunjuk; tiap petunjuk mengurangi 1 poin untuk angka itu.\n• Di komputer kamu bisa mengetik tanda, pakai ← → untuk memilih celah, Backspace untuk menghapus, Ctrl+Z untuk mengurungkan, dan Enter untuk memeriksa.\n• Ada dua level: Alat (tanda apa saja yang boleh kamu pakai) dan Angka (seberapa sulit angkanya, menurut daftar kompleksitas dari profesor). Setiap angka menampilkan lencana tingkat kesulitannya, dan angka yang lebih sulit memberi poin bonus.';
+      'Kamu mendapat empat angka dengan urutan ini. Pasang tanda di celah sebelum angka pertama, di antara angka, dan setelah angka terakhir, sampai kedua sisi = sama.\n\n• Ketuk celah untuk memilihnya (celah akan menyala), lalu ketuk tanda untuk memasangnya di sana. Atau seret tanda langsung ke celah.\n• Ekspresi dimulai kosong. = tidak diletakkan di tengah: pasang di tempat yang membuat persamaannya masuk akal.\n• Celah kosong menggabungkan angka. 3 dan 4 berdampingan menjadi 34.\n• Untuk menghapus tanda, seret keluar dari ekspresi. Urungkan membatalkan perubahan terakhirmu.\n• Mudah menambahkan akar kuadrat, akar pangkat tiga, faktorial, pangkat, nilai mutlak, pembulatan ke bawah, dan pembulatan ke atas. Hanya level ini yang membolehkan pembagian tak bulat.\n• Menengah menghilangkan pembulatan ke bawah dan ke atas. Mahir menyisakan akar kuadrat, faktorial, dan nilai mutlak. Sulit menyisakan +, −, ×, ÷, tanda kurung, dan nilai mutlak.\n• Lewati mengganti angkanya. Angka yang sudah terpecahkan tidak muncul lagi.\n• Kamu bisa bermain tanpa akun. Masuk di tab Akun untuk menyimpan progres di cloud.\n• Buntu? Bola lampu memberi hingga 3 petunjuk; tiap petunjuk mengurangi 1 poin untuk angka itu.\n• Di komputer kamu bisa mengetik tanda, pakai ← → untuk memilih celah, Backspace untuk menghapus, Ctrl+Z untuk mengurungkan, dan Enter untuk memeriksa.\n• Ada dua level: Alat (tanda apa saja yang boleh kamu pakai) dan Angka (seberapa sulit angkanya, menurut daftar kompleksitas dari profesor). Setiap angka menampilkan lencana tingkat kesulitannya, dan angka yang lebih sulit memberi poin bonus.\n• Ketuk dua kali tanda di persamaan untuk menghapusnya.\n• Mode Solusi terbaik: setiap tanda punya biaya (+ − 1; × ÷ 2; ** ! √ ∛ dan tanda kurung 3). Makin rendah totalnya, makin dekat kamu ke solusi paling sederhana dan makin banyak poin yang kamu dapat.';
 
   @override
   String get operatorsForLevel => 'Operator level ini';
@@ -666,4 +666,35 @@ class AppLocalizationsId extends AppLocalizations {
   String numberBonus(int points) {
     return 'Bonus: +$points poin';
   }
+
+  @override
+  String get modeBest => 'Solusi terbaik';
+
+  @override
+  String get modeBestDesc =>
+      'Selesaikan dengan tanda termurah. Makin dekat ke solusi paling sederhana, makin banyak poin (hingga 10).';
+
+  @override
+  String bestTarget(int target) {
+    return 'Target: kompleksitas $target';
+  }
+
+  @override
+  String bestCurrent(int value) {
+    return 'Punyamu: $value';
+  }
+
+  @override
+  String get costLabel => 'Biaya tiap tanda';
+
+  @override
+  String get bestOptimal => 'Solusi optimal!';
+
+  @override
+  String bestResult(int value, int target) {
+    return 'Kompleksitasmu $value; yang terbaik adalah $target.';
+  }
+
+  @override
+  String get tryImprove => 'Coba perbaiki';
 }

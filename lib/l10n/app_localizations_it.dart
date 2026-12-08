@@ -117,7 +117,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get selectSlot =>
-      'Tocca uno spazio per selezionarlo, poi tocca un segno. Puoi anche trascinare i segni negli spazi. Trascina un segno fuori dal tabellone per rimuoverlo.';
+      'Tocca uno spazio per selezionarlo, poi tocca un segno. Puoi anche trascinare i segni negli spazi. Per rimuovere un segno, toccalo due volte o trascinalo fuori dal tabellone.';
 
   @override
   String get latexPreview => 'Anteprima LaTeX';
@@ -230,7 +230,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'Ricevi quattro cifre in quest\'ordine. Metti dei segni negli spazi prima della prima cifra, tra le cifre e dopo l\'ultima, finché i due lati di = non sono uguali.\n\n• Tocca uno spazio per selezionarlo (si illumina), poi tocca un segno per inserirlo lì. Oppure trascina un segno direttamente in uno spazio.\n• L\'espressione parte vuota. L\'= non è al centro: mettilo dove l\'uguaglianza ha senso.\n• Uno spazio vuoto unisce le cifre. 3 e 4 affiancati formano 34.\n• Per rimuovere un segno, trascinalo fuori dall\'espressione. Annulla toglie l\'ultima modifica.\n• Facile aggiunge radice quadrata, radice cubica, fattoriale, potenza, valore assoluto, parte intera inferiore e superiore. Solo questo livello consente una divisione non intera.\n• Intermedio toglie le parti intere. Avanzato tiene radice quadrata, fattoriale e valore assoluto. Difficile tiene +, −, ×, ÷, parentesi e valore assoluto.\n• Salta cambia il numero. Quelli già risolti non ricompaiono.\n• Puoi giocare senza account. Accedi dalla scheda Account per salvare i progressi nel cloud.\n• Bloccato? La lampadina offre fino a 3 suggerimenti; ognuno costa 1 punto su quel numero.\n• Al computer puoi digitare i segni, usare ← → per scegliere uno spazio, Backspace per cancellare, Ctrl+Z per annullare e Enter per verificare.\n• Ci sono due livelli: Strumenti (quali segni puoi usare) e Numero (quanto è difficile il numero, secondo l’elenco di complessità del professore). Ogni numero mostra un badge con la sua difficoltà, e i numeri più difficili danno punti bonus.';
+      'Ricevi quattro cifre in quest\'ordine. Metti dei segni negli spazi prima della prima cifra, tra le cifre e dopo l\'ultima, finché i due lati di = non sono uguali.\n\n• Tocca uno spazio per selezionarlo (si illumina), poi tocca un segno per inserirlo lì. Oppure trascina un segno direttamente in uno spazio.\n• L\'espressione parte vuota. L\'= non è al centro: mettilo dove l\'uguaglianza ha senso.\n• Uno spazio vuoto unisce le cifre. 3 e 4 affiancati formano 34.\n• Per rimuovere un segno, trascinalo fuori dall\'espressione. Annulla toglie l\'ultima modifica.\n• Facile aggiunge radice quadrata, radice cubica, fattoriale, potenza, valore assoluto, parte intera inferiore e superiore. Solo questo livello consente una divisione non intera.\n• Intermedio toglie le parti intere. Avanzato tiene radice quadrata, fattoriale e valore assoluto. Difficile tiene +, −, ×, ÷, parentesi e valore assoluto.\n• Salta cambia il numero. Quelli già risolti non ricompaiono.\n• Puoi giocare senza account. Accedi dalla scheda Account per salvare i progressi nel cloud.\n• Bloccato? La lampadina offre fino a 3 suggerimenti; ognuno costa 1 punto su quel numero.\n• Al computer puoi digitare i segni, usare ← → per scegliere uno spazio, Backspace per cancellare, Ctrl+Z per annullare e Enter per verificare.\n• Ci sono due livelli: Strumenti (quali segni puoi usare) e Numero (quanto è difficile il numero, secondo l’elenco di complessità del professore). Ogni numero mostra un badge con la sua difficoltà, e i numeri più difficili danno punti bonus.\n• Tocca due volte un segno nell’equazione per rimuoverlo.\n• Modalità Soluzione migliore: ogni segno ha un costo (+ − 1; × ÷ 2; ** ! √ ∛ e parentesi 3). Più basso è il totale, più sei vicino alla soluzione più semplice e più punti ottieni.';
 
   @override
   String get operatorsForLevel => 'Operatori di questo livello';
@@ -671,4 +671,35 @@ class AppLocalizationsIt extends AppLocalizations {
   String numberBonus(int points) {
     return 'Bonus: +$points punti';
   }
+
+  @override
+  String get modeBest => 'Soluzione migliore';
+
+  @override
+  String get modeBestDesc =>
+      'Risolvi con i segni più economici. Più ti avvicini alla soluzione più semplice, più punti ottieni (fino a 10).';
+
+  @override
+  String bestTarget(int target) {
+    return 'Obiettivo: complessità $target';
+  }
+
+  @override
+  String bestCurrent(int value) {
+    return 'La tua: $value';
+  }
+
+  @override
+  String get costLabel => 'Costo di ogni segno';
+
+  @override
+  String get bestOptimal => 'Soluzione ottimale!';
+
+  @override
+  String bestResult(int value, int target) {
+    return 'La tua complessità è $value; la migliore possibile è $target.';
+  }
+
+  @override
+  String get tryImprove => 'Prova a migliorare';
 }

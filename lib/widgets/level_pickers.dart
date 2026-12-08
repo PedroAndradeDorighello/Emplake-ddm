@@ -6,6 +6,7 @@ import '../models/difficulty.dart';
 import '../models/game_mode.dart';
 import '../models/number_level.dart';
 import '../providers/game_provider.dart';
+import '../services/complexity.dart';
 import '../theme/brand.dart';
 
 String toolsName(AppLocalizations l10n, Difficulty d) => switch (d) {
@@ -158,7 +159,7 @@ Future<void> _showNumberSheet(BuildContext context, WidgetRef ref) {
     children: [
       for (final level in NumberLevel.values)
         Builder(builder: (context) {
-          final count = poolSize(tools, level);
+          final count = game.mode.mode == GameMode.best ? bestPoolSize(level) : poolSize(tools, level);
           final range = level.range;
           final desc = [
             if (level == NumberLevel.any) l10n.anyDesc,

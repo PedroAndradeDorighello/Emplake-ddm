@@ -8,6 +8,7 @@ import '../models/game_mode.dart';
 import '../models/number_level.dart';
 import '../models/puzzle_state.dart';
 import '../models/user_progress.dart';
+import '../services/complexity.dart';
 import '../services/daily_service.dart';
 import '../services/expression_evaluator.dart';
 import '../services/progress_repository.dart';
@@ -122,6 +123,8 @@ class GameViewState {
     this.lastPoints = 0,
     this.lastMultiplier = 1,
     this.alreadySolved = false,
+    this.bestAwarded = 0,
+    this.lastComplexity,
   });
 
   final PuzzleState puzzle;
@@ -154,6 +157,11 @@ class GameViewState {
   /// Número escolhido que já tinha sido resolvido: acerto sem pontos novos.
   final bool alreadySolved;
 
+  /// Melhor solução: pontos já ganhos neste número e complexidade da última
+  /// solução certa (para mostrar e para "tentar melhorar").
+  final int bestAwarded;
+  final int? lastComplexity;
+
   /// Depois do acerto a equação fica travada até avançar.
   bool get locked => feedback == VerifyFeedback.correct;
 
@@ -178,6 +186,8 @@ class GameViewState {
     int? lastPoints,
     int? lastMultiplier,
     bool? alreadySolved,
+    int? bestAwarded,
+    int? lastComplexity,
   }) {
     return GameViewState(
       puzzle: puzzle ?? this.puzzle,
@@ -197,6 +207,8 @@ class GameViewState {
       lastPoints: lastPoints ?? this.lastPoints,
       lastMultiplier: lastMultiplier ?? this.lastMultiplier,
       alreadySolved: alreadySolved ?? this.alreadySolved,
+      bestAwarded: bestAwarded ?? this.bestAwarded,
+      lastComplexity: lastComplexity ?? this.lastComplexity,
     );
   }
 }
@@ -290,17 +302,33 @@ class GameNotifier extends StateNotifier<GameViewState> {
     );
   }
 
-  int _randomNumber(Difficulty d, UserProgress p) => nextPuzzleNumber(
-        solved: p.solved,
-        skipped: p.skipped,
-        difficulty: d,
-        numberLevel: state.numberLevel,
-      );
+  int _randomNumber(Difficulty d, UserProgress p) {
+    if (state.mode.mode == GameMode.best) return _bestNumber(p);
+    return nextPuzzleNumber(
+      solved: p.solved,
+      skipped: p.skipped,
+      difficulty: d,
+      numberLevel: state.numberLevel,
+    );
+  }
+
+  /// Melhor solução: só números com complexidade ótima conhecida.
+  int _bestNumber(UserProgress p) {
+    var pool = bestPool(state.numberLevel);
+    if (pool.isEmpty) pool = bestPool(NumberLevel.any);
+    final blocked = {...p.solved, ...p.skipped};
+    final fresh = pool.difference(blocked).toList();
+    final list = fresh.isNotEmpty ? fresh : pool.toList();
+    return list[DateTime.now().microsecondsSinceEpoch % list.length];
+  }
 
   /// Dificuldade do número desejada (as ferramentas continuam as mesmas).
   void setNumberLevel(NumberLevel level) {
     if (level == state.numberLevel) return;
-    if (poolSize(state.puzzle.difficulty, level) == 0) return;
+    final available = state.mode.mode == GameMode.best
+        ? bestPoolSize(level)
+        : poolSize(state.puzzle.difficulty, level);
+    if (available == 0) return;
     _prefs.setString('number_level', level.name);
     state = state.copyWith(numberLevel: level);
     _sound.playClick();
@@ -349,6 +377,11 @@ class GameNotifier extends StateNotifier<GameViewState> {
         if (result == null) _startTicker();
       case GameMode.chosen:
         state = state.copyWith(mode: const ModeInfo(mode: GameMode.chosen, wantsPick: true));
+      case GameMode.best:
+        // "Dificílimo" não tem solução ótima conhecida.
+        if (bestPoolSize(state.numberLevel) == 0) state = state.copyWith(numberLevel: NumberLevel.any);
+        state = state.copyWith(mode: const ModeInfo(mode: GameMode.best));
+        _newPuzzle(_bestNumber(p), kBestDifficulty, p);
     }
   }
 
@@ -593,6 +626,14 @@ class GameNotifier extends StateNotifier<GameViewState> {
         mode = mode.copyWith(dailyResult: seconds);
         // ignore: unawaited_futures
         _ref.read(dailyServiceProvider).submit(mode.dailyDay!, seconds, state.hintLevel);
+      case GameMode.best:
+        // Quanto mais perto da complexidade mínima, mais pontos; ao melhorar
+        // o mesmo número, ganha só a diferença.
+        final yours = expressionComplexity(state.puzzle.displayExpression);
+        final optimal = optimalComplexity(solvedNum) ?? yours;
+        final total = bestPoints(optimal: optimal, yours: yours, hints: state.hintLevel);
+        points = (total - state.bestAwarded).clamp(0, 10);
+        state = state.copyWith(lastComplexity: yours, bestAwarded: total > state.bestAwarded ? total : state.bestAwarded);
       case GameMode.classic:
         break;
     }
@@ -625,6 +666,13 @@ class GameNotifier extends StateNotifier<GameViewState> {
         if (mounted && identical(state.puzzle, puzzleAtSolve) && !state.mode.timeUp) advance();
       });
     }
+  }
+
+  /// Melhor solução: volta a editar o mesmo número para baixar a complexidade.
+  void improve() {
+    if (!state.locked || state.mode.mode != GameMode.best) return;
+    state = state.copyWith(feedback: VerifyFeedback.none);
+    _sound.playClick();
   }
 
   void advance() {

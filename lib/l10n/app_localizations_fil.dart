@@ -118,7 +118,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get selectSlot =>
-      'I-tap ang isang puwang para piliin ito, saka i-tap ang isang sign. Puwede mo ring i-drag ang mga sign papunta sa mga puwang. I-drag palabas ng board ang sign para alisin ito.';
+      'I-tap ang isang puwang para piliin ito, saka i-tap ang isang sign. Puwede mo ring i-drag ang mga sign papunta sa mga puwang. Para alisin ang isang sign, i-double tap ito o i-drag palabas ng board.';
 
   @override
   String get latexPreview => 'Preview ng LaTeX';
@@ -232,7 +232,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'Makakakuha ka ng apat na digit sa ganitong pagkakasunod. Maglagay ng mga sign sa mga puwang bago ang unang digit, sa pagitan nila, at pagkatapos ng huli, hanggang magkapantay ang dalawang panig ng =.\n\n• I-tap ang isang puwang para piliin ito (iilaw ito), saka i-tap ang isang sign para ilagay doon. O i-drag nang diretso ang sign sa puwang.\n• Walang laman ang expression sa simula. Hindi nakalagay sa gitna ang =: ilagay ito kung saan magiging tama ang pagkakapantay.\n• Pinagdudugtong ng bakanteng puwang ang mga digit. Ang 3 at 4 na magkatabi ay nagiging 34.\n• Para mag-alis ng sign, i-drag ito palabas ng expression. Binabawi ng I-undo ang huli mong pagbabago.\n• Sa Madali, may square root, cube root, factorial, power, absolute value, floor, at ceiling. Sa level lang na ito puwede ang division na hindi buo ang sagot.\n• Wala nang floor at ceiling sa Katamtaman. Sa Abante, natitira ang square root, factorial, at absolute value. Sa Mahirap, natitira ang +, −, ×, ÷, panaklong, at absolute value.\n• Pinapalitan ng Laktawan ang numero. Hindi na lalabas ulit ang mga nalutas mo na.\n• Puwede kang maglaro nang walang account. Mag-sign in sa tab na Account para i-save ang progreso mo sa cloud.\n• Na-stuck? Ang bumbilya ay nagbibigay ng hanggang 3 hint; bawat isa ay bawas na 1 puntos sa numerong iyon.\n• Sa computer, puwede mong i-type ang mga sign, gamitin ang ← → para pumili ng puwang, Backspace para magbura, Ctrl+Z para mag-undo, at Enter para suriin.\n• May dalawang level: Mga tool (kung aling mga sign ang puwede mong gamitin) at Numero (gaano kahirap ang numero, ayon sa complexity list ng propesor). Bawat numero ay may badge ng hirap nito, at may bonus na puntos ang mas mahihirap na numero.';
+      'Makakakuha ka ng apat na digit sa ganitong pagkakasunod. Maglagay ng mga sign sa mga puwang bago ang unang digit, sa pagitan nila, at pagkatapos ng huli, hanggang magkapantay ang dalawang panig ng =.\n\n• I-tap ang isang puwang para piliin ito (iilaw ito), saka i-tap ang isang sign para ilagay doon. O i-drag nang diretso ang sign sa puwang.\n• Walang laman ang expression sa simula. Hindi nakalagay sa gitna ang =: ilagay ito kung saan magiging tama ang pagkakapantay.\n• Pinagdudugtong ng bakanteng puwang ang mga digit. Ang 3 at 4 na magkatabi ay nagiging 34.\n• Para mag-alis ng sign, i-drag ito palabas ng expression. Binabawi ng I-undo ang huli mong pagbabago.\n• Sa Madali, may square root, cube root, factorial, power, absolute value, floor, at ceiling. Sa level lang na ito puwede ang division na hindi buo ang sagot.\n• Wala nang floor at ceiling sa Katamtaman. Sa Abante, natitira ang square root, factorial, at absolute value. Sa Mahirap, natitira ang +, −, ×, ÷, panaklong, at absolute value.\n• Pinapalitan ng Laktawan ang numero. Hindi na lalabas ulit ang mga nalutas mo na.\n• Puwede kang maglaro nang walang account. Mag-sign in sa tab na Account para i-save ang progreso mo sa cloud.\n• Na-stuck? Ang bumbilya ay nagbibigay ng hanggang 3 hint; bawat isa ay bawas na 1 puntos sa numerong iyon.\n• Sa computer, puwede mong i-type ang mga sign, gamitin ang ← → para pumili ng puwang, Backspace para magbura, Ctrl+Z para mag-undo, at Enter para suriin.\n• May dalawang level: Mga tool (kung aling mga sign ang puwede mong gamitin) at Numero (gaano kahirap ang numero, ayon sa complexity list ng propesor). Bawat numero ay may badge ng hirap nito, at may bonus na puntos ang mas mahihirap na numero.\n• I-double tap ang isang sign sa equation para alisin ito.\n• Mode na Pinakamahusay na sagot: may halaga ang bawat sign (+ − 1; × ÷ 2; ** ! √ ∛ at panaklong 3). Habang bumababa ang kabuuan, mas malapit ka sa pinakasimpleng sagot at mas maraming puntos ang makukuha mo.';
 
   @override
   String get operatorsForLevel => 'Mga operator sa level na ito';
@@ -670,4 +670,35 @@ class AppLocalizationsFil extends AppLocalizations {
   String numberBonus(int points) {
     return 'Bonus: +$points puntos';
   }
+
+  @override
+  String get modeBest => 'Pinakamahusay na sagot';
+
+  @override
+  String get modeBestDesc =>
+      'Lutasin gamit ang pinakamurang mga sign. Habang papalapit ka sa pinakasimpleng sagot, mas maraming puntos (hanggang 10).';
+
+  @override
+  String bestTarget(int target) {
+    return 'Layunin: complexity $target';
+  }
+
+  @override
+  String bestCurrent(int value) {
+    return 'Iyo: $value';
+  }
+
+  @override
+  String get costLabel => 'Halaga ng bawat sign';
+
+  @override
+  String get bestOptimal => 'Pinakamainam na sagot!';
+
+  @override
+  String bestResult(int value, int target) {
+    return 'Ang complexity mo ay $value; ang pinakamahusay na posible ay $target.';
+  }
+
+  @override
+  String get tryImprove => 'Subukang pagbutihin';
 }

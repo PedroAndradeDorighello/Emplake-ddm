@@ -9,6 +9,7 @@ import '../providers/auth_provider.dart';
 import '../providers/game_provider.dart';
 import '../providers/settings_provider.dart';
 import '../providers/tutorial_provider.dart';
+import '../services/complexity.dart';
 import '../theme/brand.dart';
 import '../widgets/account_button.dart';
 import '../widgets/celebration.dart';
@@ -76,8 +77,19 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         '${l10n.correct} ${l10n.alreadySolvedNoPoints}',
       GameMode.streak when game.lastMultiplier > 1 =>
         '${l10n.correct} ${l10n.pointsMultiplier(game.lastPoints, game.lastMultiplier)}',
+      GameMode.best => _bestText(l10n, game),
       _ => '${l10n.correct} ${l10n.pointsGained(game.lastPoints)}',
     };
+  }
+
+  String _bestText(AppLocalizations l10n, GameViewState game) {
+    final target = optimalComplexity(game.puzzle.number);
+    final yours = game.lastComplexity;
+    if (target == null || yours == null)
+      return '${l10n.correct} ${l10n.pointsGained(game.lastPoints)}';
+    if (yours <= target)
+      return '${l10n.bestOptimal} ${l10n.pointsGained(game.lastPoints)}';
+    return '${l10n.correct} ${l10n.bestResult(yours, target)} ${l10n.pointsGained(game.lastPoints)}';
   }
 
   Future<void> _showTutorial() async {
@@ -372,6 +384,30 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
         child: mode.timeUp || mode.dailyDone
             ? const SizedBox.shrink()
+            : game.locked && mode.mode == GameMode.best
+            // Melhor solução: dá para voltar e baixar a complexidade do mesmo número.
+            ? Row(
+                children: [
+                  if ((game.lastComplexity ?? 0) >
+                      (optimalComplexity(game.puzzle.number) ?? 0)) ...[
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: notifier.improve,
+                        icon: const Icon(Icons.trending_down_rounded),
+                        label: _FitLabel(l10n.tryImprove),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                  ],
+                  Expanded(
+                    child: FilledButton.icon(
+                      onPressed: notifier.advance,
+                      icon: const Icon(Icons.arrow_forward),
+                      label: _FitLabel(l10n.nextPuzzle),
+                    ),
+                  ),
+                ],
+              )
             : game.locked
             ? SizedBox(
                 width: double.infinity,

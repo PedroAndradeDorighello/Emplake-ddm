@@ -473,7 +473,11 @@ class _PlacedToken extends StatelessWidget {
       onDragEnd: (details) {
         if (!details.wasAccepted) onRemove(index);
       },
-      child: tile,
+      // Toque duplo no sinal também o remove (mais fácil que arrastar no celular).
+      child: GestureDetector(
+        onDoubleTap: locked ? null : () => onRemove(index),
+        child: tile,
+      ),
     );
   }
 }

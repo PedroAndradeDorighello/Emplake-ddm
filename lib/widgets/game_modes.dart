@@ -7,27 +7,30 @@ import '../l10n/app_localizations.dart';
 import '../models/game_mode.dart';
 import '../providers/auth_provider.dart';
 import '../providers/game_provider.dart';
+import '../services/complexity.dart';
 import '../services/daily_service.dart';
 import '../theme/brand.dart';
 import 'custom_loader.dart';
 
 String modeName(AppLocalizations l10n, GameMode m) => switch (m) {
-      GameMode.classic => l10n.modeClassic,
-      GameMode.daily => l10n.modeDaily,
-      GameMode.timeAttack => l10n.modeTimeAttack,
-      GameMode.zen => l10n.modeZen,
-      GameMode.chosen => l10n.modeChosen,
-      GameMode.streak => l10n.modeStreak,
-    };
+  GameMode.classic => l10n.modeClassic,
+  GameMode.daily => l10n.modeDaily,
+  GameMode.timeAttack => l10n.modeTimeAttack,
+  GameMode.zen => l10n.modeZen,
+  GameMode.chosen => l10n.modeChosen,
+  GameMode.streak => l10n.modeStreak,
+  GameMode.best => l10n.modeBest,
+};
 
 String modeDescription(AppLocalizations l10n, GameMode m) => switch (m) {
-      GameMode.classic => l10n.modeClassicDesc,
-      GameMode.daily => l10n.modeDailyDesc,
-      GameMode.timeAttack => l10n.modeTimeAttackDesc,
-      GameMode.zen => l10n.modeZenDesc,
-      GameMode.chosen => l10n.modeChosenDesc,
-      GameMode.streak => l10n.modeStreakDesc,
-    };
+  GameMode.classic => l10n.modeClassicDesc,
+  GameMode.daily => l10n.modeDailyDesc,
+  GameMode.timeAttack => l10n.modeTimeAttackDesc,
+  GameMode.zen => l10n.modeZenDesc,
+  GameMode.chosen => l10n.modeChosenDesc,
+  GameMode.streak => l10n.modeStreakDesc,
+  GameMode.best => l10n.modeBestDesc,
+};
 
 /// Botão "▾ Modo" no topo do jogo.
 class ModeButton extends ConsumerWidget {
@@ -43,7 +46,10 @@ class ModeButton extends ConsumerWidget {
       label: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(modeName(l10n, mode), style: const TextStyle(fontWeight: FontWeight.w700)),
+          Text(
+            modeName(l10n, mode),
+            style: const TextStyle(fontWeight: FontWeight.w700),
+          ),
           const Icon(Icons.expand_more_rounded, size: 20),
         ],
       ),
@@ -71,7 +77,10 @@ Future<void> showModeSheet(BuildContext context, WidgetRef ref) {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(l10n.modeTitle, style: brandHand(size: 28, color: scheme.onSurface)),
+              Text(
+                l10n.modeTitle,
+                style: brandHand(size: 28, color: scheme.onSurface),
+              ),
               const SizedBox(height: 8),
               for (final m in GameMode.values)
                 Card(
@@ -84,15 +93,32 @@ Future<void> showModeSheet(BuildContext context, WidgetRef ref) {
                     ),
                   ),
                   child: ListTile(
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 6,
+                    ),
                     leading: CircleAvatar(
-                      backgroundColor: m == GameMode.daily ? brand.chalkYellow : brand.chalkBlue,
-                      foregroundColor: brand.inkOn(m == GameMode.daily ? brand.chalkYellow : brand.chalkBlue),
+                      backgroundColor: m == GameMode.daily
+                          ? brand.chalkYellow
+                          : brand.chalkBlue,
+                      foregroundColor: brand.inkOn(
+                        m == GameMode.daily
+                            ? brand.chalkYellow
+                            : brand.chalkBlue,
+                      ),
                       child: Icon(m.icon),
                     ),
-                    title: Text(modeName(l10n, m), style: const TextStyle(fontWeight: FontWeight.w700)),
+                    title: Text(
+                      modeName(l10n, m),
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
                     subtitle: Text(modeDescription(l10n, m)),
-                    trailing: m == current ? Icon(Icons.check_circle_rounded, color: scheme.primary) : null,
+                    trailing: m == current
+                        ? Icon(
+                            Icons.check_circle_rounded,
+                            color: scheme.primary,
+                          )
+                        : null,
                     onTap: () {
                       Navigator.of(ctx).pop();
                       ref.read(gameProvider.notifier).setMode(m);
@@ -108,9 +134,14 @@ Future<void> showModeSheet(BuildContext context, WidgetRef ref) {
 }
 
 String _dayLabel(BuildContext context, String day) {
-  final date = DateTime.utc(int.parse(day.substring(0, 4)), int.parse(day.substring(4, 6)), int.parse(day.substring(6)));
+  final date = DateTime.utc(
+    int.parse(day.substring(0, 4)),
+    int.parse(day.substring(4, 6)),
+    int.parse(day.substring(6)),
+  );
   try {
-    return DateFormat.MMMd(Localizations.localeOf(context).toLanguageTag()).format(date);
+    return DateFormat.MMMd(Localizations.localeOf(context).toLanguageTag())
+        .format(date);
   } catch (_) {
     return '${date.day}/${date.month}';
   }
@@ -132,44 +163,64 @@ class ModeBanner extends StatelessWidget {
       GameMode.zen => Text(l10n.zenLabel),
       GameMode.chosen => null,
       GameMode.streak => Row(
-          children: [
-            Icon(Icons.local_fire_department_rounded, color: m.streak > 0 ? Colors.deepOrange : null),
-            const SizedBox(width: 6),
-            Expanded(
-              child: Text(
-                l10n.streakLabel(m.streak, streakMultiplier(m.streak)),
-                style: const TextStyle(fontWeight: FontWeight.w700),
-              ),
-            ),
-            Text(l10n.streakBest(m.bestStreak)),
-          ],
-        ),
-      GameMode.timeAttack => Row(
-          children: [
-            Icon(Icons.timer_rounded, color: m.timeLeft <= 15 ? Colors.redAccent : null),
-            const SizedBox(width: 6),
-            // Relógio grande, em letra de giz; fica vermelho nos últimos 15 s.
-            Text(
-              formatSeconds(m.timeLeft),
-              style: brandHand(size: 30, color: m.timeLeft <= 15 ? Colors.redAccent : brand.onTile),
-            ),
-            const Spacer(),
-            Text(l10n.runSolved(m.runSolved), style: const TextStyle(fontWeight: FontWeight.w700)),
-            const SizedBox(width: 12),
-            Text(l10n.bestRun(m.bestRun)),
-          ],
-        ),
-      GameMode.daily => Row(
-          children: [
-            Icon(Icons.today_rounded, color: brand.onTile),
-            const SizedBox(width: 6),
-            Expanded(child: Text(l10n.dailyLabel(_dayLabel(context, m.dailyDay!)))),
-            Text(
-              l10n.dailyTimer(formatSeconds(m.dailyResult ?? m.dailyElapsed + game.hintLevel * kDailyHintPenalty)),
+        children: [
+          Icon(
+            Icons.local_fire_department_rounded,
+            color: m.streak > 0 ? Colors.deepOrange : null,
+          ),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Text(
+              l10n.streakLabel(m.streak, streakMultiplier(m.streak)),
               style: const TextStyle(fontWeight: FontWeight.w700),
             ),
-          ],
-        ),
+          ),
+          Text(l10n.streakBest(m.bestStreak)),
+        ],
+      ),
+      GameMode.best => _BestBanner(game: game),
+      GameMode.timeAttack => Row(
+        children: [
+          Icon(
+            Icons.timer_rounded,
+            color: m.timeLeft <= 15 ? Colors.redAccent : null,
+          ),
+          const SizedBox(width: 6),
+          // Relógio grande, em letra de giz; fica vermelho nos últimos 15 s.
+          Text(
+            formatSeconds(m.timeLeft),
+            style: brandHand(
+              size: 30,
+              color: m.timeLeft <= 15 ? Colors.redAccent : brand.onTile,
+            ),
+          ),
+          const Spacer(),
+          Text(
+            l10n.runSolved(m.runSolved),
+            style: const TextStyle(fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(width: 12),
+          Text(l10n.bestRun(m.bestRun)),
+        ],
+      ),
+      GameMode.daily => Row(
+        children: [
+          Icon(Icons.today_rounded, color: brand.onTile),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Text(l10n.dailyLabel(_dayLabel(context, m.dailyDay!))),
+          ),
+          Text(
+            l10n.dailyTimer(
+              formatSeconds(
+                m.dailyResult ??
+                    m.dailyElapsed + game.hintLevel * kDailyHintPenalty,
+              ),
+            ),
+            style: const TextStyle(fontWeight: FontWeight.w700),
+          ),
+        ],
+      ),
     };
     if (content == null) return const SizedBox.shrink();
     return Padding(
@@ -181,6 +232,54 @@ class ModeBanner extends StatelessWidget {
           child: content,
         ),
       ),
+    );
+  }
+}
+
+/// Melhor solução: meta (complexidade mínima), a sua ao vivo e o custo dos sinais.
+class _BestBanner extends StatelessWidget {
+  const _BestBanner({required this.game});
+
+  final GameViewState game;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final brand = BrandColors.of(context);
+    final target = optimalComplexity(game.puzzle.number);
+    final expr = game.puzzle.displayExpression;
+    final yours = expressionComplexity(expr);
+    final reached = target != null && expr.contains('=') && yours <= target;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Icon(Icons.workspace_premium_rounded, color: brand.onTile),
+            const SizedBox(width: 6),
+            Expanded(
+              child: Text(
+                target == null ? '—' : l10n.bestTarget(target),
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+            ),
+            // Complexidade da fórmula sendo montada, atualizada a cada sinal.
+            AnimatedDefaultTextStyle(
+              duration: const Duration(milliseconds: 200),
+              style: brandHand(
+                size: 22,
+                color: reached ? Colors.green.shade600 : brand.onTile,
+              ),
+              child: Text(l10n.bestCurrent(yours)),
+            ),
+          ],
+        ),
+        const SizedBox(height: 2),
+        Text(
+          '${l10n.costLabel}: + − 1 · × ÷ 2 · ** ! √ ∛ ( ) 3',
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+      ],
     );
   }
 }
@@ -199,7 +298,10 @@ class RunResultCard extends ConsumerWidget {
       title: l10n.timeUp,
       body: '${l10n.timeAttackResult(m.runSolved)}\n${l10n.bestRun(m.bestRun)}',
       actions: [
-        OutlinedButton(onPressed: () => n.setMode(GameMode.classic), child: Text(l10n.backToClassic)),
+        OutlinedButton(
+          onPressed: () => n.setMode(GameMode.classic),
+          child: Text(l10n.backToClassic),
+        ),
         FilledButton.icon(
           onPressed: n.restartRun,
           icon: const Icon(Icons.replay_rounded),
@@ -225,7 +327,10 @@ class DailyDoneCard extends ConsumerWidget {
       body: l10n.dailyDoneBody(formatSeconds(m.dailyResult ?? 0)),
       extra: DailyRanking(day: m.dailyDay!),
       actions: [
-        FilledButton(onPressed: () => n.setMode(GameMode.classic), child: Text(l10n.backToClassic)),
+        FilledButton(
+          onPressed: () => n.setMode(GameMode.classic),
+          child: Text(l10n.backToClassic),
+        ),
       ],
     );
   }
@@ -257,12 +362,21 @@ class _ResultCard extends StatelessWidget {
           children: [
             Icon(icon, size: 40, color: brand.onTile),
             const SizedBox(height: 4),
-            Text(title, style: brandHand(size: 30, color: brand.onTile), textAlign: TextAlign.center),
+            Text(
+              title,
+              style: brandHand(size: 30, color: brand.onTile),
+              textAlign: TextAlign.center,
+            ),
             const SizedBox(height: 6),
             Text(body, textAlign: TextAlign.center),
             if (extra != null) ...[const SizedBox(height: 12), extra!],
             const SizedBox(height: 12),
-            Wrap(spacing: 8, runSpacing: 8, alignment: WrapAlignment.center, children: actions),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              alignment: WrapAlignment.center,
+              children: actions,
+            ),
           ],
         ),
       ),
@@ -309,7 +423,11 @@ class _DailyRankingState extends ConsumerState<DailyRanking> {
             if (snap.connectionState != ConnectionState.done) {
               return const SizedBox(height: 90, child: ForgeLoader());
             }
-            if (snap.hasError) return Text(l10n.rankingError, style: TextStyle(color: scheme.error));
+            if (snap.hasError)
+              return Text(
+                l10n.rankingError,
+                style: TextStyle(color: scheme.error),
+              );
             final entries = snap.data ?? const [];
             if (entries.isEmpty) return Text(l10n.dailyEmpty);
             return Column(
@@ -320,14 +438,35 @@ class _DailyRankingState extends ConsumerState<DailyRanking> {
                     contentPadding: EdgeInsets.zero,
                     leading: CircleAvatar(
                       radius: 14,
-                      backgroundColor: i < 3 ? [Colors.amber, Colors.blueGrey.shade200, Colors.brown.shade300][i] : scheme.surfaceContainerHighest,
-                      child: Text('${i + 1}', style: const TextStyle(fontWeight: FontWeight.w700, color: Colors.black87)),
+                      backgroundColor: i < 3
+                          ? [
+                              Colors.amber,
+                              Colors.blueGrey.shade200,
+                              Colors.brown.shade300,
+                            ][i]
+                          : scheme.surfaceContainerHighest,
+                      child: Text(
+                        '${i + 1}',
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w700,
+                          color: Colors.black87,
+                        ),
+                      ),
                     ),
                     title: Text(
-                      entries[i].isMe ? '${entries[i].name} (${l10n.dailyYou})' : entries[i].name,
-                      style: TextStyle(fontWeight: entries[i].isMe ? FontWeight.w800 : FontWeight.w500),
+                      entries[i].isMe
+                          ? '${entries[i].name} (${l10n.dailyYou})'
+                          : entries[i].name,
+                      style: TextStyle(
+                        fontWeight: entries[i].isMe
+                            ? FontWeight.w800
+                            : FontWeight.w500,
+                      ),
                     ),
-                    trailing: Text(formatSeconds(entries[i].seconds), style: const TextStyle(fontWeight: FontWeight.w700)),
+                    trailing: Text(
+                      formatSeconds(entries[i].seconds),
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
                   ),
               ],
             );
@@ -336,7 +475,10 @@ class _DailyRankingState extends ConsumerState<DailyRanking> {
         if (isGuest)
           Padding(
             padding: const EdgeInsets.only(top: 6),
-            child: Text(l10n.dailyGuest, style: Theme.of(context).textTheme.bodySmall),
+            child: Text(
+              l10n.dailyGuest,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
           ),
       ],
     );
@@ -360,7 +502,11 @@ Future<void> showChosenDialog(BuildContext context, WidgetRef ref) async {
             Navigator.of(ctx).pop(true);
             return;
           }
-          setState(() => error = result == ChosenResult.outOfRange ? l10n.chosenInvalid : l10n.chosenUnsolvable);
+          setState(
+            () => error = result == ChosenResult.outOfRange
+                ? l10n.chosenInvalid
+                : l10n.chosenUnsolvable,
+          );
         }
 
         return AlertDialog(
@@ -382,7 +528,10 @@ Future<void> showChosenDialog(BuildContext context, WidgetRef ref) async {
             onSubmitted: (_) => submit(),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.of(ctx).pop(false), child: Text(l10n.cancel)),
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(false),
+              child: Text(l10n.cancel),
+            ),
             FilledButton(onPressed: submit, child: Text(l10n.chosenPlay)),
           ],
         );

@@ -35,7 +35,7 @@
   "nonIntegerDivision": "Tam sayı olmayan bölmeye yalnızca Kolay seviyede izin verilir.",
   "invalidExpression": "Geçersiz ifade.",
   "missingEquals": "Tam olarak bir eşittir işareti (=) koy.",
-  "selectSlot": "Seçmek için bir boşluğa dokun, ardından bir işarete dokun. İşaretleri boşluklara sürükleyebilirsin de. Bir işareti kaldırmak için tahtanın dışına sürükle.",
+  "selectSlot": "Seçmek için bir boşluğa dokun, ardından bir işarete dokun. İşaretleri boşluklara sürükleyebilirsin de. Bir işareti kaldırmak için ona çift dokun veya tahtanın dışına sürükle.",
   "latexPreview": "LaTeX önizleme",
   "copyLatex": "LaTeX'i kopyala",
   "latexCopied": "LaTeX kopyalandı",
@@ -72,7 +72,7 @@
   "soundOff": "Kapalı",
   "soundVolume": "Ses düzeyi",
   "helpTitle": "Nasıl oynanır",
-  "helpBody": "Bu sırayla dört rakam alırsın. İlk rakamdan önceki, rakamlar arasındaki ve son rakamdan sonraki boşluklara işaretler koy; ta ki = işaretinin iki tarafı eşit olana kadar.\n\n• Seçmek için bir boşluğa dokun (vurgulanır), ardından oraya koymak için bir işarete dokun. Ya da bir işareti doğrudan boşluğa sürükle.\n• İfade boş başlar. = ortada durmaz: eşitliğin anlamlı olduğu yere koy.\n• Boş bir boşluk rakamları birleştirir. Yan yana 3 ve 4, 34 olur.\n• Bir işareti kaldırmak için ifadenin dışına sürükle. Geri al son değişikliğini geri alır.\n• Kolay seviyede karekök, küpkök, faktöriyel, üs, mutlak değer, taban ve tavan vardır. Tam sayı olmayan bölmeye yalnızca bu seviyede izin verilir.\n• Orta seviyede taban ve tavan yoktur. İleri seviyede karekök, faktöriyel ve mutlak değer kalır. Zor seviyede +, −, ×, ÷, parantez ve mutlak değer kalır.\n• Atla sayıyı değiştirir. Çözdüklerin tekrar çıkmaz.\n• Hesapsız oynayabilirsin. İlerlemeni bulutta saklamak için Hesap sekmesinden giriş yap.\n• Takıldın mı? Ampul en fazla 3 ipucu verir; her biri o sayıda 1 puana mal olur.\n• Bilgisayarda işaretleri yazabilir, ← → ile boşluk seçebilir, Backspace ile silebilir, Ctrl+Z ile geri alabilir ve Enter ile kontrol edebilirsin.\n• İki seviye var: Araçlar (hangi işaretleri kullanabileceğin) ve Sayı (profesörün karmaşıklık listesine göre sayının ne kadar zor olduğu). Her sayıda zorluğunu gösteren bir rozet bulunur ve daha zor sayılar bonus puan kazandırır.",
+  "helpBody": "Bu sırayla dört rakam alırsın. İlk rakamdan önceki, rakamlar arasındaki ve son rakamdan sonraki boşluklara işaretler koy; ta ki = işaretinin iki tarafı eşit olana kadar.\n\n• Seçmek için bir boşluğa dokun (vurgulanır), ardından oraya koymak için bir işarete dokun. Ya da bir işareti doğrudan boşluğa sürükle.\n• İfade boş başlar. = ortada durmaz: eşitliğin anlamlı olduğu yere koy.\n• Boş bir boşluk rakamları birleştirir. Yan yana 3 ve 4, 34 olur.\n• Bir işareti kaldırmak için ifadenin dışına sürükle. Geri al son değişikliğini geri alır.\n• Kolay seviyede karekök, küpkök, faktöriyel, üs, mutlak değer, taban ve tavan vardır. Tam sayı olmayan bölmeye yalnızca bu seviyede izin verilir.\n• Orta seviyede taban ve tavan yoktur. İleri seviyede karekök, faktöriyel ve mutlak değer kalır. Zor seviyede +, −, ×, ÷, parantez ve mutlak değer kalır.\n• Atla sayıyı değiştirir. Çözdüklerin tekrar çıkmaz.\n• Hesapsız oynayabilirsin. İlerlemeni bulutta saklamak için Hesap sekmesinden giriş yap.\n• Takıldın mı? Ampul en fazla 3 ipucu verir; her biri o sayıda 1 puana mal olur.\n• Bilgisayarda işaretleri yazabilir, ← → ile boşluk seçebilir, Backspace ile silebilir, Ctrl+Z ile geri alabilir ve Enter ile kontrol edebilirsin.\n• İki seviye var: Araçlar (hangi işaretleri kullanabileceğin) ve Sayı (profesörün karmaşıklık listesine göre sayının ne kadar zor olduğu). Her sayıda zorluğunu gösteren bir rozet bulunur ve daha zor sayılar bonus puan kazandırır.\n• Denklemdeki bir işareti kaldırmak için ona çift dokun.\n• En iyi çözüm modu: her işaretin bir maliyeti vardır (+ − 1; × ÷ 2; ** ! √ ∛ ve parantezler 3). Toplam ne kadar düşükse en basit çözüme o kadar yakınsın ve o kadar çok puan kazanırsın.",
   "operatorsForLevel": "Bu seviyenin işlemleri",
   "puzzleNumber": "Sayı",
   "guestBanner": "Misafir olarak oynuyorsun — ilerleme bu cihazda saklanır ve giriş yaptığında hesabına aktarılır.",
@@ -198,5 +198,13 @@
   "anyDesc": "Herhangi bir sayı; rozet ne kadar zor olduğunu gösterir.",
   "numbersCount": "{count} sayı",
   "noneForTools": "Bu araçlarla yok",
-  "numberBonus": "Bonus: +{points} puan"
+  "numberBonus": "Bonus: +{points} puan",
+  "modeBest": "En iyi çözüm",
+  "modeBestDesc": "En ucuz işaretlerle çöz. En basit çözüme ne kadar yaklaşırsan o kadar çok puan (en fazla 10).",
+  "bestTarget": "Hedef: karmaşıklık {target}",
+  "bestCurrent": "Seninki: {value}",
+  "costLabel": "Her işaretin maliyeti",
+  "bestOptimal": "En uygun çözüm!",
+  "bestResult": "Karmaşıklığın {value}; mümkün olan en iyi {target}.",
+  "tryImprove": "İyileştirmeyi dene"
 }

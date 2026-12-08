@@ -117,7 +117,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get selectSlot =>
-      'Chạm vào một ô trống để chọn, rồi chạm vào một dấu. Bạn cũng có thể kéo dấu vào ô trống. Kéo dấu ra khỏi bảng để xóa.';
+      'Chạm vào một ô trống để chọn, rồi chạm vào một dấu. Bạn cũng có thể kéo dấu vào ô trống. Để xóa một dấu, chạm hai lần vào dấu đó hoặc kéo nó ra khỏi bảng.';
 
   @override
   String get latexPreview => 'Xem trước LaTeX';
@@ -230,7 +230,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'Bạn nhận bốn chữ số theo đúng thứ tự này. Đặt các dấu vào ô trống trước chữ số đầu, giữa các chữ số và sau chữ số cuối, sao cho hai vế của = bằng nhau.\n\n• Chạm vào một ô trống để chọn (ô sẽ sáng lên), rồi chạm vào một dấu để đặt vào đó. Hoặc kéo dấu thẳng vào ô trống.\n• Biểu thức lúc đầu để trống. Dấu = không nằm sẵn ở giữa: hãy đặt nó ở chỗ giúp đẳng thức có nghĩa.\n• Ô trống sẽ nối các chữ số lại. 3 và 4 đứng cạnh nhau thành 34.\n• Để xóa một dấu, kéo nó ra khỏi biểu thức. Hoàn tác sẽ hủy thay đổi gần nhất của bạn.\n• Mức Dễ có thêm căn bậc hai, căn bậc ba, giai thừa, lũy thừa, giá trị tuyệt đối, làm tròn xuống và làm tròn lên. Chỉ mức này cho phép phép chia không ra số nguyên.\n• Mức Trung bình bỏ làm tròn xuống và làm tròn lên. Nâng cao giữ căn bậc hai, giai thừa và giá trị tuyệt đối. Khó chỉ giữ +, −, ×, ÷, dấu ngoặc và giá trị tuyệt đối.\n• Bỏ qua sẽ đổi sang số khác. Những số đã giải sẽ không xuất hiện lại.\n• Bạn có thể chơi mà không cần tài khoản. Đăng nhập ở thẻ Tài khoản để lưu tiến độ lên đám mây.\n• Bí rồi? Bóng đèn cho tối đa 3 gợi ý; mỗi gợi ý trừ 1 điểm ở số đó.\n• Trên máy tính, bạn có thể gõ các dấu, dùng ← → để chọn ô trống, Backspace để xóa, Ctrl+Z để hoàn tác và Enter để kiểm tra.\n• Có hai cấp độ: Công cụ (những dấu bạn được dùng) và Số (độ khó của con số, theo danh sách độ phức tạp của giáo sư). Mỗi số đều có huy hiệu độ khó, và số càng khó càng được thêm điểm thưởng.';
+      'Bạn nhận bốn chữ số theo đúng thứ tự này. Đặt các dấu vào ô trống trước chữ số đầu, giữa các chữ số và sau chữ số cuối, sao cho hai vế của = bằng nhau.\n\n• Chạm vào một ô trống để chọn (ô sẽ sáng lên), rồi chạm vào một dấu để đặt vào đó. Hoặc kéo dấu thẳng vào ô trống.\n• Biểu thức lúc đầu để trống. Dấu = không nằm sẵn ở giữa: hãy đặt nó ở chỗ giúp đẳng thức có nghĩa.\n• Ô trống sẽ nối các chữ số lại. 3 và 4 đứng cạnh nhau thành 34.\n• Để xóa một dấu, kéo nó ra khỏi biểu thức. Hoàn tác sẽ hủy thay đổi gần nhất của bạn.\n• Mức Dễ có thêm căn bậc hai, căn bậc ba, giai thừa, lũy thừa, giá trị tuyệt đối, làm tròn xuống và làm tròn lên. Chỉ mức này cho phép phép chia không ra số nguyên.\n• Mức Trung bình bỏ làm tròn xuống và làm tròn lên. Nâng cao giữ căn bậc hai, giai thừa và giá trị tuyệt đối. Khó chỉ giữ +, −, ×, ÷, dấu ngoặc và giá trị tuyệt đối.\n• Bỏ qua sẽ đổi sang số khác. Những số đã giải sẽ không xuất hiện lại.\n• Bạn có thể chơi mà không cần tài khoản. Đăng nhập ở thẻ Tài khoản để lưu tiến độ lên đám mây.\n• Bí rồi? Bóng đèn cho tối đa 3 gợi ý; mỗi gợi ý trừ 1 điểm ở số đó.\n• Trên máy tính, bạn có thể gõ các dấu, dùng ← → để chọn ô trống, Backspace để xóa, Ctrl+Z để hoàn tác và Enter để kiểm tra.\n• Có hai cấp độ: Công cụ (những dấu bạn được dùng) và Số (độ khó của con số, theo danh sách độ phức tạp của giáo sư). Mỗi số đều có huy hiệu độ khó, và số càng khó càng được thêm điểm thưởng.\n• Chạm hai lần vào một dấu trong phép tính để xóa nó.\n• Chế độ Lời giải tốt nhất: mỗi dấu có một chi phí (+ − 1; × ÷ 2; ** ! √ ∛ và dấu ngoặc 3). Tổng càng thấp, bạn càng gần lời giải đơn giản nhất và càng được nhiều điểm.';
 
   @override
   String get operatorsForLevel => 'Phép toán của mức này';
@@ -665,4 +665,35 @@ class AppLocalizationsVi extends AppLocalizations {
   String numberBonus(int points) {
     return 'Thưởng: +$points điểm';
   }
+
+  @override
+  String get modeBest => 'Lời giải tốt nhất';
+
+  @override
+  String get modeBestDesc =>
+      'Giải bằng các dấu rẻ nhất. Càng gần lời giải đơn giản nhất, càng được nhiều điểm (tối đa 10).';
+
+  @override
+  String bestTarget(int target) {
+    return 'Mục tiêu: độ phức tạp $target';
+  }
+
+  @override
+  String bestCurrent(int value) {
+    return 'Của bạn: $value';
+  }
+
+  @override
+  String get costLabel => 'Chi phí mỗi dấu';
+
+  @override
+  String get bestOptimal => 'Lời giải tối ưu!';
+
+  @override
+  String bestResult(int value, int target) {
+    return 'Độ phức tạp của bạn là $value; tốt nhất có thể là $target.';
+  }
+
+  @override
+  String get tryImprove => 'Thử cải thiện';
 }

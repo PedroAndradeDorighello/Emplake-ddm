@@ -117,7 +117,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get selectSlot =>
-      'Seçmek için bir boşluğa dokun, ardından bir işarete dokun. İşaretleri boşluklara sürükleyebilirsin de. Bir işareti kaldırmak için tahtanın dışına sürükle.';
+      'Seçmek için bir boşluğa dokun, ardından bir işarete dokun. İşaretleri boşluklara sürükleyebilirsin de. Bir işareti kaldırmak için ona çift dokun veya tahtanın dışına sürükle.';
 
   @override
   String get latexPreview => 'LaTeX önizleme';
@@ -229,7 +229,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'Bu sırayla dört rakam alırsın. İlk rakamdan önceki, rakamlar arasındaki ve son rakamdan sonraki boşluklara işaretler koy; ta ki = işaretinin iki tarafı eşit olana kadar.\n\n• Seçmek için bir boşluğa dokun (vurgulanır), ardından oraya koymak için bir işarete dokun. Ya da bir işareti doğrudan boşluğa sürükle.\n• İfade boş başlar. = ortada durmaz: eşitliğin anlamlı olduğu yere koy.\n• Boş bir boşluk rakamları birleştirir. Yan yana 3 ve 4, 34 olur.\n• Bir işareti kaldırmak için ifadenin dışına sürükle. Geri al son değişikliğini geri alır.\n• Kolay seviyede karekök, küpkök, faktöriyel, üs, mutlak değer, taban ve tavan vardır. Tam sayı olmayan bölmeye yalnızca bu seviyede izin verilir.\n• Orta seviyede taban ve tavan yoktur. İleri seviyede karekök, faktöriyel ve mutlak değer kalır. Zor seviyede +, −, ×, ÷, parantez ve mutlak değer kalır.\n• Atla sayıyı değiştirir. Çözdüklerin tekrar çıkmaz.\n• Hesapsız oynayabilirsin. İlerlemeni bulutta saklamak için Hesap sekmesinden giriş yap.\n• Takıldın mı? Ampul en fazla 3 ipucu verir; her biri o sayıda 1 puana mal olur.\n• Bilgisayarda işaretleri yazabilir, ← → ile boşluk seçebilir, Backspace ile silebilir, Ctrl+Z ile geri alabilir ve Enter ile kontrol edebilirsin.\n• İki seviye var: Araçlar (hangi işaretleri kullanabileceğin) ve Sayı (profesörün karmaşıklık listesine göre sayının ne kadar zor olduğu). Her sayıda zorluğunu gösteren bir rozet bulunur ve daha zor sayılar bonus puan kazandırır.';
+      'Bu sırayla dört rakam alırsın. İlk rakamdan önceki, rakamlar arasındaki ve son rakamdan sonraki boşluklara işaretler koy; ta ki = işaretinin iki tarafı eşit olana kadar.\n\n• Seçmek için bir boşluğa dokun (vurgulanır), ardından oraya koymak için bir işarete dokun. Ya da bir işareti doğrudan boşluğa sürükle.\n• İfade boş başlar. = ortada durmaz: eşitliğin anlamlı olduğu yere koy.\n• Boş bir boşluk rakamları birleştirir. Yan yana 3 ve 4, 34 olur.\n• Bir işareti kaldırmak için ifadenin dışına sürükle. Geri al son değişikliğini geri alır.\n• Kolay seviyede karekök, küpkök, faktöriyel, üs, mutlak değer, taban ve tavan vardır. Tam sayı olmayan bölmeye yalnızca bu seviyede izin verilir.\n• Orta seviyede taban ve tavan yoktur. İleri seviyede karekök, faktöriyel ve mutlak değer kalır. Zor seviyede +, −, ×, ÷, parantez ve mutlak değer kalır.\n• Atla sayıyı değiştirir. Çözdüklerin tekrar çıkmaz.\n• Hesapsız oynayabilirsin. İlerlemeni bulutta saklamak için Hesap sekmesinden giriş yap.\n• Takıldın mı? Ampul en fazla 3 ipucu verir; her biri o sayıda 1 puana mal olur.\n• Bilgisayarda işaretleri yazabilir, ← → ile boşluk seçebilir, Backspace ile silebilir, Ctrl+Z ile geri alabilir ve Enter ile kontrol edebilirsin.\n• İki seviye var: Araçlar (hangi işaretleri kullanabileceğin) ve Sayı (profesörün karmaşıklık listesine göre sayının ne kadar zor olduğu). Her sayıda zorluğunu gösteren bir rozet bulunur ve daha zor sayılar bonus puan kazandırır.\n• Denklemdeki bir işareti kaldırmak için ona çift dokun.\n• En iyi çözüm modu: her işaretin bir maliyeti vardır (+ − 1; × ÷ 2; ** ! √ ∛ ve parantezler 3). Toplam ne kadar düşükse en basit çözüme o kadar yakınsın ve o kadar çok puan kazanırsın.';
 
   @override
   String get operatorsForLevel => 'Bu seviyenin işlemleri';
@@ -663,4 +663,35 @@ class AppLocalizationsTr extends AppLocalizations {
   String numberBonus(int points) {
     return 'Bonus: +$points puan';
   }
+
+  @override
+  String get modeBest => 'En iyi çözüm';
+
+  @override
+  String get modeBestDesc =>
+      'En ucuz işaretlerle çöz. En basit çözüme ne kadar yaklaşırsan o kadar çok puan (en fazla 10).';
+
+  @override
+  String bestTarget(int target) {
+    return 'Hedef: karmaşıklık $target';
+  }
+
+  @override
+  String bestCurrent(int value) {
+    return 'Seninki: $value';
+  }
+
+  @override
+  String get costLabel => 'Her işaretin maliyeti';
+
+  @override
+  String get bestOptimal => 'En uygun çözüm!';
+
+  @override
+  String bestResult(int value, int target) {
+    return 'Karmaşıklığın $value; mümkün olan en iyi $target.';
+  }
+
+  @override
+  String get tryImprove => 'İyileştirmeyi dene';
 }

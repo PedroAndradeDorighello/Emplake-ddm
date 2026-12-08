@@ -21,7 +21,7 @@ Trabalho da disciplina **Desenvolvimento para Dispositivos Móveis**: engenharia
 3. Toque em **Verificar**. A fórmula aparece em LaTeX logo abaixo, com divisão escrita como `n/m`.
 
 Travou? A lâmpada dá até 3 dicas (onde fica o `=`, mais um sinal, a solução completa), e cada uma custa 1 ponto.
-Também dá para **desfazer**, **limpar** ou **pular** o número. Na primeira vez, um tutorial guiado mostra o caminho.
+Também dá para **desfazer**, **limpar** ou **pular** o número, e **tocar duas vezes** num sinal da equação o remove. Na primeira vez, um tutorial guiado mostra o caminho.
 
 No computador há atalhos: digite os sinais, use `←` `→` para escolher o espaço, `Backspace` para apagar,
 `Ctrl+Z` para desfazer e `Enter` para verificar.
@@ -65,6 +65,7 @@ em `tool/data/` e não vai para o repositório, porque contém as respostas.
 | **Zen** | Sem pontos e com dicas livres, só para praticar. |
 | **Número escolhido** | Você digita qualquer número de 1000 a 9999 e o app diz se ele tem solução no nível. |
 | **Sequência** | Acertos seguidos multiplicam os pontos (×2 a cada 3, até ×4); pular ou pedir dica zera a sequência. |
+| **Melhor solução** | Cada sinal tem um custo (+ − 1; × ÷ 2; ** ! √ ∛ e parênteses 3), o mesmo da lista do professor. A meta é a complexidade mínima do número; quanto mais perto dela, mais pontos (até 10), e dá para "tentar melhorar" o mesmo número. |
 
 ---
 

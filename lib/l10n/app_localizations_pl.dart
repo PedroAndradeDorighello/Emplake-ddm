@@ -117,7 +117,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get selectSlot =>
-      'Dotknij luki, aby ją zaznaczyć, a potem dotknij znaku. Możesz też przeciągać znaki do luk. Przeciągnij znak poza planszę, aby go usunąć.';
+      'Dotknij luki, aby ją zaznaczyć, a potem dotknij znaku. Możesz też przeciągać znaki do luk. Aby usunąć znak, dotknij go dwukrotnie lub przeciągnij poza planszę.';
 
   @override
   String get latexPreview => 'Podgląd LaTeX';
@@ -230,7 +230,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get helpBody =>
-      'Dostajesz cztery cyfry w tej kolejności. Wstawiaj znaki w luki przed pierwszą cyfrą, między nimi i po ostatniej, aż obie strony = będą równe.\n\n• Dotknij luki, aby ją zaznaczyć (podświetli się), a potem dotknij znaku, aby go tam wstawić. Możesz też przeciągnąć znak prosto do luki.\n• Wyrażenie jest na początku puste. = nie stoi w środku: wstaw je tam, gdzie równość ma sens.\n• Pusta luka łączy cyfry. 3 i 4 obok siebie dają 34.\n• Aby usunąć znak, przeciągnij go poza wyrażenie. Cofnij wycofuje ostatnią zmianę.\n• Łatwy dodaje pierwiastek kwadratowy, pierwiastek sześcienny, silnię, potęgę, wartość bezwzględną, podłogę i sufit. Tylko na tym poziomie dzielenie może być niecałkowite.\n• Średni usuwa podłogę i sufit. Zaawansowany zostawia pierwiastek kwadratowy, silnię i wartość bezwzględną. Trudny zostawia +, −, ×, ÷, nawiasy i wartość bezwzględną.\n• Pomiń zmienia liczbę. Rozwiązane liczby już się nie pojawią.\n• Możesz grać bez konta. Zaloguj się w karcie Konto, aby zapisać postępy w chmurze.\n• Utknąłeś? Żarówka daje do 3 podpowiedzi; każda kosztuje 1 punkt za tę liczbę.\n• Na komputerze możesz wpisywać znaki, wybierać lukę strzałkami ← →, usuwać klawiszem Backspace, cofać przez Ctrl+Z i sprawdzać klawiszem Enter.\n• Są dwa poziomy: Narzędzia (jakich znaków możesz używać) i Liczba (jak trudna jest liczba, według listy złożoności profesora). Każda liczba ma odznakę z poziomem trudności, a trudniejsze liczby dają punkty bonusowe.';
+      'Dostajesz cztery cyfry w tej kolejności. Wstawiaj znaki w luki przed pierwszą cyfrą, między nimi i po ostatniej, aż obie strony = będą równe.\n\n• Dotknij luki, aby ją zaznaczyć (podświetli się), a potem dotknij znaku, aby go tam wstawić. Możesz też przeciągnąć znak prosto do luki.\n• Wyrażenie jest na początku puste. = nie stoi w środku: wstaw je tam, gdzie równość ma sens.\n• Pusta luka łączy cyfry. 3 i 4 obok siebie dają 34.\n• Aby usunąć znak, przeciągnij go poza wyrażenie. Cofnij wycofuje ostatnią zmianę.\n• Łatwy dodaje pierwiastek kwadratowy, pierwiastek sześcienny, silnię, potęgę, wartość bezwzględną, podłogę i sufit. Tylko na tym poziomie dzielenie może być niecałkowite.\n• Średni usuwa podłogę i sufit. Zaawansowany zostawia pierwiastek kwadratowy, silnię i wartość bezwzględną. Trudny zostawia +, −, ×, ÷, nawiasy i wartość bezwzględną.\n• Pomiń zmienia liczbę. Rozwiązane liczby już się nie pojawią.\n• Możesz grać bez konta. Zaloguj się w karcie Konto, aby zapisać postępy w chmurze.\n• Utknąłeś? Żarówka daje do 3 podpowiedzi; każda kosztuje 1 punkt za tę liczbę.\n• Na komputerze możesz wpisywać znaki, wybierać lukę strzałkami ← →, usuwać klawiszem Backspace, cofać przez Ctrl+Z i sprawdzać klawiszem Enter.\n• Są dwa poziomy: Narzędzia (jakich znaków możesz używać) i Liczba (jak trudna jest liczba, według listy złożoności profesora). Każda liczba ma odznakę z poziomem trudności, a trudniejsze liczby dają punkty bonusowe.\n• Dotknij dwukrotnie znaku w równaniu, aby go usunąć.\n• Tryb Najlepsze rozwiązanie: każdy znak ma koszt (+ − 1; × ÷ 2; ** ! √ ∛ i nawiasy 3). Im niższa suma, tym bliżej jesteś najprostszego rozwiązania i tym więcej punktów zdobywasz.';
 
   @override
   String get operatorsForLevel => 'Operatory na tym poziomie';
@@ -666,4 +666,35 @@ class AppLocalizationsPl extends AppLocalizations {
   String numberBonus(int points) {
     return 'Bonus: +$points pkt';
   }
+
+  @override
+  String get modeBest => 'Najlepsze rozwiązanie';
+
+  @override
+  String get modeBestDesc =>
+      'Rozwiąż najtańszymi znakami. Im bliżej najprostszego rozwiązania, tym więcej punktów (do 10).';
+
+  @override
+  String bestTarget(int target) {
+    return 'Cel: złożoność $target';
+  }
+
+  @override
+  String bestCurrent(int value) {
+    return 'Twoja: $value';
+  }
+
+  @override
+  String get costLabel => 'Koszt każdego znaku';
+
+  @override
+  String get bestOptimal => 'Optymalne rozwiązanie!';
+
+  @override
+  String bestResult(int value, int target) {
+    return 'Twoja złożoność to $value; najlepsza możliwa to $target.';
+  }
+
+  @override
+  String get tryImprove => 'Spróbuj poprawić';
 }
